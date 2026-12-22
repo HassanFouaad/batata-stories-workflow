@@ -1,0 +1,23 @@
+# Public handoff only. Ignore every new file and directory by default.
+# This includes engine checkouts, tools, media, credentials, channel data,
+# project drafts, completed reviews, provider logs and build products.
+*
+
+# Re-open only these paths. Keep new exceptions exact and review the diff.
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/WORKFLOW.md
+!/stages/
+!/stages/story.md
+!/stages/motion.md
+!/stages/voice-and-captions.md
+!/stages/review-and-learning.md
+!/direction/
+!/direction/museum.md
+!/direction/pencil.md
+!/templates/
+!/templates/brief.md
+!/templates/timeline.md
+!/templates/review.md
+!/templates/handoff.md
