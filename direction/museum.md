@@ -1,29 +1,47 @@
 # Museum · ستايل المتحف
 
-Use a layered paper silhouette when the viewer needs to follow space, a hidden action or an anonymous character. A station, courtyard or kitchen can use this treatment.
+Paper silhouettes in layered light. Use it when the viewer has to see where everybody is, including what one of them can't see.
 
-## Design the room
+**Its strength:** two people in one frame who don't know about each other. Put the secret in plain sight before anyone in the story finds it, and let the viewer sweat.
 
-Draw the entrance, hiding place, key object, observer and exit on one plan. Mark the horizon, light source, scale references and walkable floor. Separate far wall, architecture, floor, character, moving props and foreground obstructions. Keep enough space between limbs to read a pose on a phone.
+**Its limit:** small feelings on a face. If the turn is a look, use Pencil.
 
-A starting palette is ink `#05060F`, midnight `#0E1330`, moonlight `#BFD4FF`, sand `#F4D9B0` and selective gold `#F2B53A`. Reserve a stronger accent for an actual change. At dawn, change the light on the person, prop, floor and cast shadow together.
+## Build the place
 
-## Direct the movement
+- Draw the plan first: way in, way out, hiding place, key object, who's watching. A door is two metres tall, and everything else is measured against it. Mark the floor people can walk on. Water, tables and shafts aren't floor.
+- Cut the building open when it helps. A stairwell, two floors, both sides of a wall: only this treatment can show those.
+- Five layers: sky or far wall, architecture, floor, people, near edge. They slide against each other only when the camera moves.
+- Ink `#05060F`, midnight `#0E1330`, moonlight `#BFD4FF`, sand `#F4D9B0`. Amber belongs to [identity](identity.md). Any other strong colour is saved for one change in the story.
 
-1. Begin with a choice already underway. A person steps back while the doors close. A fixed pillar hides the turn. Hold the architecture still during the acting test.
-2. Measure the supporting shoe in each pose. Let hips and shoulders carry weight through the stride. Keep the grip and the handle attached to the same moving pivot.
-3. Make the return journey readable. Reverse screen direction when appropriate or re-establish the geography. A foreground edge should hide the right limb at the right time.
-4. Show a clue quietly before it is recognized. A pale open pane might only become red when the guard spots it. Keep the false target out of the opening.
-5. Let the ending and the opening share a motivated movement. Inspect the last twelve frames and the first twelve in sequence. Identical endpoints alone can hide a jump.
+## Act with the outline
 
-## Three-shot exercise
+- Fill the pose with black and shrink it to a thumbnail. If you can't tell what they're doing, redraw it. Keep daylight between arm and body.
+- The spine talks. Forward from the ankles wants something. Back on the heels is afraid. Curved is tired or ashamed. Very straight is lying or on duty.
+- The gap between two figures is their relationship. Change it on the turn.
+- Give each person one outline nobody else has: a cap, a bent back, a bag, a headscarf.
+- Heads turn before bodies. Feet stay where they land.
 
-| Shot | Visible change | What to check |
+## Camera
+
+Cross-section, keyhole, over a wall, straight down on a path. One slow push in the whole film, and only for the turn.
+
+## Watch out for
+
+- people sliding while the background does the acting
+- scenery that moves to hide somebody, when the person should have moved
+- a strong colour in the first shot that looks like the clue
+- everyone in the middle of the frame, all the same height
+
+## Practise
+
+An invented moment, without words: a tenant pays for a flat he never enters.
+
+| Shot | What we see | What it does |
 |---|---|---|
-| Wide | A person leaves a case open and approaches a door | Both positions remain legible in one view |
-| Through the glass | One guard turns, then another | Sight lines meet the pane and the light agrees |
-| Threshold | A raised palm stops the figure | Weight shifts back onto a planted foot |
+| Cross-section | He climbs past a lit, noisy flat and slows at a dark one | Two lives in one frame |
+| Keyhole, from inside | His eye blocks the light. Then the light comes back | He left, and we never saw him leave |
+| Cross-section again | Same stairs. The child from the noisy flat is now taller than him. He climbs more slowly | Years pass and nobody says it |
 
-If two accounts conflict, give them equal treatment and put the first on the right for Arabic reading order. Keep uncertainty in the spoken wording.
+Ask somebody who hasn't read this what happened. You want «بييجي كل شهر وما بيدخلش».
 
-Continue with [motion checks](../stages/motion.md).
+Then go back to [performance](performance.md) for the movement.

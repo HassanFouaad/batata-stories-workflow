@@ -1,49 +1,64 @@
-# From incident to reviewed reel
+# From a story to a released film
 
-This is the portable edition of the Batata Stories v2 process. A writer, director or AI agent can follow it with plain text. Any production environment can implement it. Preserve the requested scope, use original or cleared material and work within the agreed budget. The default is zero additional spend.
+| | Reel | Long film |
+|---|---|---|
+| What it is | 45 to 60 seconds, tall | 8 to 13 minutes, wide, five to eight chapters |
+| Its job | Meets strangers | Keeps them, and earns |
+| When | Any story that passes the first gate | Only when a reel has earned it |
+| Start it | `new FOLDER ID` | `new FOLDER ID --long` |
+| Its record | `episode.json` | `film.json`, and a `chapter.json` in `c1`, `c2` and so on |
 
-## 1. Establish the assignment
+Run `next`. It says which stage the film is in, what to fix and which guide to open. Read that guide, fix the record, run `check --to` that stage, then run `next` again. Don't read ahead. For a long film `next` also names the chapter, so open that one file and leave the others closed.
 
-Read the active [handoff](templates/handoff.md) if one exists. Record the requested output, language, locked wording, treatment, length, rights constraints and approval mode in the [brief](templates/brief.md). If the owner delegates decisions, keep going after each documented operator check. If the owner reserves a decision, stop at that point. Publishing is a separate permission.
+| Stage | You finish with | Guide | For a long film, also |
+|---|---|---|---|
+| `pick` | One story that beat two others, with its title, cover and first frame | [pick-and-package](stages/pick-and-package.md) | [plan](long/plan.md) |
+| `story` | A spoken script, a source behind every fact, and what the viewer knows and hopes after each line | [story](stages/story.md) | [plan](long/plan.md) |
+| `voice` | Recordings, real word times, captions | [voice-and-captions](stages/voice-and-captions.md) | |
+| `board` | Shots, acting, light, touch and the reveal, all timed from the voice | [performance](direction/performance.md), [identity](direction/identity.md), then [museum](direction/museum.md) or [pencil](direction/pencil.md) | [picture](long/picture.md) |
+| `cut` | Three moving tests, then the finished film, reviewed by somebody who hasn't read the script | [review-and-learning](stages/review-and-learning.md) | [finish](long/finish.md) |
+| `release` | Labels, Facebook's version, sources in words, permission | [release](stages/release.md) | [finish](long/finish.md) |
 
-Keep one active version. Preserve earlier approved work. An existing voice, illustration or edit can be reused when the exact material and rights still apply.
+New here? Read [one invented story](cases/worked-example.md) once to see how high the bar is.
 
-## 2. Find the promise
+Asked for text only? Stop after `story` and hand over the script with whatever is still open.
 
-Use [Story and evidence](stages/story.md). Write the incident in one sentence and the consequence in another. Identify the evidence supporting both. Record the first moment the answer can appear. Then write the spoken Egyptian version. If asked for text only, return the requested writing and any unresolved facts here.
+## Where things live
 
-## 3. Choose the treatment by the turning point
+```text
+stories/                   private, outside this repository
+  ledger.json              every released film, newest last
+  empty-flat/              one story
+    claims.json            researched once, used by both films
+    reel/episode.json
+    film/film.json
+    film/c1/chapter.json
+```
 
-Imagine a guard notices an open case as a visitor reaches the exit. In **Museum**, the audience can see the case, the visitor and the door together. In **Pencil**, a close-up of the guard’s eyes followed by an empty compartment makes recognition the event. Choose the version that communicates the important fact with the fewest unsupported assumptions.
+Write `"claims": "../claims.json"` in both records to share the research. A film without a sister can keep its claims in its own record.
 
-- [Museum](direction/museum.md) for geography, concealment, physical clues and anonymous figures.
-- [Pencil](direction/pencil.md) for expressions, documents, identity and changes of mind.
-- A supplied direction takes priority. If still unsure, describe three shots each way and compare what a silent viewer could infer.
+## How to run it
 
-## 4. Lock the voice and timing
+1. **Keep going on your own.** Stop for the owner in four cases only: spending money, publishing, a risk marked true in `pick.risk`, or changing something the owner locked. Everything else is your decision. Write it down and move on.
+2. **The record wins.** If a file, a note or your memory disagrees with it, fix one of them before you do anything else.
+3. **Hang every time on a word.** Write `w12+4`. When the voice changes, the film follows.
+4. **Work cheap first.** Script, then stills, then three short moving tests, then the full render.
+5. **Three failed tries at a shot means the shot is wrong.** Note it in `tries`, then restage it: move closer, hide the contact, or cut around it.
+6. **Nobody reviews their own work.** Sources, dialect and the finished cut each go to a fresh context with the matching file from `skills`.
+7. **Never report something you didn't see or hear.** «ما سمعتش» is a useful note. An invented one costs a film.
+8. **An exception needs a reason.** Add `{"check": "S7", "reason": "…"}` to `exceptions`. Three is the most a film can have. Sources, rights, risks, links, labels, reviews and permission can't be excused.
+9. **If a tool, a voice or a file is missing, say which** and carry on with the parts that don't need it.
+10. **Never change the checker to get a film through.** If a check is wrong, fix it in its own commit with a test.
 
-Use [Voice, captions and sound](stages/voice-and-captions.md). Maintain one [timeline](templates/timeline.md) for cuts, word groups, object contact, silence, cues and reveal. Until the recording is available, label times as estimates. Once reviewed, use the recording to set the timing. Record changes there first.
+## Changing something late
 
-## 5. Prove the difficult parts
+| You changed | What expires by itself | What to do |
+|---|---|---|
+| A spoken line | Word times, captions, every cue, the review | Record, `words`, `frames`, render, review |
+| The recording | The same | The same |
+| A drawing | Its rights entry and the review | Hash it, render, review contact and light |
+| Only the mix | The review | Render, review voice and loudness |
+| Title, cover or description | Nothing in the film | `check --to pick` |
+| One chapter of a long film | That chapter, and the review of the whole | Render that chapter, `join`, review the whole |
 
-Use [Motion and physical continuity](stages/motion.md). Establish the character, location and prop references. Plan three views for the opening, the hardest action and the payoff. When media production is in scope, test them in motion before building the whole reel.
-
-| Test | Question to answer |
-|---|---|
-| Picture only, captions off | What is happening at one second? What is odd at three? What changed by five? |
-| Voice only | What question is being opened? Is the speaker more certain than the evidence? |
-| Together | Do the image, narrator and captions point to the same idea? Which incorrect inference is most likely? |
-| Hardest action | Where is the weight supported? What touches what, and what is hidden? |
-| Ending | Can a new viewer read the answer and connect it to the opening? |
-
-Repair the earliest failed beat and retest the affected sequence. If evidence is missing, record the gap. A description of an intended effect cannot stand in for seeing the effect.
-
-## 6. Assemble, review and hand off
-
-Build connected sequences. Check the exit pose, direction, light and object state across each cut. Use [Review and learning](stages/review-and-learning.md) and the [review form](templates/review.md) on the exact candidate. Keep the previous version intact. Record who actually checked it, what remains open and the next authorized action.
-
-If a change affects timing, update the cue and check every dependent label, shot, caption, sound and hold. If a picture changes, inspect contact, scale, light and continuity again. If the mix changes, recheck the final speech and silence. A different candidate needs a fresh final viewing.
-
-## 7. Learn from a release
-
-Only after an authorized publication, record comparable observations at about 24 hours, 72 hours and seven days. Pick one change to test in a future story. Include the reasoning in the next private brief.
+Keep every finished version. Never overwrite one.

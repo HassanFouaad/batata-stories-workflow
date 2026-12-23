@@ -1,23 +1,41 @@
-# Public handoff only. Ignore every new file and directory by default.
-# This includes engine checkouts, tools, media, credentials, channel data,
-# project drafts, completed reviews, provider logs and build products.
+# Public handoff only. Git ignores every new file and folder here by default:
+# engine checkouts, media, credentials, channel data, drafts, episodes, reviews and logs.
 *
 
-# Re-open only these paths. Keep new exceptions exact and review the diff.
+# Only these paths can be committed. Add new ones by exact name and read the diff.
 !/.gitignore
 !/.gitattributes
 !/README.md
 !/WORKFLOW.md
 !/stages/
+!/stages/pick-and-package.md
 !/stages/story.md
-!/stages/motion.md
 !/stages/voice-and-captions.md
 !/stages/review-and-learning.md
+!/stages/release.md
+!/long/
+!/long/plan.md
+!/long/picture.md
+!/long/finish.md
 !/direction/
+!/direction/identity.md
+!/direction/performance.md
 !/direction/museum.md
 !/direction/pencil.md
+!/skills/
+!/skills/scout.md
+!/skills/source-check.md
+!/skills/egyptian-ear.md
+!/skills/cold-reader.md
+!/cases/
+!/cases/old-mistakes.md
+!/cases/worked-example.md
 !/templates/
-!/templates/brief.md
-!/templates/timeline.md
-!/templates/review.md
-!/templates/handoff.md
+!/templates/episode.json
+!/templates/film.json
+!/templates/chapter.json
+!/tools/
+!/tools/batata.py
+!/tools/film.py
+!/tools/test_batata.py
+!/tools/test_film.py

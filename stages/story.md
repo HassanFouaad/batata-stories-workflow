@@ -1,34 +1,123 @@
-# Story and evidence
+# Write the story
 
-Write like an Egyptian friend telling a specific story they remember. Let the detail carry the surprise. Keep research notes, pronunciation guidance and shot instructions separate from the spoken script.
+Write like an Egyptian friend who remembers this happening. He knows how it ends, he's in no hurry, and he won't lie to you. This page is for both formats. The numbers are for a reel, and [plan.md](../long/plan.md) has the ones for a long film.
 
-## Establish the record
+Every example on this page is invented. Use the shape, never the story.
 
-Build a short chronology. For each spoken or visible claim record a private source reference and one status.
+## What you're allowed to say
 
-| Status | Treatment |
+Each fact in the script needs a claim. So does every date, sign and headline on screen.
+
+| `status` | What it needs | How the narrator says it |
+|---|---|---|
+| `documented` | A primary document, or two sources that didn't copy each other | As a fact, no more precise than the source |
+| `attributed` | One named source | He says who said it |
+| `disputed` | Both sides | He gives both, or says it was never settled |
+
+```json
+{"claims": [{"id": "c1", "text": "He paid the rent for twenty years", "status": "attributed", "primary": false, "checked_by": "",
+             "sources": [{"ref": "newspaper and date", "where": "page and column", "says": "the exact words, kept private"}]}]}
+```
+
+A reel and its long film can share one list: put it in `claims.json` beside them and write `"claims": "../claims.json"` in both records.
+
+`says` holds the source's own words so somebody else can find them. Can't find the words? Then you don't have the claim: narrow the line or cut it. A fresh context opens every source with [source-check.md](../skills/source-check.md) and signs `checked_by`.
+
+Never invent a quote, a thought, a motive or a missing hour. A picture that stands in for something we don't have is a device. Mark it as one and don't dress it up as archive. A private person stays unnamed unless the story is already public and the name adds something. If it's a crime, tell the choices, the clues and what it cost. No wounds, no instructions and no hero.
+
+Match the words to the source, and don't use one phrase for all of them:
+
+| Source | Say |
 |---|---|
-| Documented | State the supported detail at the precision the evidence allows. |
-| Attributed | Name the speaker or report. Keep a person's belief distinct from an established event. |
-| Disputed | Say what is uncertain. Use «بحسب تقرير صحفي…» or present the alternatives fairly. |
-| Editorial device | Mark the device in production notes. Avoid implying it is archival evidence. |
-| Unresolved | Verify, narrow or remove the claim. A central unsupported premise blocks the script. |
+| Newspapers of the day | «الجرايد وقتها كتبت إن…» |
+| Police or court papers | «محضر البوليس بيقول…» or «في أوراق القضية…» |
+| The person | «هو نفسه قال…» or «حسب كلامه هو…» |
+| A witness | «واحد من الجيران حكى بعدها إن…» |
+| Two accounts | «فيه روايتين. الأولى بتقول…» |
 
-Check pictured dates, maps, disguises, quantities, headlines and identity as carefully as the narration. Protect anonymity where appropriate. Never invent dialogue, motives, thoughts or an unseen act to make a transition convenient. For crime, focus on choices, clues and consequences. Avoid graphic treatment or glorification.
+## What it makes us feel
 
-## Build the first five seconds
+You already named what the person wants, what's in the way and what it costs. Write every line with two notes beside it. `adds` is what the viewer knows after the line. `hope` is what they're hoping for or afraid of. If `hope` changes fewer than three times, it's still a report.
 
-- Begin during a legible action. Avoid a greeting, generic title sequence or an opening year unless the year itself is the surprise.
-- By the third second, show what is odd. By the fifth, add a choice, clue or consequence. Treat these times as editorial tests.
-- Keep a locked line intact. Change the staging first. A famous landmark or object can accidentally suggest the wrong target.
-- Name the likely false inference in plain language. If a picture suggests a letter was mailed and the record says it was found, show the writing and discovery without a mailbox.
+```json
+{"lines": [{"id": "l1", "kind": "fact", "text": "فضل يدفع إيجار الشقة عشرين سنة… وعمره ما فتح الباب.",
+            "claims": ["c1"], "adds": "he never went in", "hope": "what's behind the door?"}]}
+```
 
-## Make the middle matter
+- `fact` carries at least one claim.
+- `insight` is what the storyteller makes of it: «فيه أبواب الواحد بيدفع عشان ما يفتحهاش.» Write one, or two. He can't claim to know what the person was thinking. This is the line no other channel would have.
+- `bridge` carries no fact: «وبعدين سكت.» Two at most.
+- `ask` is the like line. It comes once, at the very end.
 
-Read each sentence aloud. Write what the viewer knows afterward. Combine lines that repeat the same answer. Preserve a revealing character moment if it changes how we read the ending. A 45–60 second version is worth trying for a single incident. Keep an earned longer story when the details or requested timing call for it.
+## The first five seconds
 
-## Land the answer
+By one second somebody is already doing something. By three, something about it is wrong. By five there's a choice, a clue or a consequence. By ten a second question is open, before the first one is answered (`opening.question`). Don't open on a greeting, a year or a question to the audience.
 
-Write the promise and its resolving line side by side. Reserve the answer for the agreed beat in narration, pictures and accessible subtitles. Check the cover and platform drafts too. End on a consequence or a detail that changes meaning. Keep optional discussion questions in post copy. Avoid spoken engagement instructions.
+| Weak | Strong |
+|---|---|
+| في سنة ستين كان فيه راجل ساكن في شبرا | الراجل ده رايح يستلم شهادة وفاته… بنفسه |
+| هل تعلم أن هناك محضرًا غريبًا؟ | المحضر فيه تلات شهود… والتلاتة خطهم واحد |
+| النهارده هحكيلكم عن أغرب حرامي | سرق الشقة… وغسل المواعين قبل ما يمشي |
+| حدثت واقعة طريفة في قطر الصعيد | القطر وقف في نص الغيط… عشان السواق شاف لمبة بيته مطفية |
 
-Return to the [workflow](../WORKFLOW.md).
+Then write down the wrong idea the first picture could give, and stage against it.
+
+## The middle
+
+Join events with «بس» or «عشان كده», never with «وبعدين… وبعدين». Each step costs more than the one before. Around halfway, change what the viewer thinks they're watching. Plant something small early that means something else later. Leave one quiet line just before the answer.
+
+## Plans, chases and deadlines
+
+Suspense is the viewer knowing something that a person in the story doesn't. So tell us early, and let us wait.
+
+| Flat | Tense |
+|---|---|
+| وفي الآخر المخبر مسكه في القطر | ركب القطر وارتاح… والمخبر قاعد وراه بكرسيين |
+| وفي الآخر طلعت الخزنة فاضية | فضل يحفر تلات ليالي… والخزنة فاضية من أول ليلة |
+
+- What you keep back changes. It's no longer whether he's caught. It's how, or what it costs.
+- Give it a clock the viewer can see: a train time, a shop shutter, the call to prayer. Come back to it three times.
+- Open the next question before you answer this one. No line should leave us with nothing to wait for.
+- Play fair. The detail that settles it was said earlier, and we walked past it.
+- End on what it cost somebody, never on how clever it was.
+
+## The answer
+
+Put the opening and the answer side by side. The answer should change how we see the opening, so the second viewing is a different film. List the words that give it away in `answer_terms` and the line that says it in `reveal_line`. The checker keeps those words out of the title, cover, captions and labels until then.
+
+Don't explain the ending after it lands. Don't always end on a name.
+
+## The like line
+
+When the story is over he asks for one like. It's the very last sentence of every film, and `new` puts it in the record for you.
+
+```json
+{"lines": [{"id": "like", "kind": "ask", "text": "ولو الفيديو عجبك… ما تنساش اللايك."}]}
+```
+
+- Let the story land first. Half a second of quiet, then he says it in the same low voice, like something he nearly forgot. It adds about three seconds.
+- Ten words at most. You can fit the words to the story, as long as «لايك» is one of them.
+- He asks for nothing else. No follow, no bell, no share, and no thumbs on screen.
+- Facebook and Instagram get a version that ends just before it, because Meta holds back posts that ask for likes. [release.md](release.md) has the command.
+
+## Make it sound Egyptian
+
+| Written | Spoken |
+|---|---|
+| قام بسرقة، تمت السرقة | سرق، اتسرقت |
+| لم يكن يعلم | ما كانش يعرف |
+| تم القبض عليه | اتمسك |
+| ولكنه فوجئ بأن | بس لقى |
+| ماذا كان يريد؟ | كان عايز إيه؟ |
+| الذي كان يسكن | اللي كان ساكن |
+| في ذلك الوقت | ساعتها |
+| على الفور | على طول |
+| لم يستطع أن يهرب | ما عرفش يهرب |
+
+Write numbers, years and prices the way he'd say them: «سنة ستين», «خمسة وعشرين جنيه». Digits make the voice guess and the aligner miss, so the checker refuses them in a spoken line. Signs and dates in the picture can use digits.
+
+One picture to a sentence. Jokes land on the situation, never on somebody's poverty, accent or home town. Read it aloud once fast and once slowly, and rewrite whatever trips you. Then give it to [egyptian-ear.md](../skills/egyptian-ear.md).
+
+## Length
+
+Aim for 45 to 60 seconds for one incident. The checker assumes 2.3 spoken words a second. Measure your first recording and correct that. A longer film has to earn it with a second turn. The range is a first guess. Neither platform publishes a best length, and Facebook's own advice is to try several, so compare lengths once six films are out.

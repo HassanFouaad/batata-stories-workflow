@@ -1,0 +1,59 @@
+{
+ "id": "",
+ "format": "reel",
+ "treatment": "",
+ "treatment_why": "? the one shot this treatment makes possible",
+ "fps": 24,
+ "target_seconds": 55,
+ "pick": {
+  "retell": "? the story in one breath, the way a viewer would repeat it to a friend",
+  "want": "? what the person wants",
+  "obstacle": "? what stands in the way",
+  "cost": "? what it costs them",
+  "feeling": "? what the viewer is left with",
+  "send_to": "? who a viewer would send it to, and why",
+  "instead_of": [],
+  "crime": null,
+  "score": {"retell": null, "feeling": null, "picture": null, "proof": null, "safe": null},
+  "risk": {"minor": null, "living_private_person": null, "open_case": null, "public_figure": null, "medical": null, "owner_decision": ""}
+ },
+ "package": {
+  "title": "? under 45 characters, without the answer",
+  "cover_text": "? five words or fewer",
+  "first_frame": "? somebody in the middle of doing something",
+  "description": "? two plain sentences, no links",
+  "comment": "? the first comment: one real question people would disagree about",
+  "tags": []
+ },
+ "pattern": {"shape": "", "opening": "", "turn": "", "ending": ""},
+ "answer_terms": [],
+ "reveal_line": "",
+ "claims": [],
+ "lines": [
+  {"id": "like", "kind": "ask", "text": "ولو الفيديو عجبك… ما تنساش اللايك."}
+ ],
+ "voice": {"file": "", "sha256": "", "synthetic": true, "read": "? how to say it, line by line"},
+ "pauses": [],
+ "cues": {},
+ "opening": {"action": "", "odd": "", "change": "", "question": ""},
+ "total": "?",
+ "caption_box": [192, 1040, 696, 208],
+ "shots": [],
+ "sets": [],
+ "texts": [],
+ "sounds": [],
+ "contacts": [],
+ "reveal": {"from": "?", "full": "?", "clear_until": "?", "words_on_screen": 0},
+ "assets": [],
+ "proofs": {"opening": "", "hardest": "", "ending": ""},
+ "candidate": "",
+ "release": {
+  "youtube": {"ai_use": null, "why": ""},
+  "facebook": {"ai_info": null, "why": "", "file": ""},
+  "instagram": {"ai_info": null, "why": "", "file": ""},
+  "sources_in_words": "",
+  "owner_permission": ""
+ },
+ "exceptions": [],
+ "tries": {}
+}

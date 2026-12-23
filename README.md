@@ -1,23 +1,38 @@
 # Batata Stories · حكاوي بطاطا
 
-An editorial and production workflow for original vertical stories told in Egyptian Arabic. Read it in GitHub or give it to an AI collaborator. There is nothing to install.
+How we turn a true story into a film told in Egyptian Arabic. Our own drawings, one narrator, no music, no extra spending. A story starts as a **reel** of about a minute. When people ask for more, it can become a **long film** of about ten.
 
-**Start with [WORKFLOW.md](WORKFLOW.md).** It takes one story from source checks to a reviewed cut. Stop at the stage you were asked to deliver. The files here describe how to do the work. They do not render, validate or publish media automatically.
+**Start with [WORKFLOW.md](WORKFLOW.md).** Each film lives in a private folder outside this repository. A small Python tool reads its record, tells you what's missing and names the guide to open.
 
-| If the audience needs to understand… | Read |
+```powershell
+python tools/batata.py new  ..\stories\empty-flat\reel empty-flat
+python tools/batata.py new  ..\stories\empty-flat\film empty-flat-long --long
+python tools/batata.py next ..\stories\empty-flat\reel
+```
+
+It needs Python 3.9 or later and nothing else. FFmpeg adds the checks on finished video, joins the chapters of a long film and makes Facebook's version. If Arabic prints as boxes in PowerShell, set `$env:PYTHONUTF8 = 1` first.
+
+| Folder | What's in it |
 |---|---|
-| Where somebody is, what they can see or how an object moves | [Museum · paper silhouettes](direction/museum.md) |
-| How a face, decision or written detail changes the story | [Pencil · illustrated panels](direction/pencil.md) |
-| A different visual treatment specified in a brief | Use the shared stages and preserve the requested treatment |
+| `stages` | What to do at each step, for both formats |
+| `long` | What's different about a long film |
+| `direction` | How it looks, moves and feels. [identity.md](direction/identity.md) belongs to every film |
+| `skills` | Four jobs to hand to a fresh AI context |
+| `cases` | Mistakes we've already made, and [one invented story](cases/worked-example.md) taken from bad draft to long film |
+| `templates`, `tools` | Blank records, the checker and its tests |
 
 ## Give this to a collaborator
 
-> Read WORKFLOW.md and the relevant linked guides. Use the brief I supply. State the opening promise, the evidence behind it and the moment that answers it. Choose a treatment and explain the deciding shot. Deliver the Egyptian Arabic script, an action-by-action board and the checks still needed. Keep timing provisional until you have the recording. Do not generate media, spend money or publish unless I request it.
+> Read WORKFLOW.md. Run `next` on the film I name, or start a new one. Open only what it names. Keep going until you reach HOLD or one of the four stops in WORKFLOW.md. Don't spend money, publish, or change anything I've locked.
 
-For a text-only handoff, provide the Markdown files together. A collaborator who only has a script can critique structure and sketch a board. They cannot certify movement, spoken timing or the final mix.
+## What the tool can't tell you
 
-## Working documents
+It can prove that a source was recorded, that a caption fits, that a hand stays on a handle and that a review belongs to this exact video. It can't tell whether a source is honest, a drawing is good, a joke is funny or anybody will care. The skills and the reviewer are there for that, and the audience has the last word.
 
-Copy the [brief](templates/brief.md), [timeline](templates/timeline.md), [review](templates/review.md) and [handoff](templates/handoff.md) into a **private episode folder outside this repository**. Keep the tracked templates blank. Replace example timing and story details with the current evidence.
+## Working from text only
 
-Only explicitly listed files are eligible for normal Git staging. Editing an already tracked guide or template still changes the public document. Inspect the staged diff before sharing. Never force-add an episode, private research, credentials, assets or account data.
+Somebody with only the script can still work on the structure, the wording and the board. They can't sign off movement, spoken timing or the mix, and they should say so.
+
+## Keep private things out
+
+Git ignores everything here except the files listed in `.gitignore`. Add a new file to that list by its exact name. Stories, research, credentials, account data and media never belong in this repository, and nobody should force-add them. Read the staged diff before every commit.

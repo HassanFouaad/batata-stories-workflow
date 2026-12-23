@@ -1,0 +1,50 @@
+{
+ "id": "",
+ "format": "film",
+ "treatment": "both",
+ "treatment_why": "? one shot only Museum can do here, and one only Pencil can do",
+ "fps": 24,
+ "pick": {
+  "from_reel": "? the reel that earned this, and what people asked about it",
+  "reel_left_out": [],
+  "retell": "? the whole film in one breath",
+  "want": "? what the person wants",
+  "obstacle": "? what stands in the way",
+  "cost": "? what it costs them",
+  "feeling": "? what the viewer is left with after ten minutes",
+  "send_to": "? who a viewer would send it to, and why",
+  "instead_of": [],
+  "crime": null,
+  "score": {"retell": null, "feeling": null, "picture": null, "proof": null, "safe": null},
+  "risk": {"minor": null, "living_private_person": null, "open_case": null, "public_figure": null, "medical": null, "owner_decision": ""}
+ },
+ "package": {
+  "title": "? under 60 characters, without the answer",
+  "cover_text": "? four or five words that don't repeat the title",
+  "first_frame": "? the thumbnail: one face, hand or object, clear on a phone",
+  "description": "? two plain sentences, no links. The chapter list is added from chapters.txt",
+  "comment": "? the first comment: one real question people would disagree about",
+  "tags": [],
+  "tests": []
+ },
+ "pattern": {"shape": "", "opening": "", "turn": "", "ending": ""},
+ "answer_terms": [],
+ "promise_line": "",
+ "claims": [],
+ "chapters": [
+  {"id": "c1", "role": "", "title": "? what YouTube shows in the list", "question": "? what it opens", "answer": "? what it gives us", "opens_next": "? why we can't stop here"}
+ ],
+ "sets": [],
+ "assets": [],
+ "proofs": {"opening": "", "hardest": "", "ending": ""},
+ "candidate": "",
+ "ad_breaks": [],
+ "release": {
+  "youtube": {"ai_use": null, "why": ""},
+  "facebook": {"ai_info": null, "why": "", "file": ""},
+  "sources_in_words": "",
+  "owner_permission": ""
+ },
+ "exceptions": [],
+ "tries": {}
+}

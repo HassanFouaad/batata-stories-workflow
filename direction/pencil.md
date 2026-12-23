@@ -1,28 +1,53 @@
 # Pencil · ستايل القلم
 
-Use illustrated key poses, document inserts and graphic changes when identity, expression or a written detail carries the story. Choose the recurring object that belongs to the new incident. It can be a ticket, a torn photograph or another source-supported clue.
+Drawn key poses, documents, and marks that change. Use it when the turn happens on a face, in a hand or on a piece of paper.
 
-## Design the illustrated world
+**Its strength:** we're close enough to see the thought before the act.
 
-Lock face shape, age, hair part, hand dominance, costume, prop scale and one recognizable detail. Draw the location before and after the character leaves. Use clean edges at joints and attach texture to the surface. Inspect hands, faces and small objects at their final crop.
+**Its limit:** geography. If the viewer has to know where the exits are, use Museum.
 
-A starting palette is amber `#F2A93B`, ink `#111318`, petrol `#12333F`, cream `#F3EAD7`, graphite `#7C8087` and restrained red `#D7263D`. Give people, props and setting the same light direction, bounce, black level and grain.
+## Cast the face
 
-## Build the sequence
+- One sheet per person: front, three-quarter and profile, the beats from [performance](performance.md), both hands, and one detail that's only theirs.
+- Lock age, hairline, writing hand and clothes. Hold every new drawing next to the sheet before you use it.
+- Make the eyes big enough to have a direction. The white on one side of the iris tells us where somebody is looking.
 
-1. Connect the person and the contradiction early. A writing hand and search party can occupy adjacent panels. This visually links them without implying police reached the writer's desk.
-2. Establish a clue at a readable size. Bring it back when its meaning changes and resolve it once. Retire a persistent corner graphic if it looks like a watermark.
-3. Plan the before, contact and after poses. A note changes hands through first grip, shared load and release. Check for duplicate fingers or a note that changes size. If two documents matter, give them distinct folds, surfaces and destinations.
-4. Let the cut carry a meaningful change. Use an insert for a decision, new information or spatial clarification. Travel can be implied between locations. Visible feet and paws need credible support.
-5. Anchor Arabic newspaper lines and calendar sequences on the right. Keep unread content abstract. Use verified quotations only. A visual change for uncertainty must accompany audible attribution.
-6. Let the voice set the rhythm. Keep deliberate stillness when it serves a consequence. Clear the frame around a final title and give it time before the match cut.
+## Make a drawing act
 
-## Three-shot exercise
+- A beat needs two to four drawings: before, the change, after. One drawing with a slow zoom is a slideshow, and YouTube's rules name slideshows among the things it won't pay for.
+- Separate what moves: eyelids, hand, jaw, paper. Leave the rest still.
+- No drawing of a person or a prop appears in more than four shots.
+- A slight wobble in the line keeps living things alive. Furniture doesn't get one.
 
-| Shot | Visible change | What to check |
+## Let the pencil think
+
+The line is this treatment's own voice. It can hesitate, press harder, rub something out or leave somebody unfinished. Use it to be honest: what everyone agrees on gets ink, and what's disputed stays a sketch while the narrator says so.
+
+## Panels and paper
+
+- One panel for time passing. Two side by side for two truths, with the first on the right.
+- Don't put two things in neighbouring panels if that suggests one caused the other and nobody proved it.
+- Arabic print starts at the right, and so do calendars and lists. Headlines, stamps and dates come from claims. Everything else on the page stays texture nobody can read.
+- A document does something: it's folded, hidden, torn, handed over. It keeps the same folds and stains from start to finish.
+- Passing something takes three moments: both grips, a shared hold, a release.
+
+Amber belongs to [identity](identity.md). With it: ink `#111318`, petrol `#12333F`, cream `#F3EAD7`, graphite `#7C8087`, and red `#D7263D` for one change in the story.
+
+## Watch out for
+
+- one drawing doing the work of five
+- a mark in the corner that looks like a watermark
+- hands with the wrong number of fingers, or a note that changes size
+- a face that only shows what the narrator is already saying
+
+## Practise
+
+An invented moment, without words: a clerk notices that three witnesses share one handwriting.
+
+| Shot | What we see | What it does |
 |---|---|---|
-| Detail | A guard's hand stops over an empty compartment | The implied missing object is justified |
-| Reaction | Eyes move from the compartment toward the exit | Two distinct poses carry the thought |
-| Insert | A hand reaches a shoulder and the visitor turns | Occlusion, sleeve continuity and the supported contact |
+| Close on paper | His pencil ticks down three pages at an even pace, then stops halfway through a tick | Something interrupted a bored man |
+| His eyes | Left page, right page, left page. One slow blink | He's hoping he's wrong |
+| Insert | He lays one sheet over another against the lamp. The lines meet | We know what he knows |
 
-Continue with [motion checks](../stages/motion.md).
+Ask somebody who hasn't read this what happened. You want «واحد بس اللي كتب التلاتة».
