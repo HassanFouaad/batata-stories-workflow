@@ -3,7 +3,7 @@
 
   new    FOLDER ID [--long]  start a reel, or a long film with its chapters
   next   FOLDER              where it stands, what to fix, which guide to open
-  check  FOLDER [--to S]     run the gates up to a stage: pick story voice board cut release
+  check  FOLDER [--to S]     run the gates up to a stage: pick story voice board draw cut release
   words  FOLDER ALIGN.json   import word times and build the captions (for a long film, one chapter folder at a time)
   frames FOLDER              write timeline.json for the renderer and captions.srt for upload
   sheets FOLDER VIDEO        still sheets for a reviewer (needs FFmpeg)
@@ -17,12 +17,13 @@ You edit episode.json, or film.json and each chapter.json. The tool writes every
 ledger.json sits at the top of the private folder that holds every story. Exit code 0 means nothing failed.
 A field that's empty or starts with "?" counts as not filled in.
 """
-import argparse, datetime, difflib, hashlib, json, math, re, shutil, subprocess, sys
+import argparse, datetime, difflib, hashlib, itertools, json, math, re, shutil, subprocess, sys
 from pathlib import Path
 
-STAGES = ["pick", "story", "voice", "board", "cut", "release"]
+STAGES = ["pick", "story", "voice", "board", "draw", "cut", "release"]
 GUIDE = {"pick": "stages/pick-and-package.md", "story": "stages/story.md", "voice": "stages/voice-and-captions.md",
-         "board": "direction/performance.md, direction/identity.md and the guide for this treatment",
+         "board": "direction/directing.md, direction/performance.md, direction/identity.md and the guide for this treatment",
+         "draw": "direction/drawing.md and direction/motion.md",
          "cut": "stages/review-and-learning.md", "release": "stages/release.md"}
 PATTERN = {"shape": "mistake strange-request knew-all-along came-back long-promise wrong-name small-thing two-versions perfect-plan closing-in deadline".split(),
            "opening": "act object line place sound".split(),
@@ -40,7 +41,8 @@ KINDS = "fact insight bridge ask".split()
 LICENCES = "own cc0 public-domain ofl ai-generated licensed".split()
 PASSES = "muted voiced contact light captions reveal_and_loop claims".split()
 COLD = "at_1s at_3s at_5s who_wants_what answer felt_false".split()
-LOCKED = {"X0", "X1", "P4", "P7", "S1", "S12", "V3", "A1", "R1", "R2", "L2", "L4"}   # these can't be excused
+DRAWN = "people hands faces clothes poses light period".split()
+LOCKED = {"X0", "X1", "P4", "P7", "S1", "S12", "V3", "A1", "D6", "R1", "R2", "L2", "L4"}   # these can't be excused
 
 END = re.compile(r"[.؟!…][»\"]?$")
 SOFT = re.compile(r"[،:؛][»\"]?$")
@@ -103,6 +105,7 @@ def read(folder):
         rows = film["chapters"]
         n, last = [c["id"] for c in rows].index(folder.name), next((i for i, c in enumerate(rows) if c.get("role") == "answer"), len(rows))
         shared = [dict(a, file="../" + (a.get("file") or "")) for a in film.get("assets", [])]
+        if isinstance(film.get("cast"), str): ep["cast"] = "../" + film["cast"]
         ep.update(id=f"{film['id']}/{folder.name}", format="chapter", first=n == 0, fps=film["fps"], claims=own_claims(film, folder.parent), exceptions=film.get("exceptions", []),
                   assets=shared + ep.get("assets", []), sets=film.get("sets", []) + ep.get("sets", []), not_yet=film.get("answer_terms", []) if n < last else [],
                   answer_terms=ep.get("answer_terms", []) + (film.get("answer_terms", []) if n == last else []))
@@ -451,6 +454,65 @@ def check_board(ep, r, folder):
     for s in ep.get("sounds", []):
         if s.get("job") not in ("contact", "space", "turn"): r.fail("T9", f"sound {s.get('asset')}: its job must be contact, space or turn")
 
+def alike(a, b):
+    """How much two people share, from 0 to 1. Counts what a viewer would tell them apart by."""
+    def traits(c): return {**{k: v for k, v in c.get("body", {}).items() if isinstance(v, (int, float))}, **c.get("sliders", {}), "hair": c.get("hair"), "beard": c.get("beard")}
+    x, y = traits(a), traits(b); keys = set(x) | set(y)
+    same = sum(abs(x.get(k, 0) - y.get(k, 0)) < .15 if isinstance(x.get(k, 0), (int, float)) and isinstance(y.get(k, 0), (int, float)) else x.get(k) == y.get(k) for k in keys)
+    return same / max(1, len(keys))
+
+def drawn(ep, folder):
+    """Every shot with somebody in it, and the finished take for it if there is one."""
+    for s in timeline(ep)["shots"]:
+        if s.get("who") or (folder / "takes" / f"{s['id']}.json").exists():
+            path = folder / "drawn" / s["id"] / "take.json"
+            yield s, path, load(path) if path.exists() else None
+
+def cast_code(people, ids):
+    """A fingerprint of how these people look, so a new nose means new drawings."""
+    return hashlib.sha256(json.dumps([{k: v for k, v in p.items() if k not in ("who", "only_his", "refs")} for p in sorted(people, key=lambda p: p["id"]) if p["id"] in ids], sort_keys=True).encode()).hexdigest()
+
+def takes_code(ep, folder):
+    return hashlib.sha256("".join(sha(path) for _, path, take in drawn(ep, folder) if take).encode()).hexdigest()
+
+def check_draw(ep, r, folder):
+    """People who look like themselves, bodies that hold together, and somebody else's eyes on every hand."""
+    if empty(ep.get("cast")): r.fail("D0", "cast is empty. Describe the people first, or say in exceptions why nobody appears"); return
+    people = (load(folder / ep["cast"]) if isinstance(ep["cast"], str) else {"people": ep["cast"]})["people"]
+    for c in people:
+        for key, why in (("who", "who this is in the story"), ("only_his", "the one thing nobody else in the film has")):
+            if empty(c.get(key)): r.fail("D1", f"cast {c.get('id')}.{key} is empty: {why}")
+        if not any(not empty(x.get("ref")) for x in c.get("refs", [])): r.fail("D1", f"cast {c.get('id')} has no reference. Look at something real before you draw")
+    for a, b in itertools.combinations(people, 2):
+        if alike(a, b) > .7: r.fail("D1", f"{a['id']} and {b['id']} would look like brothers. Change age, weight, nose, jaw or hair")
+    if len(ep.get("proofs", {}).get("animatic") or "") < 20: r.fail("D2", "proofs.animatic: write what a fresh reader understood from the grey version, before any finished drawing")
+    if empty(ep.get("animatic")) or not (folder / ep["animatic"]).is_file(): r.fail("D2", "there's no animatic yet. Run: studio.py rough")
+    for s, path, take in drawn(ep, folder):
+        sid, recipe = s["id"], folder / "takes" / f"{s['id']}.json"
+        if take is None: r.fail("D3", f"{sid} has no finished drawings. Run: studio.py take"); continue
+        if not recipe.is_file() or take["recipe"] != sha(recipe): r.fail("D3", f"{sid}: the recipe changed after it was drawn. Draw it again")
+        elif take.get("cast") != cast_code(people, {p["who"] for p in load(recipe).get("people", [])}): r.fail("D3", f"{sid}: somebody in it changed in the cast after it was drawn. Draw it again")
+        if [take["first"], take["length"], take["fps"]] != [s["from"], s["to"] - s["from"], ep["fps"]]: r.fail("D3", f"{sid}: the shot moved or changed length after it was drawn. Draw it again")
+        if any(not (path.parent / d["file"]).is_file() or sha(path.parent / d["file"]) != d["sha256"] for d in take["drawings"]): r.fail("D3", f"{sid}: a drawing is missing or was changed by hand. Run: studio.py seal")
+        for text in take.get("problems", []): r.fail("D4", f"{sid}: {text}")
+        if recipe.is_file() and empty(s.get("hold")) and (s["to"] - s["from"]) / ep["fps"] > 1.2:
+            for p in load(recipe).get("people", []):
+                if "walk" not in p and len(p.get("keys", [])) < 3: r.fail("D5", f"{sid}: {p['who']} has {len(p.get('keys', []))} poses. A move needs three at least: before, the change, after")
+    card = folder / f"drawings-{takes_code(ep, folder)[:12]}.json"
+    if not card.exists(): r.fail("D6", "nobody has looked at these exact drawings. Run: studio.py card, then use skills/drawing-critic.md"); return
+    rev, seen = load(card), {}
+    if empty(rev.get("reviewer")) or rev.get("fresh_context") is not True: r.fail("D6", "name the reviewer, and use one who didn't make the drawings")
+    for key in DRAWN:
+        note = rev.get("passes", {}).get(key) or ""
+        if len(note) < 20 or not re.search(r"\d", note): r.fail("D6", f"drawing review {key}: too thin, or it names no shot and drawing")
+        elif norm(note) in seen: r.fail("D6", f"drawing review {key} repeats {seen[norm(note)]} word for word")
+        seen.setdefault(norm(note), key)
+    counted = {str(h.get("shot")) for h in rev.get("hands", []) if h.get("fingers") in range(6) and not empty(h.get("reads"))}
+    for s, _, take in drawn(ep, folder):
+        if take and s["id"] not in counted: r.fail("D6", f"{s['id']}: nobody counted the fingers and said what the hands are doing")
+    for issue in rev.get("issues", []):
+        if issue.get("severity") == "block" and empty(issue.get("fixed_in")): r.fail("D6", f"open problem at {issue.get('at')}: {issue.get('problem')}")
+
 def check_contacts(ep, r, folder):
     """Compare positions the renderer exported: held things stay together, planted things stay put, round things roll."""
     contacts, path = [dict(c, **{k: at(ep, c[k]) for k in ("from", "to")}) for c in ep.get("contacts", [])], folder / "anchors.json"
@@ -540,7 +602,7 @@ def check_release(ep, r, folder, ask=None):
         if not (made.is_file() and film.is_file() and plan.get("sha256") == sha(made) and plan.get("made_from") == sha(film) and plan.get("frames") == ask):
             r.fail("L5", f"{platform} needs the version without the like line, made from this exact film. Run: facebook")
 
-CHECKS = [check_pick, check_story, check_voice, check_board, check_cut, check_release]
+CHECKS = [check_pick, check_story, check_voice, check_board, check_draw, check_cut, check_release]
 
 def prepared(folder):
     """The record, with the end of the answer named so other times can hang on it."""
@@ -659,7 +721,7 @@ def show_fails(fails):
 def next_step(folder):
     ep, results = run_checks(folder)
     stage = next((s for s in STAGES if any(row[0] == "FAIL" for row in results[s])), None)
-    length = f"{at(ep, ep['total']) / ep['fps']:.1f} s" if stage in (None, "cut", "release") else "length still open"
+    length = f"{at(ep, ep['total']) / ep['fps']:.1f} s" if stage in (None, "draw", "cut", "release") else "length still open"
     print(f"{ep['id']} | {ep.get('treatment') or 'no treatment yet'} | {ep['fps']} fps | {length}")
     for shot, n in ep.get("tries", {}).items():
         if n >= 3: print(f"{shot} has failed {n} times. Restage it simpler instead of trying again")

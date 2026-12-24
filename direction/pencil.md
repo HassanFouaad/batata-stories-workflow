@@ -8,7 +8,7 @@ Drawn key poses, documents, and marks that change. Use it when the turn happens 
 
 ## Cast the face
 
-- One sheet per person: front, three-quarter and profile, the beats from [performance](performance.md), both hands, and one detail that's only theirs.
+- One sheet per person, made by `studio.py cast`: four sides, two faces, and one detail that's only theirs. [Drawing](drawing.md) has the rest.
 - Lock age, hairline, writing hand and clothes. Hold every new drawing next to the sheet before you use it.
 - Make the eyes big enough to have a direction. The white on one side of the iris tells us where somebody is looking.
 
@@ -18,6 +18,7 @@ Drawn key poses, documents, and marks that change. Use it when the turn happens 
 - Separate what moves: eyelids, hand, jaw, paper. Leave the rest still.
 - No drawing of a person or a prop appears in more than four shots.
 - A slight wobble in the line keeps living things alive. Furniture doesn't get one.
+- Lines are thin, tinted with the colour beside them, and gone where the light hits. No black border round people.
 
 ## Let the pencil think
 

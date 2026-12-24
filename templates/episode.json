@@ -29,6 +29,7 @@
  "answer_terms": [],
  "reveal_line": "",
  "claims": [],
+ "cast": "",
  "lines": [
   {"id": "like", "kind": "ask", "text": "ولو الفيديو عجبك… ما تنساش اللايك."}
  ],
@@ -45,7 +46,8 @@
  "contacts": [],
  "reveal": {"from": "?", "full": "?", "clear_until": "?", "words_on_screen": 0},
  "assets": [],
- "proofs": {"opening": "", "hardest": "", "ending": ""},
+ "animatic": "",
+ "proofs": {"animatic": "", "opening": "", "hardest": "", "ending": ""},
  "candidate": "",
  "release": {
   "youtube": {"ai_use": null, "why": ""},

@@ -30,6 +30,19 @@ def write(folder, ep):
     b.save(folder / "words.json", ep.get("words", []))
     b.save(folder / "episode.json", {k: v for k, v in ep.items() if k != "words"})
 
+def desk(folder, cast="cast.json", people=("carver",)):
+    """Finished takes, a grey version and a critic's card, standing in for what studio.py makes."""
+    if not (folder / cast).exists():
+        b.save(folder / cast, {"people": [{"id": p, "who": "somebody", "only_his": "a hooked nose", "body": {"age": .3 + .3 * i, "weight": .2 + .3 * i, "muscle": .9 - .4 * i, "height": .3 + .3 * i}, "sliders": {f"nose/{i}": .8}, "hair": {"line": [1 + i, 1]}, "refs": [{"for": "the face", "ref": "a photograph"}]} for i, p in enumerate(people)]})
+    (folder / "takes").mkdir(exist_ok=True); (folder / "grey.mp4").write_bytes(b"grey")
+    ep = b.prepared(folder)
+    for s in b.timeline(ep)["shots"]:
+        if not s.get("who"): continue
+        out = folder / "drawn" / s["id"]; out.mkdir(parents=True); recipe = folder / "takes" / f"{s['id']}.json"
+        b.save(recipe, {"people": [{"who": people[0], "keys": [{"when": 0}, {"when": 6}, {"when": 12}]}]}); (out / "0000.png").write_bytes(s["id"].encode())
+        b.save(out / "take.json", {"shot": s["id"], "first": s["from"], "length": s["to"] - s["from"], "fps": ep["fps"], "recipe": b.sha(recipe), "cast": b.cast_code(b.load(folder / cast)["people"], {people[0]}), "problems": [], "drawings": [{"file": "0000.png", "sha256": b.sha(out / "0000.png")}]})
+    b.save(folder / f"drawings-{b.takes_code(ep, folder)[:12]}.json", {"reviewer": "fresh context 2", "fresh_context": True, "issues": [], "hands": [{"shot": s["id"], "fingers": 5, "reads": "holding a page"} for s, _, _ in b.drawn(ep, folder)], "passes": {k: f"looked at {k} in s1, drawing 0014, nothing wrong" for k in b.DRAWN}})
+
 def sample(folder):
     """A complete episode that passes every gate."""
     ep, lines, clock, heard = b.load(ROOT / "templates" / "episode.json"), [], 0.2, []
@@ -75,12 +88,13 @@ def sample(folder):
     for name in [f"a{i + 1}" for i in range(len(lines))] + ["paper"]:
         (folder / name).write_bytes(name.encode())
         ep["assets"].append({"id": name, "file": name, "sha256": b.sha(folder / name), "licence": "own", "evidence": "made here", "commercial": True})
-    ep["proofs"] = {k: "the reader saw a man reading an empty page" for k in ("opening", "hardest", "ending")}
+    ep["proofs"] = {k: "the reader saw a man reading an empty page" for k in ("animatic", "opening", "hardest", "ending")}; ep.update(cast="cast.json", animatic="grey.mp4")
     (folder / "film.mp4").write_bytes(b"render one")
     ep["candidate"] = "film.mp4"
     ep["release"].update(youtube={"ai_use": True, "why": "synthetic narrator"}, facebook={"ai_info": True, "why": "realistic synthetic voice"}, instagram={"ai_info": True, "why": "same voice"},
                          sources_in_words="قصة متخيلة للاختبار", owner_permission="owner, 2026-12-23")
     write(folder, ep)
+    desk(folder)
     (folder / "film-facebook.mp4").write_bytes(b"render one, shorter")
     for platform in ("facebook", "instagram"):
         ep["release"][platform].update(file="film-facebook.mp4", sha256=b.sha(folder / "film-facebook.mp4"), made_from=b.sha(folder / "film.mp4"), frames=b.ask_starts(b.prepared(folder)))
@@ -283,6 +297,37 @@ class Gates(unittest.TestCase):
         def clip(e): e["total"] = e["shots"][-1]["to"] = e["reveal"]["clear_until"] = e["words"][-1]["id"] + ".out+2"
         self.breaks("T12", clip)
     def test_light_jumps_sides_in_one_place(self): self.breaks("T13", lambda e: e["shots"][5].update(light="window, right"))
+
+    # the drawing desk
+    def test_nobody_was_cast(self): self.breaks("D0", lambda e: e.update(cast=""))
+    def test_person_nobody_looked_up(self):
+        self.edit("cast.json", lambda c: c["people"][0].update(refs=[])); self.assertIn("D1", self.codes())
+    def test_person_with_nothing_of_his_own(self):
+        self.edit("cast.json", lambda c: c["people"][0].update(only_his="")); self.assertIn("D1", self.codes())
+    def test_two_people_who_look_like_brothers(self):
+        self.edit("cast.json", lambda c: c["people"].append(dict(c["people"][0], id="clerk", who="somebody else"))); self.assertIn("D1", self.codes())
+        self.edit("cast.json", lambda c: c["people"][1].update(body={"age": .9, "weight": .9, "muscle": .2, "height": .8}, sliders={"chin/chin-width-incr": .8}, hair={"style": "bald"})); self.assertNotIn("D1", self.codes())
+    def test_grey_version_nobody_watched(self):
+        self.breaks("D2", lambda e: e["proofs"].update(animatic=""))
+        self.breaks("D2", lambda e: e.update(animatic="gone.mp4"))
+    def test_shot_without_finished_drawings(self): shutil.rmtree(self.folder / "drawn" / "s3"); self.assertIn("D3", self.codes())
+    def test_person_changed_after_they_were_drawn(self): self.edit("cast.json", lambda c: c["people"][0]["sliders"].update({"nose/new": 1})); self.assertIn("D3", self.codes())
+    def test_a_recipe_without_who_on_the_board_still_counts(self):
+        self.edit("episode.json", lambda ep: ep["shots"][2].pop("who")); shutil.rmtree(self.folder / "drawn" / b.timeline(b.prepared(self.folder))["shots"][2]["id"]); self.assertIn("D3", self.codes())
+    def test_a_note_about_a_person_changes_no_drawing(self): self.edit("cast.json", lambda c: c["people"][0].update(who="somebody else")); self.assertNotIn("D3", self.codes())
+    def test_recipe_changed_after_it_was_drawn(self): self.edit("takes/s3.json", lambda t: t["people"][0]["keys"].append({"when": 20})); self.assertIn("D3", self.codes())
+    def test_shot_moved_after_it_was_drawn(self): self.breaks("D3", lambda e: (e["shots"][2].update({"to": e["shots"][2]["to"][:-1] + "6"}), e["shots"][3].update({"from": e["shots"][2]["to"]})))
+    def test_drawing_changed_by_hand(self): (self.folder / "drawn" / "s3" / "0000.png").write_bytes(b"touched up"); self.assertIn("D3", self.codes())
+    def test_body_that_cannot_do_it(self): self.edit("drawn/s3/take.json", lambda t: t.update(problems=["carver.hand.R can't reach by 40 mm"])); self.assertIn("D4", self.codes())
+    def test_two_poses_are_not_a_move(self): self.edit("takes/s1.json", lambda t: t["people"][0]["keys"].pop()); self.assertIn("D5", self.codes())
+    def test_walk_needs_no_poses(self):
+        def walk(t): t["people"][0].pop("keys"); t["people"][0]["walk"] = {"from": [0, 0], "to": [0, -2]}
+        self.edit("takes/s1.json", walk); self.assertNotIn("D5", self.codes())
+    def test_new_drawings_need_a_new_critic(self): self.edit("drawn/s3/take.json", lambda t: t.update(version=2)); self.assertIn("D6", self.codes())
+    def test_maker_judges_own_drawings(self): self.edit("drawings-*.json", lambda c: c.update(fresh_context=False)); self.assertIn("D6", self.codes())
+    def test_hand_nobody_counted(self): self.edit("drawings-*.json", lambda c: c["hands"].pop()); self.assertIn("D6", self.codes())
+    def test_open_problem_in_a_drawing(self): self.edit("drawings-*.json", lambda c: c["issues"].append({"at": "s1 0014", "problem": "six fingers", "severity": "block", "fixed_in": ""})); self.assertIn("D6", self.codes())
+    def test_critic_has_no_exceptions(self): self.breaks("D6", lambda e: (e.update(exceptions=[{"check": "D6", "reason": "there was no time to ask anybody else"}]), next(self.folder.glob("drawings-*.json")).unlink()))
 
     # movement
     def test_hand_slips_off_the_handle(self):

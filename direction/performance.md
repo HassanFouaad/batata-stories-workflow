@@ -1,6 +1,6 @@
 # Acting, camera, light and weight
 
-For both treatments. The numbers are starting points at 24 frames a second. Trust your eye over them and note what you changed.
+For both treatments. [Directing](directing.md) comes before this page, and [drawing](drawing.md) after it. The numbers are starting points at 24 frames a second. Trust your eye over them and note what you changed.
 
 ## Acting
 
@@ -83,7 +83,7 @@ Can't make a touch believable? Move closer, put something in front of it, or cut
 
 ## Say what touches what
 
-Declare every hand on a handle, planted foot and rolling object. The renderer writes the same positions it draws with into `anchors.json`, and the checker compares them frame by frame.
+Declare every hand on a handle, planted foot and rolling object. `studio.py anchors` measures them on the finished bodies and writes `anchors.json`, and the checker compares them frame by frame. For a hold, `a` is `tenant.grip.R` and `b` is `letter.grip.R`. For a planted foot, `a` is `tenant.foot.L`.
 
 ```json
 {"contacts": [{"id": "k1", "a": "tenant.hand", "b": "door.handle", "from": "w12", "to": "w12+18", "px": 3},

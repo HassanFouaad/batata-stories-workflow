@@ -44,4 +44,4 @@ An invented moment, without words: a tenant pays for a flat he never enters.
 
 Ask somebody who hasn't read this what happened. You want «بييجي كل شهر وما بيدخلش».
 
-Then go back to [performance](performance.md) for the movement.
+The same poses serve both treatments. Set `"look": "museum"` in the recipe and `tools/ink.py` cuts them out of paper: [drawing](drawing.md). Then go to [motion](motion.md).

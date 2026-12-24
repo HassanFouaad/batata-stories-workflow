@@ -19,6 +19,9 @@
 !/long/finish.md
 !/direction/
 !/direction/identity.md
+!/direction/directing.md
+!/direction/drawing.md
+!/direction/motion.md
 !/direction/performance.md
 !/direction/museum.md
 !/direction/pencil.md
@@ -27,6 +30,7 @@
 !/skills/source-check.md
 !/skills/egyptian-ear.md
 !/skills/cold-reader.md
+!/skills/drawing-critic.md
 !/cases/
 !/cases/old-mistakes.md
 !/cases/worked-example.md
@@ -34,9 +38,15 @@
 !/templates/episode.json
 !/templates/film.json
 !/templates/chapter.json
+!/library/
+!/library/starter.json
 !/tools/
 !/tools/batata.py
 !/tools/film.py
+!/tools/studio.py
+!/tools/rig.py
+!/tools/ink.py
 !/tools/test_batata.py
 !/tools/test_film.py
+!/tools/test_studio.py
 !/TOOLS-AND-SKILLS.md

@@ -26,5 +26,13 @@ Each of these happened in an earlier film or version. The code or pass on the ri
 | Both films ended on a title | P6 |
 | Posts with the AI voice went up without the AI label | L4 |
 | A line was cut from the script and stayed in the recording | V1 |
+| Hands drawn from memory, with fingers beside the tool instead of round it | D4, the critic's `hands` |
+| Grown men under five heads tall | D4 |
+| Six people with one face and six hats | D1, the critic's `people` |
+| A kilt that stood up by itself when he sat down | Cloth in `rig.py`, the critic's `clothes` |
+| A stonemason carving the air | The critic's `poses` |
+| Walkers with both soles flat and one foot off the ground | `walk`, M2 |
+| Heavy black borders round everybody | The `pencil` look, the test for thin lines |
+| Blender sat on the machine and no page said to use it | `studio.py doctor`, WORKFLOW rule 9 |
 
 Add a row when something gets past us. Say what a viewer saw, then add a check or a question that would have stopped it. If neither would, write that down too.

@@ -1,0 +1,288 @@
+#!/usr/bin/env python3
+"""The drawing desk. It reads a film's record, fills names in from the library, has Blender hold the pose and draws it in 2D.
+
+  doctor                       check Blender, MPFB, NumPy, OpenCV, FFmpeg and the graphics card, then draw one test figure
+  library [WORD]               what's there already: people, poses, clothes, props, looks
+  cast    FOLDER [WHO...]      a model sheet for each person, with sizes measured on the body
+  pose    FOLDER SHOT [--at F] one quick drawing, to try the staging
+  rough   FOLDER               the whole film in grey, cut to the recorded voice (the animatic)
+  take    FOLDER SHOT...       the finished drawings of a shot
+  sheet   FOLDER SHOT...       what a reviewer needs: hands and faces enlarged, black shapes, greys, phone size, the movement
+  anchors FOLDER               adds the contact points of every finished take to anchors.json
+  card    FOLDER               a blank card for whoever judges these exact drawings
+  seal    FOLDER SHOT          accept drawings somebody touched up by hand, in Krita for example
+  keep    FOLDER KIND NAME     move something good from this film into the shared library
+
+FOLDER is a reel or one chapter. Needs Python 3.9 or later, numpy, opencv-python-headless, Blender 4.2 or later with MPFB, and FFmpeg for rough.
+BATATA_BLENDER can point to Blender, or to a Python that has the bpy module.
+"""
+import argparse, copy, glob, hashlib, json, math, os, re, shutil, subprocess, sys, tempfile
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+KINDS = "people poses clothes props looks".split()
+SIZES = {"reel": [1080, 1920], "chapter": [1920, 1080]}
+
+
+# ------------------------------------------------------------------ files
+
+def load(path):
+    try: return json.loads(Path(path).read_text(encoding="utf-8-sig"))
+    except FileNotFoundError: sys.exit(f"{path} doesn't exist")
+    except json.JSONDecodeError as err: sys.exit(f"{path} isn't valid JSON: {err}")
+
+def save(path, data): Path(path).parent.mkdir(parents=True, exist_ok=True); Path(path).write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+def digest(path): return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+def merge(a, b):
+    """b laid over a. Lists and plain values are replaced, dictionaries are merged."""
+    if not (isinstance(a, dict) and isinstance(b, dict)): return copy.deepcopy(b)
+    out = copy.deepcopy(a)
+    for k, v in b.items(): out[k] = merge(out[k], v) if k in out else copy.deepcopy(v)
+    return out
+
+def shared(folder):
+    """The library every film adds to. It sits beside ledger.json, outside the repository."""
+    for up in [Path(folder).resolve(), *Path(folder).resolve().parents][:5]:
+        if (up / "ledger.json").exists() or (up / "library.json").exists(): return up / "library.json"
+    return Path(folder).resolve().parent / "library.json"
+
+def library(folder=None):
+    lib = load(HERE.parent / "library" / "starter.json"); own = shared(folder) if folder else None
+    return merge(lib, load(own)) if own and own.exists() else lib
+
+def pick(lib, kind, name):
+    if name in lib.get(kind, {}): return copy.deepcopy(lib[kind][name])
+    near = ", ".join(sorted(lib.get(kind, {}))) or "nothing yet"; sys.exit(f"there's no «{name}» in {kind}. There is: {near}")
+
+
+# ------------------------------------------------------------------ from the record to a job
+
+def walk(start, end, frames, step=.56, pace=13, first="L", k=1.0):
+    """Keys for a walk whose feet never slide. start and end are where the hips are, pace is frames for one step."""
+    dx, dy = end[0] - start[0], end[1] - start[1]; far = math.hypot(dx, dy) or 1e-6; d = (dx / far, dy / far); left = (-d[1], d[0]); yaw = math.degrees(math.atan2(d[0], -d[1])); keys = []
+    if far > 1e-3: step = far / max(1, round(far / step)); pace = frames / (far / step)
+    at = lambda s, side, z=None: [start[0] + d[0] * s + left[0] * side, start[1] + d[1] * s + left[1] * side] + ([] if z is None else [z])
+    soft = lambda t: t * t * (3 - 2 * t)
+    def foot(f, odd):
+        t = (f / pace + odd) / 2; n = math.floor(t); u = t - n; base = (2 * n - odd) * step + step * .5 + .09               # the ball of the foot lands ahead of the hips
+        if u < .6: return base, 0.0, max(0, (u - .38) / .22) * 40 - max(0, (.09 - u) / .09) * 14
+        s = (u - .6) / .4; return base + 2 * step * soft(s), .07 * math.sin(math.pi * s) ** .8, 40 * (1 - s) ** 1.6 - 14 * max(0, (s - .6) / .4)
+    for f in range(frames + 1):
+        p = f / pace; swing = math.cos(math.pi * p) * (1 if first == "L" else -1); body = p * step; z = .893 - .013 * math.cos(2 * math.pi * (p - .10)); feet, hands = {}, {}
+        for side, sg, odd in (("L", 1, 0 if first == "L" else 1), ("R", -1, 1 if first == "L" else 0)):
+            s, lift, heel = foot(f, odd); feet[side] = {"at": at(s, .085 * sg), "lift": lift, "heel": heel, "turn": yaw + 6 * sg, "knee": [.08 * sg, -1, .1]}
+            reach = -.16 * swing * sg; hands[side] = {"at": at(body + reach, .26 * sg, .815 + .045 * abs(reach) / .16), "palm": rot([-sg, .1, 0], yaw), "point": rot([0, -.18 - .5 * reach, -1], yaw), "shape": "rest", "elbow": [.45 * sg, 1, -.2]}
+        keys.append({"f": f, "ease": "line", "root": {"at": at(body, .012 * math.sin(math.pi * p), z), "lean": 3, "turn": yaw + 4 * swing}, "spine": {"bend": 3, "turn": -8 * swing}, "feet": feet, "hands": hands, "head": {"look": at(body + 6, 0, 1.5)}, "eyes": at(body + 6, 0, 1.5)})
+    return keys
+
+def rot(v, yaw): c, s = math.cos(math.radians(yaw)), math.sin(math.radians(yaw)); return [round(v[0] * c - v[1] * s, 5), round(v[0] * s + v[1] * c, 5), v[2]]
+
+def shot_times(folder, shot):
+    """First frame and length of a shot, from the film's own clock."""
+    import batata
+    ep = batata.prepared(Path(folder)); name, _, part = shot.partition("-"); row = next((s for s in ep.get("shots", []) if s["id"] in (shot, name)), None)
+    if row is None: sys.exit(f"{shot} isn't on the board")
+    first = batata.at(ep, row["from"]); return ep, row, first, 1 if part and row["id"] != shot else batata.at(ep, row["to"]) - first      # s3-place is the empty room behind s3: one drawing
+
+def when(ep, first, x):
+    """A number counts frames from the start of the shot. Anything else is a cue such as w12+4."""
+    if isinstance(x, (int, float)): return int(x)
+    import batata
+    return batata.at(ep, x) - first
+
+def person(lib, cast, p, ep, first, length):
+    who = merge(next((c for c in cast["people"] if c["id"] == p["who"]), None) or sys.exit(f"{p['who']} isn't in the cast"), {k: v for k, v in p.items() if k not in ("who", "keys", "walk")}); who["id"] = p["who"]
+    who["wears"] = [merge(pick(lib, "clothes", g if isinstance(g, str) else g["use"]), {"id": g} if isinstance(g, str) else {"id": g["use"], **g}) for g in who.get("wears", [])]
+    if "walk" in p: w = p["walk"]; keys = walk(w["from"], w["to"], length, w.get("step", .56), w.get("pace", 13), w.get("first", "L"))
+    else: keys = []
+    for key in p.get("keys", []):
+        pose = merge(pick(lib, "poses", key["pose"]), key) if "pose" in key else copy.deepcopy(key); pose["f"] = when(ep, first, key.get("when", 0)); pose.setdefault("eyes", pose.get("head", {}).get("look"))
+        if "walk" in p:                                            # a key during a walk only changes what it names
+            for k in keys:
+                if k["f"] >= pose["f"]: k.update({n: merge(k.get(n, {}), v) if isinstance(v, dict) else v for n, v in key.items() if n not in ("when", "pose", "ease")})
+        else: keys.append(pose)
+    who["keys"] = sorted(keys, key=lambda k: k["f"]) or sys.exit(f"{p['who']} has no pose in this shot"); return who
+
+def resolve(folder, shot, **changes):
+    """Everything rig.py needs, with no names left to look up."""
+    folder = Path(folder); ep, row, first, length = shot_times(folder, shot); lib, take = library(folder), load(folder / "takes" / f"{shot}.json"); base = folder / "takes" / f"{shot.partition('-')[0]}.json"
+    if length == 1 and "-" in shot: take = {**({k: v for k, v in load(base).items() if k in ("camera", "lamp", "look")} if base.exists() else {}), "look_changes": {"ground": "drawn", "boil": 0}, "on": 1, **take}; take["camera"] = take["camera"][:1]      # a place is seen by the camera of its shot
+    cast = load(folder / ep["cast"]) if isinstance(ep.get("cast"), str) else {"people": ep.get("cast") or []}
+    look = merge(pick(lib, "looks", take.get("look") or ep["treatment"]), take.get("look_changes", {})); props = []
+    for p in take.get("props", []):
+        full = merge(pick(lib, "props", p["use"]) if "use" in p else {}, p); full.setdefault("id", p.get("use")); full["keys"] = [dict(k, f=when(ep, first, k.get("when", 0))) for k in p.get("keys", [{"at": [0, 0, 0]}])]; props.append(full)
+    return {"shot": shot, "first": first, "length": length, "fps": ep["fps"], "on": take.get("on", 2), "size": SIZES[ep.get("format") or "reel"], "scale": take.get("scale", 2), "look": look, "lamp": take.get("lamp", {"from": [.8, -.7, .9]}), "props": props,
+            "camera": {"keys": [dict(k, f=when(ep, first, k.get("when", 0))) for k in take["camera"]]}, "people": [person(lib, cast, p, ep, first, length) for p in take.get("people", [])], "python": sys.executable, **changes}
+
+
+# ------------------------------------------------------------------ Blender
+
+def blender():
+    own = os.environ.get("BATATA_BLENDER"); found = [own] if own else [shutil.which("blender")] + sorted(glob.glob(r"C:\Program Files\Blender Foundation\Blender*\blender.exe"), key=lambda p: [int(n) for n in re.findall(r"\d+", p)], reverse=True) + ["/Applications/Blender.app/Contents/MacOS/Blender"]
+    path = next((p for p in found if p and Path(p).exists()), None); return path or sys.exit("Blender wasn't found. Install 4.2 or later, or set BATATA_BLENDER to it")
+
+def run(job, out):
+    out = Path(out).resolve(); out.mkdir(parents=True, exist_ok=True); job["out"] = str(out); save(out / "job.json", job); app = blender()
+    cmd = [app, str(HERE / "rig.py"), "--", str(out / "job.json")] if Path(app).stem.lower().startswith("python") else [app, "-b", "--factory-startup", "--python-exit-code", "3", "-P", str(HERE / "rig.py"), "--", str(out / "job.json")]
+    (out / "report.json").unlink(missing_ok=True); log = out / "blender.log"
+    with log.open("wb") as f: done = subprocess.run(cmd, stdout=f, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)      # straight to the file, so a long job can be watched
+    if done.returncode or not (out / "report.json").exists(): tail = [l for l in log.read_text(encoding="utf-8", errors="replace").splitlines() if l.strip() and not l.startswith(("Fra:", "Freeing", "Error: Not freed"))][-6:]; sys.exit(f"Blender stopped. The end of {log} says:\n  " + "\n  ".join(tail))
+    return load(out / "report.json")
+
+def problems(report):
+    """What the body itself says is wrong. Fix these before anybody looks at the drawing."""
+    out = []
+    for name, s in report["strain"].items():
+        if s["short_mm"] > 6: out.append(f"{name} can't reach by {s['short_mm']} mm. Move the body closer or the target nearer")
+        if name.split(".")[1] == "hand" and s["twist"] > 105: out.append(f"{name} is twisted {s['twist']}°. Turn the object, or move the elbow")
+        if name.split(".")[1] == "hand" and s["bend"] > 78: out.append(f"{name} bends {s['bend']}° at the wrist. Turn the object, or move the elbow")
+    for name, frames in report["touch"].items():
+        loose = [f for f, t in frames.items() if t["gap_mm"] > 1 or t["touching"] < 25]; deep = [f for f, t in frames.items() if t["deepest_mm"] > 9]
+        if loose: out.append(f"{name} isn't really holding it in drawing {loose[0]}")
+        if deep: out.append(f"{name} sinks {frames[deep[0]]['deepest_mm']} mm into the object in drawing {deep[0]}")
+    for name, frames in report.get("pierced", {}).items(): cloth, limb = name.split("|"); out.append(f"the {limb} goes through {cloth} in drawing {frames[0]}. Start from an easier pose, slow the move down, or choose looser cloth")
+    for who, m in report["sizes"].items():
+        if m["child"]: continue
+        for key, low, high in (("heads_tall", 6.8, 8.2), ("hand_to_face", .85, 1.2), ("foot_to_forearm", .88, 1.18)):
+            if not low <= m[key] <= high: out.append(f"{who}: {key} is {m[key]}. A grown body sits between {low} and {high}")
+    return out
+
+
+# ------------------------------------------------------------------ pictures for people
+
+def paper(img, tone=(215, 234, 243)):
+    import numpy as np
+    a = img[..., 3:].astype("f4") / 255; return (img[..., :3] * a + np.array(tone, "f4") * (1 - a)).astype("uint8")
+
+def tile(images, across, size, names=()):
+    import cv2, numpy as np
+    w, h = size; rows = math.ceil(len(images) / across); page = np.full((rows * (h + 26), across * w, 3), 245, "uint8")
+    for i, im in enumerate(images):
+        k = min(w / im.shape[1], h / im.shape[0]); im = cv2.resize(im, (max(1, int(im.shape[1] * k)), max(1, int(im.shape[0] * k))), interpolation=cv2.INTER_AREA if k < 1 else cv2.INTER_CUBIC); y, x = i // across * (h + 26), i % across * w; page[y:y + im.shape[0], x:x + im.shape[1]] = im
+        if i < len(names): cv2.putText(page, names[i], (x + 6, y + h + 18), cv2.FONT_HERSHEY_SIMPLEX, .5, (40, 40, 40), 1, cv2.LINE_AA)
+    return page
+
+def write(path, img): import cv2; Path(path).write_bytes(cv2.imencode(Path(path).suffix, img)[1].tobytes()); print("wrote", path)
+def picture(path): import cv2, numpy as np; return cv2.imdecode(np.frombuffer(Path(path).read_bytes(), "uint8"), cv2.IMREAD_UNCHANGED)
+
+def sheet(out):
+    """Six looks at one take. A reviewer who only sees these can still catch nearly everything."""
+    import cv2, numpy as np
+    out = Path(out); rep, anchors, job = load(out / "report.json"), load(out / "anchors.json"), load(out / "job.json"); names = rep["drawings"]; some = [names[round(i * (len(names) - 1) / min(7, max(1, len(names) - 1)))] for i in range(min(8, len(names)))]; W, H = job["size"]; crops, labels = [], []
+    pages = {n: picture(out / n) for n in some}
+    for n in some:
+        f, img = str(int(n[:4])), paper(pages[n])
+        for a, r in [(k, .105) for k in anchors if ".hand." in k] + [(k, .13) for k in anchors if k.endswith(".face") and k.split(".")[0] in rep["sizes"]]:
+            x, y = anchors[a][f]; r = int(r * min(W, H) * rep.get("body_px", {}).get(a.split(".")[0], 900) / 900) or 60
+            if not (0 < x < W and 0 < y < H): continue
+            y0, x0 = max(0, int(y - r)), max(0, int(x - r)); crops.append(img[y0:int(y + r), x0:int(x + r)]); labels.append(f"{a} {f}")
+    if crops: write(out / "sheet-hands-and-faces.jpg", tile(crops, 6, (300, 300), labels))
+    flat = [paper(pages[n]) for n in some]; black = [np.repeat(np.where(pages[n][..., 3:] > 200, 20, 240).astype("uint8"), 3, 2) for n in some]; grey = [cv2.cvtColor(cv2.cvtColor(i, cv2.COLOR_BGR2GRAY), cv2.COLOR_GRAY2BGR) for i in flat]; tall = (240, 427) if H > W else (427, 240)
+    write(out / "sheet-shapes.jpg", tile(flat + black + grey, len(some), tall, [n[:4] for n in some]))
+    onion = np.full((H, W, 3), 243, "f4")
+    for i, n in enumerate(some): a = (pages[n][..., 3:] > 200) * (.18 + .5 * i / len(some)); onion = onion * (1 - a) + np.array([150 - 14 * i, 120 - 8 * i, 60 + 18 * i], "f4") * a
+    onion = onion.astype("uint8")
+    for a, path in anchors.items():
+        if ".hand." in a or a.endswith((".tip", ".face")):
+            pts = [(int(x), int(y)) for x, y in path.values()]
+            for p, q in zip(pts, pts[1:]): cv2.line(onion, p, q, (30, 30, 200), 2, cv2.LINE_AA)
+            for p in pts: cv2.circle(onion, p, 4, (30, 30, 200), -1, cv2.LINE_AA)
+    write(out / "sheet-movement.jpg", cv2.resize(onion, (W // 2, H // 2), interpolation=cv2.INTER_AREA))
+
+
+# ------------------------------------------------------------------ commands
+
+def doctor():
+    """Say what's missing before anybody plans a film around it."""
+    ok = True
+    def line(good, name, text): nonlocal ok; ok &= bool(good); print(f"  {'ok  ' if good else 'FIX '} {name:9} {text}")
+    for mod, package in (("numpy", "numpy"), ("cv2", "opencv-python-headless")):
+        try: line(True, package, __import__(mod).__version__)
+        except ImportError: line(False, package, f"missing. Run: {Path(sys.executable).name} -m pip install {package}")
+    line(shutil.which("ffmpeg"), "ffmpeg", shutil.which("ffmpeg") or "missing. Only rough needs it"); app = blender(); line(True, "blender", app); lib = library()
+    with tempfile.TemporaryDirectory() as tmp:
+        key = dict(pick(lib, "poses", "stand"), f=0); job = {"shot": "test", "first": 0, "length": 1, "fps": 24, "on": 1, "size": [540, 960], "scale": 1, "look": pick(lib, "looks", "pencil"), "lamp": {"from": [.8, -.7, .9]}, "props": [dict(pick(lib, "props", "floor"), id="floor", keys=[{"f": 0, "at": [0, 0, 0]}])], "camera": {"keys": [{"f": 0, "from": [1.5, -4.6, 1.2], "at": [0, 0, .88], "lens": 60}]}, "people": [{"id": "test", "keys": [key], "wears": []}], "python": sys.executable}
+        try: rep = run(job, tmp); log = (Path(tmp) / "blender.log").read_text(encoding="utf-8"); card = re.search(r"rendering on (.*)", log); line(True, "drawing", f"{rep['seconds']} s with Blender {rep['blender']}, on {card[1] if card else 'the processor'}"); bad = problems(rep); line(not bad, "body", "; ".join(bad) or f"{rep['sizes']['test']['heads_tall']} heads tall"); line(True, "mpfb", rep["mpfb"]); line(rep["ready"], "wardrobe", f"{rep['ready']} ready-made clothes and hair" if rep["ready"] else f"empty. Unzip the CC0 pack «MakeHuman system assets» into {rep['packs']}")
+        except SystemExit as err: line(False, "drawing", str(err))
+    print("Ready" if ok else "Not ready"); return int(not ok)
+
+def cast(folder, only):
+    """Each person from four sides, then the face from two."""
+    import batata, cv2, numpy as np
+    folder = Path(folder); ep = batata.prepared(folder); lib = library(folder); people = load(folder / ep["cast"])["people"] if isinstance(ep["cast"], str) else ep["cast"]; bad = []
+    for c in people:
+        if only and c["id"] not in only: continue
+        stand = pick(lib, "poses", "stand"); stand["eyes"] = stand["head"]["look"]; row = [person(lib, {"people": people}, {"who": c["id"], "at": [i * 1.05 - 1.57, 0], "facing": a, "keys": [dict(stand, when=0)]}, ep, 0, 1) for i, a in enumerate((0, 40, 90, 180))]
+        for i, r in enumerate(row): r["id"] = f"{c['id']}{i}"
+        base = {"shot": "cast", "first": 0, "length": 1, "fps": 24, "on": 1, "scale": 2, "look": pick(lib, "looks", "pencil" if ep["treatment"] == "both" else ep["treatment"]), "lamp": {"from": [.7, -.9, .8]}, "props": [dict(pick(lib, "props", "floor"), id="floor", keys=[{"f": 0, "at": [0, 0, 0]}])], "python": sys.executable}; out = folder / "drawn" / "cast" / c["id"]
+        rep = run(dict(copy.deepcopy(base), size=[1920, 1080], camera={"keys": [{"f": 0, "from": [0, -8.6, 1.1], "at": [0, 0, .86], "lens": 68}]}, people=row), out / "body"); eye = load(out / "body" / "report.json")["sizes"][row[0]["id"]]["height_cm"] / 100 * .935; faces = []
+        for i, a in enumerate((0, 55)): one = copy.deepcopy(row[0]); one.update(id=c["id"], at=[0, 0], facing=a); one["keys"][0]["f"] = 0; d = out / f"face{i}"; run(dict(copy.deepcopy(base), size=[1080, 1080], camera={"keys": [{"f": 0, "from": [.25, -1.75, eye + .02], "at": [0, -.05, eye - .05], "lens": 95}]}, people=[one]), d); faces.append(paper(picture(d / "0000.png")))
+        body = paper(picture(out / "body" / "0000.png")); face = np.vstack([cv2.resize(f, (540, 540), interpolation=cv2.INTER_AREA) for f in faces]); write(folder / "drawn" / "cast" / f"{c['id']}.png", np.hstack([body, face])); size = rep["sizes"][row[0]["id"]]; save(folder / "drawn" / "cast" / f"{c['id']}.json", size); found = [p for p in problems(rep) if "sinks" not in p and p.startswith(row[0]["id"])]; print(f"{c['id']}: {size['height_cm']} cm, {size['heads_tall']} heads tall"); [print("  " + p) for p in found]; bad += found
+    return int(bool(bad))
+
+def rough(folder):
+    """The film in grey against the voice. Shots with nobody in them become a plain card, so the timing is still true."""
+    import batata, cv2, numpy as np
+    folder = Path(folder); ep = batata.prepared(folder); tl = batata.timeline(ep); out = folder / "drawn" / "rough"; W, H = SIZES[ep.get("format") or "reel"]; w, h = W // 2, H // 2; fps, lines = ep["fps"], []; grey = {"style": "pencil", "paper": "#E8E6E1", "line": [2.2, 1.4, .8], "fold": .6, "boil": 0, "ground": "shadow", "cast": .25, "cast_colour": "#777777", "colours": {**{n: ["#BDB9B2", "#7F7B75"] for n in "skin face lips nail stone wood metal clay leather".split()}, **{n: ["#D9D6D0", "#9A968F"] for n in "linen sash cloth_a cloth_b paper".split()}, "hair": ["#55524E", "#3B3936"], "white": ["#F2F0EC", "#CFCBC4"], "iris": ["#222222", "#222222"], "ink": ["#222222", "#222222"]}}
+    for s in tl["shots"]:
+        made = []
+        if (folder / "takes" / f"{s['id']}.json").exists(): job = resolve(folder, s["id"], on=4, scale=.5, look=grey); d = out / s["id"]; rep = run(job, d); made = [(d / n, 4) for n in rep["drawings"]]; made[-1] = (made[-1][0], job["length"] - 4 * (len(made) - 1)); print(f"{s['id']}: {len(made)} grey drawings")
+        else: card = np.full((H, W, 3), 205, "uint8"); cv2.putText(card, f"{s['id']}  {s.get('size') or ''}", (W // 12, H // 2), cv2.FONT_HERSHEY_SIMPLEX, W / 600, (60, 60, 60), 3, cv2.LINE_AA); write(out / f"{s['id']}.png", card); made = [(out / f"{s['id']}.png", s["to"] - s["from"])]
+        for f, n in made:
+            flat = out / f"{s['id']}-{len(lines):04d}.jpg"; img = picture(f); img = paper(img, (225, 230, 232)) if img.shape[2] == 4 else img; flat.write_bytes(cv2.imencode(".jpg", cv2.resize(img, (w, h), interpolation=cv2.INTER_AREA))[1].tobytes()); lines.append((flat, n))
+    (out / "list.txt").write_text("".join(f"file '{f.resolve().as_posix()}'\nduration {n / fps:.6f}\n" for f, n in lines) + f"file '{lines[-1][0].resolve().as_posix()}'\n", encoding="utf-8"); voice = folder / str((ep.get("voice") or {}).get("file") or "none"); film = folder / "animatic.mp4"
+    cmd = ["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(out / "list.txt")] + (["-i", str(voice)] if voice.is_file() else []) + ["-vf", f"fps={fps},format=yuv420p", "-frames:v", str(tl["total"]), "-c:v", "libx264", "-crf", "20"] + (["-c:a", "aac", "-b:a", "160k"] if voice.is_file() else []) + [str(film)]
+    done = subprocess.run(cmd, capture_output=True, text=True); print(done.stderr.strip() or f"wrote {film}. Set animatic to animatic.mp4 and give it to a fresh reader" + ("" if voice.is_file() else ". There's no voice in it yet")); return done.returncode
+
+def card(folder):
+    import batata
+    ep = batata.prepared(Path(folder)); done = [t for _, _, t in batata.drawn(ep, Path(folder))]
+    if not done or None in done: sys.exit("not every shot with somebody in it has its finished drawings yet. Run: studio.py take")
+    path = Path(folder) / f"drawings-{batata.takes_code(ep, Path(folder))[:12]}.json"
+    if path.exists(): sys.exit(f"{path.name} already exists. A review is never overwritten")
+    save(path, {"reviewer": "", "fresh_context": False, "hands": [{"shot": s["id"], "drawing": "", "whose": "", "fingers": None, "thumb_side": None, "reads": ""} for s, _, t in batata.drawn(ep, Path(folder)) if t], "passes": dict.fromkeys(batata.DRAWN, ""), "weakest": ["", "", ""], "issues": []}); print("opened", path); return 0
+
+def seal(folder, shot):
+    d = Path(folder) / "drawn" / shot; t = load(d / "take.json"); changed = [x["file"] for x in t["drawings"] if digest(d / x["file"]) != x["sha256"]]
+    for x in t["drawings"]: x["sha256"] = digest(d / x["file"])
+    t["version"] += 1; t["touched_by_hand"] = sorted(set(t.get("touched_by_hand", [])) | set(changed)); save(d / "take.json", t); print(f"{shot}: {len(changed)} drawings changed by hand and accepted. The critic has to look again"); return 0
+
+def take(folder, shot, **changes):
+    import batata
+    ep = batata.prepared(Path(folder)); people = load(Path(folder) / ep["cast"])["people"] if isinstance(ep.get("cast"), str) else ep.get("cast") or []
+    out = Path(folder) / "drawn" / shot; job = resolve(folder, shot, **changes); old = load(out / "take.json") if (out / "take.json").exists() else {}
+    for f in out.glob("[0-9]*.png"): f.unlink()
+    rep = run(job, out); bad = problems(rep)
+    save(out / "take.json", {"shot": shot, "first": job["first"], "length": job["length"], "fps": job["fps"], "on": job["on"], "size": job["size"], "recipe": digest(Path(folder) / "takes" / f"{shot}.json"), "cast": batata.cast_code(people, {p["id"] for p in job["people"]}), "version": old.get("version", 0) + 1, "blender": rep.get("blender"), "problems": bad, "drawings": [{"file": n, "sha256": digest(out / n)} for n in rep["drawings"]]})
+    print(f"{shot}: {len(rep['drawings'])} drawings in {rep['seconds']} s, " + (f"{len(bad)} to fix" if bad else "nothing wrong with the body")); [print("  " + b) for b in bad]; return bad
+
+def main():
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"): stream.reconfigure(encoding="utf-8")
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument("command", choices="doctor library cast pose rough take sheet anchors card seal keep".split()); p.add_argument("rest", nargs="*"); p.add_argument("--at", default=0); p.add_argument("--quick", action="store_true", help="half size, for trying things out"); a = p.parse_args(); cmd, rest = a.command, a.rest
+    if cmd == "doctor": return doctor()
+    if cmd == "cast": return cast(rest[0], rest[1:])
+    if cmd == "rough": return rough(rest[0])
+    if cmd == "card": return card(rest[0])
+    if cmd == "seal": return seal(rest[0], rest[1])
+    if cmd == "library":
+        lib = library(Path.cwd()); word = (rest or [""])[0].lower()
+        for kind in KINDS: print(f"{kind:8}", ", ".join(n for n in sorted(lib.get(kind, {})) if word in n.lower()) or "-")
+        return 0
+    if cmd == "take": return int(any([take(rest[0], s, **({"scale": 1} if a.quick else {})) for s in rest[1:]]))
+    if cmd == "pose":
+        ep, _, first, _ = shot_times(rest[0], rest[1]); f = when(ep, first, int(a.at) if str(a.at).isdigit() else a.at); out = Path(rest[0]) / "drawn" / "try" / rest[1]; rep = run(resolve(rest[0], rest[1], only=[f], on=1, scale=1), out); write(out / "try.png", paper(picture(out / rep["drawings"][0]))); [print("  " + b) for b in problems(rep)]; return 0
+    if cmd == "sheet": [sheet(Path(rest[0]) / "drawn" / s) for s in rest[1:]]; return 0
+    if cmd == "anchors":
+        path = Path(rest[0]) / "anchors.json"; merged, mine = load(path) if path.exists() else {}, {}      # points the renderer measured itself stay in
+        for t in sorted((Path(rest[0]) / "drawn").glob("*/take.json")):
+            row = load(t)
+            for name, path in load(t.parent / "anchors.json").items(): mine.setdefault(name, {}).update({str(int(f) + row["first"] + i): xy for f, xy in path.items() for i in range(row["on"]) if int(f) + i < row["length"]})
+        save(Path(rest[0]) / "anchors.json", {**merged, **mine}); print(len(mine), "points from the drawings,", len(set(merged) - set(mine)), "from the renderer"); return 0
+    if cmd == "keep":
+        folder, kind, name = rest; path = shared(folder); lib = load(path) if path.exists() else {}; found = load(Path(folder) / "new.json").get(kind, {}).get(name) or sys.exit(f"new.json has no {kind}.{name}"); lib.setdefault(kind, {})[name] = found; save(path, lib); print(f"{name} is in {path}"); return 0
+    return 0
+
+if __name__ == "__main__":
+    sys.path.insert(0, str(HERE)); sys.exit(main())

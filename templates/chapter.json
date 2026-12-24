@@ -16,5 +16,7 @@
  "contacts": [],
  "reveal": {"from": "?", "full": "?", "clear_until": "?", "words_on_screen": 0},
  "assets": [],
+ "animatic": "",
+ "proofs": {"animatic": ""},
  "candidate": ""
 }

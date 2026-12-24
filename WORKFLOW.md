@@ -15,7 +15,8 @@ Run `next`. It says which stage the film is in, what to fix and which guide to o
 | `pick` | One story that beat two others, with its title, cover and first frame | [pick-and-package](stages/pick-and-package.md) | [plan](long/plan.md) |
 | `story` | A spoken script, a source behind every fact, and what the viewer knows and hopes after each line | [story](stages/story.md) | [plan](long/plan.md) |
 | `voice` | Recordings, real word times, captions | [voice-and-captions](stages/voice-and-captions.md) | |
-| `board` | Shots, acting, light, touch and the reveal, all timed from the voice | [performance](direction/performance.md), [identity](direction/identity.md), then [museum](direction/museum.md) or [pencil](direction/pencil.md) | [picture](long/picture.md) |
+| `board` | Shots, acting, light, touch and the reveal, all timed from the voice | [directing](direction/directing.md), [performance](direction/performance.md), [identity](direction/identity.md), then [museum](direction/museum.md) or [pencil](direction/pencil.md) | [picture](long/picture.md) |
+| `draw` | The cast, a grey version of the film that already works, then finished 2D drawings judged by somebody who didn't make them | [drawing](direction/drawing.md), [motion](direction/motion.md) | |
 | `cut` | Three moving tests, then the finished film, reviewed by somebody who hasn't read the script | [review-and-learning](stages/review-and-learning.md) | [finish](long/finish.md) |
 | `release` | Labels, Facebook's version, sources in words, permission | [release](stages/release.md) | [finish](long/finish.md) |
 
@@ -28,27 +29,31 @@ Asked for text only? Stop after `story` and hand over the script with whatever i
 ```text
 stories/                   private, outside this repository
   ledger.json              every released film, newest last
+  library.json             poses, clothes, props and looks every film can use
   empty-flat/              one story
     claims.json            researched once, used by both films
+    cast.json              the people, drawn once, used by both films
     reel/episode.json
+    reel/takes/s3.json     who does what in shot s3
+    reel/drawn/s3/         the finished drawings, made by the tool
     film/film.json
     film/c1/chapter.json
 ```
 
-Write `"claims": "../claims.json"` in both records to share the research. A film without a sister can keep its claims in its own record.
+Write `"claims": "../claims.json"` and `"cast": "../cast.json"` in both records to share the research and the people. A film without a sister can keep its claims in its own record.
 
 ## How to run it
 
 1. **Keep going on your own.** Stop for the owner in four cases only: spending money, publishing, a risk marked true in `pick.risk`, or changing something the owner locked. Everything else is your decision. Write it down and move on.
 2. **The record wins.** If a file, a note or your memory disagrees with it, fix one of them before you do anything else.
 3. **Hang every time on a word.** Write `w12+4`. When the voice changes, the film follows.
-4. **Work cheap first.** Script, then stills, then three short moving tests, then the full render.
+4. **Work cheap first.** Script, then quick drawings, then the whole film in grey, then finished drawings, then three moving tests, then the full render.
 5. **Three failed tries at a shot means the shot is wrong.** Note it in `tries`, then restage it: move closer, hide the contact, or cut around it.
-6. **Nobody reviews their own work.** Sources, dialect and the finished cut each go to a fresh context with the matching file from `skills`.
+6. **Nobody reviews their own work.** Sources, dialect, drawings and the finished cut each go to a fresh context with the matching file from `skills`.
 7. **Never report something you didn't see or hear.** «ما سمعتش» is a useful note. An invented one costs a film.
 8. **An exception needs a reason.** Add `{"check": "S7", "reason": "…"}` to `exceptions`. Three is the most a film can have. Sources, rights, risks, links, labels, reviews and permission can't be excused.
-9. **If a tool, a voice or a file is missing, say which** and carry on with the parts that don't need it.
-10. **Never change the checker to get a film through.** If a check is wrong, fix it in its own commit with a test.
+9. **If a tool, a voice or a file is missing, say which** and carry on with the parts that don't need it. If Blender is missing, don't draw people from memory instead. `studio.py doctor` says what to fix.
+10. **Never change the checker to get a film through.** If a check is wrong, fix it in its own commit with a test. The same goes for `rig.py`, `ink.py` and the looks. The owner chose the look, so a new one needs a yes.
 
 ## Changing something late
 
@@ -56,7 +61,9 @@ Write `"claims": "../claims.json"` in both records to share the research. A film
 |---|---|---|
 | A spoken line | Word times, captions, every cue, the review | Record, `words`, `frames`, render, review |
 | The recording | The same | The same |
-| A drawing | Its rights entry and the review | Hash it, render, review contact and light |
+| A person in the cast, a pose or the look | The takes, the critic's card and the review | `take`, `sheet`, `card`, critic, render, review |
+| The length of a shot | That take | `take` for that shot, then the same |
+| One drawing, by hand | The critic's card and the review | `seal`, `card`, critic, render, review |
 | Only the mix | The review | Render, review voice and loudness |
 | Title, cover or description | Nothing in the film | `check --to pick` |
 | One chapter of a long film | That chapter, and the review of the whole | Render that chapter, `join`, review the whole |

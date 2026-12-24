@@ -21,7 +21,7 @@ Run `next` after each stage. Exit 1 accompanied by a stage means work is pending
 
 ### Decisions, records and checks
 
-The six stages are `pick`, `story`, `voice`, `board`, `cut` and `release`. The owner makes four decisions: **spending money**, **publishing**, **accepting a risk marked true in `pick.risk`**, and **changing something the owner locked**. Preserve the current defaults until the owner changes them. At a missing dependency, name it and continue independent work. Do not bypass a failed check. A checker defect needs its own fix and test.
+The seven stages are `pick`, `story`, `voice`, `board`, `draw`, `cut` and `release`. The owner makes four decisions: **spending money**, **publishing**, **accepting a risk marked true in `pick.risk`**, and **changing something the owner locked**. Preserve the current defaults until the owner changes them. At a missing dependency, name it and continue independent work. Do not bypass a failed check. A checker defect needs its own fix and test.
 
 - A vertical reel lasts 45–60 seconds. Its [episode record](templates/episode.json) lives at `stories/<slug>/reel/episode.json`. A wide film lasts 8–13 minutes and uses a [film record](templates/film.json) plus five to eight [chapter records](templates/chapter.json) under `film/c1`, `film/c2`, and so on. A shared `../claims.json` can supply the research for both formats.
 - After editing the selected record, run `.\Batata.ps1 check FOLDER --to STAGE`, then `.\Batata.ps1 next FOLDER`. A plain `check` defaults to `release`. For a long film, follow the specific chapter that `next` names. A text-only brief ends after `story` with unresolved items identified.
@@ -31,6 +31,7 @@ The six stages are `pick`, `story`, `voice`, `board`, `cut` and `release`. The o
 
 - **State:** `new` initializes a record, `next` reports the outstanding stage, `check` evaluates the record. Inspect [the checker](tools/batata.py) and [film handling](tools/film.py) for current arguments, validation and failure messages. The workspace `Batata.ps1` adds checks and dispatches local work.
 - **Story and timing:** `align` produces local word timing. The wrapper verifies the alignment input before passing `words` to the checker. `anchors` connects staging to timing. `frames` resolves word cues to frames and writes `timeline.json` and `captions.srt`. Keep one timeline at 24 fps and check picture against the recorded voice.
+- **Drawings:** `studio.py` casts the people, tries a pose, cuts the grey version and makes the finished 2D takes. `card` opens the critic's review for those exact drawings and `anchors` writes the measured contact points. See [drawing](direction/drawing.md).
 - **Picture and sound:** `proof` makes a moving test, `render` builds the picture and `mix` handles audio. The wrapper sends `join` through the local engine for the checked join. Preserve each finished version and review the exact file intended for release.
 - **Evidence and delivery:** `hash FILE` fingerprints an asset. `sheets FOLDER VIDEO` prepares stills for inspection. `review FOLDER VIDEO` measures the file and opens a blank `review-<digest>.json` card for those exact bytes. `facebook` handles the version without the closing ask. `log` records release information. The [release guide](stages/release.md) controls the handoff. No command here grants upload permission.
 
@@ -122,7 +123,8 @@ State the denominator of each rate. Compare the same creative across platforms w
 ### Workstation file inventory
 
 - Commands found on the workstation: `git`, `node`, `npm`, `npx`, `python`, `uv`, `powershell`, `rg`, `ffmpeg`, `ffprobe`. These cover version control, the renderer and script environments, source search, media processing and inspection.
-- Files located for Cairo type, Blender, Inkscape, Krita and Kdenlive. Check the actual font and asset rights before use. The presence of an editor does not make it a required production step.
+- Blender with MPFB is a required production step since the `draw` stage was added. `tools/studio.py` runs it and `studio.py doctor` checks it. MPFB has to be installed as an extension: [set up](direction/drawing.md).
+- Files located for Cairo type, Inkscape, Krita and Kdenlive. Check the actual font and asset rights before use. Krita is for touching up a finished drawing by hand, followed by `studio.py seal`.
 - Root PowerShell entry points (excluding credential and setup-secret files): `Batata.ps1`, `CloudflareAlign.ps1`, `CloudflareImage.ps1`, `GeminiVoice.ps1`, `Studio.ps1`, `Update-OpenMontage.ps1`.
 - Top-level `runtime/` scripts: `cf_ledger.py`, `cloudflare_image.py`, `gemini_voice.py`, `nvidia_image.py`.
 - Local `batata-v4/` source and guide files: `align.py`, `engine.py`, `Film.jsx`, `migrate.py`, `positions.js`, `prove.py`, `README.md`, `render.cjs`, `WORKSPACE.md`.
@@ -258,7 +260,10 @@ The workspace has 48 skill names, including `reel-captions`, which was absent fr
 
 These links are for independent review. During production use the stage selected by `next`.
 
+- [direction/directing.md](direction/directing.md): Direct it
+- [direction/drawing.md](direction/drawing.md): Draw people who hold together
 - [direction/identity.md](direction/identity.md): Who's telling this
+- [direction/motion.md](direction/motion.md): Make it move
 - [direction/museum.md](direction/museum.md): Museum · ستايل المتحف
 - [direction/pencil.md](direction/pencil.md): Pencil · ستايل القلم
 - [direction/performance.md](direction/performance.md): Acting, camera, light and weight

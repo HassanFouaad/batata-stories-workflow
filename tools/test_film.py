@@ -8,6 +8,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import batata as b, film
+from test_batata import desk
 
 WHO = "الراجل الست الساعي الجار المخبر البواب العمدة المدرس".split()
 DID = "راح رجع سأل فتح قفل شاف سمع استنى لقى".split()
@@ -65,8 +66,9 @@ def finish_chapter(folder, c):
     for s in ch["shots"]: s["art"] = [f"{folder.name}-{s['art'][0]}"]
     for a in ch["assets"]: a["id"] = f"{folder.name}-{a['id']}"
     (folder / "cut.mp4").write_bytes(b"chapter %d" % c)
-    ch["candidate"] = "cut.mp4"
+    ch.update(candidate="cut.mp4", animatic="grey.mp4", proofs={"animatic": "the reader followed the man and the letter"})
     b.save(folder / "chapter.json", ch)
+    desk(folder, "../cast.json")
     review(folder, folder / "cut.mp4", b.timeline(b.prepared(folder))["total"], [("passes", b.PASSES)])
 
 def review(folder, video, frames, parts, lufs=-14.0):
@@ -80,7 +82,7 @@ def sample(folder):
     """A complete long film that passes every gate."""
     f = b.template("film.json")
     sources = [{"ref": f"S{n}", "where": "page 3", "says": "invented words"} for n in range(1, 5)]
-    f.update(id="file-1", treatment_why="the stairs, and the face", answer_terms=[ANSWERS[5]], promise_line="l6", claims=[{"id": "k1", "status": "documented", "primary": True, "sources": sources, "checked_by": "source-check"}],
+    f.update(id="file-1", cast="cast.json", treatment_why="the stairs, and the face", answer_terms=[ANSWERS[5]], promise_line="l6", claims=[{"id": "k1", "status": "documented", "primary": True, "sources": sources, "checked_by": "source-check"}],
              pattern={"shape": "two-versions", "opening": "object", "turn": "face", "ending": "gesture"}, proofs={k: "the reader saw a man waiting" for k in ("opening", "hardest", "ending")}, ad_breaks=["c3"],
              chapters=[{"id": f"c{n + 1}", "role": role, "title": f"باب {WHAT[n]}", "question": "what now?", "answer": "this", "opens_next": "but why?"} for n, role in enumerate(ROLES)])
     f["pick"].update(from_reel="reel seven, forty comments asked", reel_left_out=["what happened to her?", "who paid?"], retell="راجل بيستنى جواب", want="يعرف", obstacle="السكوت", cost="عمره", feeling="حنين",
@@ -188,6 +190,11 @@ class Film(unittest.TestCase):
         self.each(lambda n, c: [s["art"].append("face") for s in c["shots"][:2]])
         self.assertEqual(self.codes(), {"T5"})                     # shared drawings are found, and twelve uses are too many
     def test_things_under_the_subtitles(self): self.breaks("T4", lambda c: c["shots"][5].update(focus=[700, 800, 300, 200]), "c3")
+
+    def test_grey_version_of_every_chapter(self):
+        self.breaks("D2", lambda c: c["proofs"].update(animatic=""), "c2")
+    def test_chapter_with_its_own_cast(self):
+        eps = {"c1": {"cast": "../cast.json"}, "c2": {"cast": "../other.json"}}; r = b.Report(); film.check_same_people(eps, r); self.assertEqual([row[1] for row in r], ["D7"])
 
     # finishing
     def test_no_moving_tests(self): self.breaks("M1", lambda f: f["proofs"].update(hardest=""))

@@ -41,7 +41,7 @@ These amounts are an estimate. Count again after the first film.
 - Draw each place once, wide and in layers, then look at it from four distances. List it in `sets` and it can come back as often as you like. A person or a prop gets four shots in a chapter and eight in the film.
 - Something changes every five to eight seconds: the picture, the light or what we know.
 - Keep drawings that several chapters use in the film's own `assets`. The reel's drawings belong here too.
-- Never crop a wide picture into a tall one, or the other way round. Restage it from the same layers.
+- Never crop a wide picture into a tall one, or the other way round. Copy the recipe, move the camera and run `take` again. The people, clothes and poses are already there.
 
 ## Papers, maps and names
 

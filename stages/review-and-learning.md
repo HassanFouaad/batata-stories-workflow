@@ -10,7 +10,7 @@ Count failed tries in `tries`. After three, restage the shot.
 
 ## Record what you used
 
-Every drawing, sound, font and voice file gets a row. `hash FILE` gives the fingerprint.
+Every drawing, sound, font and voice file gets a row. `hash FILE` gives the fingerprint. A take is one row: `file` is `drawn/s3/take.json`, which holds the fingerprint of each drawing in it, and `evidence` says it was drawn for this film over our own pose, with MPFB's CC0 body.
 
 ```json
 {"assets": [{"id": "tenant-a", "file": "art/tenant-a.png", "sha256": "…", "licence": "own",

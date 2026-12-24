@@ -13,7 +13,8 @@ CARD = [("cold_read", COLD), ("passes", PASSES)]
 SIZE = b.FORMATS["chapter"]["size"]
 MINUTES = (8, 13)                                                  # YouTube allows ads inside a video from eight minutes
 GUIDE = {"pick": "long/plan.md and stages/pick-and-package.md", "story": "long/plan.md and stages/story.md", "voice": "stages/voice-and-captions.md",
-         "board": "long/picture.md, direction/performance.md and the guide for this chapter's treatment",
+         "board": "long/picture.md, direction/directing.md, direction/performance.md and the guide for this chapter's treatment",
+         "draw": "direction/drawing.md and direction/motion.md",
          "cut": "long/finish.md and stages/review-and-learning.md", "release": "long/finish.md and stages/release.md"}
 
 
@@ -106,6 +107,11 @@ def check_picture(film, eps, r):
     for art, n in used.items():
         if n > 8 and art not in sets: r.fail("T5", f"{art} is used in {n} shots across the film. Eight is the limit")
 
+def check_same_people(eps, r):
+    """One story has one cast, so nobody changes his nose between chapters."""
+    used = {ep.get("cast") if isinstance(ep.get("cast"), str) else "its own list" for ep in eps.values()}
+    if len(used) > 1: r.fail("D7", f"the chapters use different casts: {', '.join(sorted(used))}. Put everybody in one cast.json")
+
 def check_film(film, eps, folder, r):
     levels = {}
     for cid, ep in eps.items():
@@ -139,9 +145,9 @@ def gates(folder, to="release"):
     outline = run("story", lambda r: check_outline(film, r))
     out["story"] = [("outline", outline)]
     if any(row[1] in ("F3", "X0") and row[0] == "FAIL" for row in outline): return film, {}, out
-    done = {c["id"]: b.run_checks(folder / c["id"], b.STAGES[min(last, 4)]) for c in film["chapters"]}
+    done = {c["id"]: b.run_checks(folder / c["id"], b.STAGES[min(last, b.STAGES.index("cut"))]) for c in film["chapters"]}
     eps = {cid: ep for cid, (ep, _) in done.items()}
-    whole = {"story": lambda r: check_script(film, eps, r), "voice": lambda r: check_promise(film, eps, r), "board": lambda r: check_picture(film, eps, r),
+    whole = {"story": lambda r: check_script(film, eps, r), "voice": lambda r: check_promise(film, eps, r), "board": lambda r: check_picture(film, eps, r), "draw": lambda r: check_same_people(eps, r),
              "cut": lambda r: check_film(film, eps, folder, r)}
     for stage in b.STAGES[1:last + 1]:
         if stage == "release": out[stage] = [("film", run(stage, lambda r: (b.check_release(film, r, folder, ask_starts(film, eps)), check_breaks(film, r))))]; break

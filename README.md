@@ -12,16 +12,25 @@ python tools/batata.py new  ..\stories\empty-flat\film empty-flat-long --long
 python tools/batata.py next ..\stories\empty-flat\reel
 ```
 
-It needs Python 3.9 or later and nothing else. FFmpeg adds the checks on finished video, joins the chapters of a long film and makes Facebook's version. If Arabic prints as boxes in PowerShell, set `$env:PYTHONUTF8 = 1` first.
+The checker needs Python 3.9 or later and nothing else. FFmpeg adds the checks on finished video, joins the chapters of a long film and makes Facebook's version. If Arabic prints as boxes in PowerShell, set `$env:PYTHONUTF8 = 1` first.
+
+The drawing desk also needs Blender 4.2 or later with the free MPFB add-on, and two Python packages. Everything it makes is flat 2D. Blender only holds the pose.
+
+```powershell
+python -m pip install numpy opencv-python-headless
+python tools/studio.py doctor
+python tools/studio.py pose ..\stories\empty-flat\reel s3
+```
 
 | Folder | What's in it |
 |---|---|
 | `stages` | What to do at each step, for both formats |
 | `long` | What's different about a long film |
 | `direction` | How it looks, moves and feels. [identity.md](direction/identity.md) belongs to every film |
-| `skills` | Four jobs to hand to a fresh AI context |
+| `skills` | Five jobs to hand to a fresh AI context |
+| `library` | Poses, clothes, props and looks to start from |
 | `cases` | Mistakes we've already made, and [one invented story](cases/worked-example.md) taken from bad draft to long film |
-| `templates`, `tools` | Blank records, the checker and its tests |
+| `templates`, `tools` | Blank records, the checker, the drawing desk and their tests |
 
 ## Give this to a collaborator
 
