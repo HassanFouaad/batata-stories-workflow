@@ -6,6 +6,8 @@ Every example on this page is invented. Use the shape, never the story.
 
 ## What you're allowed to say
 
+**Creator-supplied reel.** If the creator explicitly asks to skip research and independent story confirmation, record that choice in the private episode only. Add `creator_script` with `episode` equal to the current ID, `skip_research` set to `true`, a `reason`, and `sha256` from `batata.script_digest(ep)` (UTF-8 spoken lines joined by two newlines, no trailing newline). Leave `checked_by` empty for work nobody did. Keep the supplied claims, their status and attribution. `check` reports S1 and S12 warnings for this choice. A new script or ID restores the standard requirements. Do not copy the decision into another record. All other checks and the publishing HOLD still apply.
+
 Each fact in the script needs a claim. So does every date, sign and headline on screen.
 
 | `status` | What it needs | How the narrator says it |

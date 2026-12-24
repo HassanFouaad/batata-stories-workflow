@@ -24,6 +24,8 @@ New here? Read [one invented story](cases/worked-example.md) once to see how hig
 
 Asked for text only? Stop after `story` and hand over the script with whatever is still open.
 
+For a creator-supplied reel, the creator can explicitly opt out of research and independent story confirmation for that exact script. Record the [creator decision](stages/story.md#what-youre-allowed-to-say) separately from exceptions. Leave unperformed reviews blank. Rights, risks, drawing and cut reviews, and permission to publish still apply.
+
 ## Where things live
 
 ```text

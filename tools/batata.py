@@ -296,14 +296,30 @@ def check_pick(ep, r, folder):
         if risks.get(key) not in (True, False): r.fail("P7", f"pick.risk.{key} must be true or false")
         elif risks[key] and empty(risks.get("owner_decision")): r.fail("P7", f"{key} is true, so the owner has to decide")
 
-def check_claims(claims, r):
+def script_digest(ep):
+    text = "\n\n".join(line["text"] for line in ep["lines"])
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+def creator_script(ep):
+    """An explicit decision for this reel and this exact reading only."""
+    choice = ep.get("creator_script")
+    return (ep.get("format") == "reel" and isinstance(choice, dict)
+            and choice.get("skip_research") is True and not empty(ep.get("id"))
+            and choice.get("episode") == ep["id"] and isinstance(choice.get("reason"), str)
+            and not empty(choice["reason"]) and choice.get("sha256") == script_digest(ep))
+
+def check_claims(claims, r, optional=False):
+    if optional:
+        r.warn("S1", "Creator supplied this script. Research and exact quotations are optional for this version.")
+        r.warn("S12", "Independent source confirmation is optional. This decision does not verify the claims.")
     for c in claims:
         cid = c.get("id")
+        if c.get("status") not in ("documented", "attributed", "disputed"): r.fail("S1", f"{cid}: status must be documented, attributed or disputed")
+        if optional: continue
         real = [s for s in c.get("sources", []) if isinstance(s, dict) and not any(empty(s.get(k)) for k in ("ref", "where", "says"))]
         if len(real) < len(c.get("sources", [])): r.fail("S1", f"{cid}: every source needs ref, where and says (its exact words)")
-        if c.get("status") not in ("documented", "attributed", "disputed"): r.fail("S1", f"{cid}: status must be documented, attributed or disputed")
-        elif not real: r.fail("S1", f"{cid} has no source")
-        elif len(real) < 2 and (c["status"] == "disputed" or (c["status"] == "documented" and not c.get("primary"))):
+        if not real: r.fail("S1", f"{cid} has no source")
+        elif len(real) < 2 and (c.get("status") == "disputed" or (c.get("status") == "documented" and not c.get("primary"))):
             r.fail("S1", f"{cid}: {c['status']} needs two independent sources" + (", or one marked primary" if c["status"] == "documented" else ""))
         if empty(c.get("checked_by")): r.fail("S12", f"{cid}: nobody but the writer has opened the sources. Use skills/source-check.md")
 
@@ -316,7 +332,9 @@ def check_ask(lines, r):
 def check_story(ep, r, folder):
     claims, lines, f = {c.get("id"): c for c in ep.get("claims", [])}, ep.get("lines", []), rules(ep)
     if all(l.get("kind") == "ask" for l in lines): r.fail("S2", "the story has no spoken lines yet"); return
-    if ep.get("format") != "chapter": check_claims(claims.values(), r); check_ask(lines, r)
+    if ep.get("format") != "chapter":
+        check_claims(claims.values(), r, optional=creator_script(ep))
+        check_ask(lines, r)
     known, revealed = {}, False
     for i, line in enumerate(lines):
         lid, text, kind = line.get("id"), line.get("text", ""), line.get("kind", "fact")
@@ -711,6 +729,9 @@ def show(results):
 
 def spot_check(ep, folder):
     """One source for the owner to open. The film's own bytes choose it, so nobody can offer an easy one."""
+    if creator_script(ep):
+        print("Creator script: research and independent confirmation were optional. Publishing still needs permission.")
+        return
     claim = ep["claims"][int(sha(folder / ep["candidate"])[:8], 16) % len(ep["claims"])]
     print("Owner, before you say yes, open one source yourself. {}: {ref}, {where}. It should say «{says}»".format(claim["id"], **claim["sources"][0]))
 

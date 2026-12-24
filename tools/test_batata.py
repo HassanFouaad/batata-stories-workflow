@@ -186,6 +186,31 @@ class Gates(unittest.TestCase):
     def test_documented_claim_with_one_source(self): self.breaks("S1", lambda e: e["claims"][0]["sources"].pop())
     def test_source_without_its_words(self): self.breaks("S1", lambda e: e["claims"][0]["sources"][0].update(says=""))
     def test_nobody_opened_the_sources(self): self.breaks("S12", lambda e: e["claims"][0].update(checked_by=""))
+    def test_creator_script_only_makes_research_optional(self):
+        self.ep['claims'][0].update(sources=[], checked_by='')
+        self.ep['creator_script'] = dict(episode='sample', skip_research=True, reason='Creator provided final copy', sha256=b.script_digest(self.ep))
+        write(self.folder, self.ep)
+        self.assertEqual(self.codes(), set())
+        self.assertTrue({'S1', 'S12'} <= self.codes('WARN'))
+        self.assertEqual(b.prepared(self.folder)['claims'][0]['checked_by'], '')
+        self.breaks('L2', lambda e: e['release'].update(owner_permission=''))
+        with contextlib.redirect_stdout(io.StringIO()) as out: self.assertEqual(b.next_step(self.folder), 1)
+        self.assertIn('Publishing still needs permission', out.getvalue())
+        self.breaks('S1', lambda e: e['claims'][0].update(status='invented'))
+        self.breaks('S2', lambda e: e['lines'][0].update(claims=['missing']))
+        self.breaks('S3', lambda e: e['claims'][0].update(status='disputed'))
+        self.breaks('P7', lambda e: e['pick']['risk'].update(minor=True))
+        self.breaks('A1', lambda e: e['assets'][0].update(commercial=False))
+        self.breaks('V3', lambda e: e['voice'].update(sha256=''))
+    def test_creator_choice_expires_and_cannot_be_inherited(self):
+        self.ep['claims'][0].update(sources=[], checked_by='')
+        self.ep['creator_script'] = dict(episode='sample', skip_research=True, reason='Creator supplied', sha256=b.script_digest(self.ep))
+        for change in (lambda e: e.update(id='other'), lambda e: e['lines'][0].update(text='غيرت الكلام.'),
+                       lambda e: e['creator_script'].update(skip_research='true'), lambda e: e['creator_script'].update(reason=''),
+                       lambda e: e.update(creator_script=True)):
+            self.breaks('S12', change)
+            self.assertIn('S1', self.codes())
+        self.assertFalse(b.creator_script(dict(self.ep, format='chapter')))
     def test_line_without_a_claim(self): self.breaks("S2", lambda e: e["lines"][4].update(claims=[]))
     def test_too_many_bridges(self):
         def bridge(e):
