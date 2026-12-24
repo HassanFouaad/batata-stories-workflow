@@ -31,7 +31,15 @@ def load(path):
     except FileNotFoundError: sys.exit(f"{path} doesn't exist")
     except json.JSONDecodeError as err: sys.exit(f"{path} isn't valid JSON: {err}")
 
-def save(path, data): Path(path).parent.mkdir(parents=True, exist_ok=True); Path(path).write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+PLAIN = r'(?:-?\d[\d.eE+-]*|"(?:[^"\\\n]|\\.)*"|true|false|null|\[[^\[\]\n]*\])'
+
+def written(data):
+    """JSON with one thing on a line, except a list of plain values, which stays together: [0.2, -0.4, 1.1]. A recipe is read by people too."""
+    text = json.dumps(data, ensure_ascii=False, indent=1)
+    for _ in range(4): text = re.sub(r"\[\s*(" + PLAIN + r"(?:,\s*" + PLAIN + r")*)\s*\]", lambda m: "[" + re.sub(r",\s*\n\s*", ", ", m[1]) + "]", text)
+    return text + "\n"
+
+def save(path, data): Path(path).parent.mkdir(parents=True, exist_ok=True); Path(path).write_text(written(data), encoding="utf-8", newline="\n")
 def digest(path): return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 def merge(a, b):
@@ -92,8 +100,9 @@ def when(ep, first, x):
     return batata.at(ep, x) - first
 
 def person(lib, cast, p, ep, first, length):
-    who = merge(next((c for c in cast["people"] if c["id"] == p["who"]), None) or sys.exit(f"{p['who']} isn't in the cast"), {k: v for k, v in p.items() if k not in ("who", "keys", "walk")}); who["id"] = p["who"]
+    who = merge(next((c for c in cast["people"] if c["id"] == p["who"]), None) or sys.exit(f"{p['who']} isn't in the cast"), {k: v for k, v in p.items() if k not in ("who", "keys", "walk", "cloth")}); who["id"] = p["who"]
     who["wears"] = [merge(pick(lib, "clothes", g if isinstance(g, str) else g["use"]), {"id": g} if isinstance(g, str) else {"id": g["use"], **g}) for g in who.get("wears", [])]
+    for g in who["wears"]: g.update(p.get("cloth", {}))           # how the cloth behaves in this shot only, such as hold for somebody who sits
     if "walk" in p: w = p["walk"]; keys = walk(w["from"], w["to"], length, w.get("step", .56), w.get("pace", 13), w.get("first", "L"))
     else: keys = []
     for key in p.get("keys", []):
@@ -104,15 +113,32 @@ def person(lib, cast, p, ep, first, length):
         else: keys.append(pose)
     who["keys"] = sorted(keys, key=lambda k: k["f"]) or sys.exit(f"{p['who']} has no pose in this shot"); return who
 
+def art(x, folder):
+    """Names of drawings in a recipe become paths: the film's own art first, then the story's, then the shelf."""
+    if isinstance(x, dict): return {k: art(v, folder) for k, v in x.items()}
+    if isinstance(x, list): return [art(v, folder) for v in x]
+    if not (isinstance(x, str) and x.lower().endswith((".png", ".jpg"))): return x
+    folder = Path(folder).resolve(); found = next((p for p in (folder / "art" / x, folder.parent / "art" / x, folder.parent.parent / "art" / x, HERE.parent / "library" / "art" / x) if p.is_file()), None); return str(found) if found else sys.exit(f"the drawing {x} isn't in the film's art folder")
+
+def timed(rows, ep, first): return [dict({k: v for k, v in r.items() if k != "when"}, f=when(ep, first, r.get("when", 0))) for r in rows]
+
+def painted(folder, shot, i):
+    """The painting that repaint.py lined up with key i, if it was made for this version of the take."""
+    plate = Path(folder) / "art" / "aligned" / f"{shot}-{i}.png"; note = plate.with_suffix(".json")
+    if not (plate.is_file() and note.is_file()): return None
+    n = load(note); return plate if n.get("ok") and n.get("recipe") == digest(Path(folder) / "takes" / f"{shot}.json") else None
+
 def resolve(folder, shot, **changes):
     """Everything rig.py needs, with no names left to look up."""
     folder = Path(folder); ep, row, first, length = shot_times(folder, shot); lib, take = library(folder), load(folder / "takes" / f"{shot}.json"); base = folder / "takes" / f"{shot.partition('-')[0]}.json"
     if length == 1 and "-" in shot: take = {**({k: v for k, v in load(base).items() if k in ("camera", "lamp", "look")} if base.exists() else {}), "look_changes": {"ground": "drawn", "boil": 0}, "on": 1, **take}; take["camera"] = take["camera"][:1]      # a place is seen by the camera of its shot
+    if (folder / "draft.json").exists(): take = merge(take, load(folder / "draft.json"))      # a quick pass over the whole film, for example {"only_keys": true, "scale": 1}. Delete the file to draw for real
     cast = load(folder / ep["cast"]) if isinstance(ep.get("cast"), str) else {"people": ep.get("cast") or []}
     look = merge(pick(lib, "looks", take.get("look") or ep["treatment"]), take.get("look_changes", {})); props = []
     for p in take.get("props", []):
-        full = merge(pick(lib, "props", p["use"]) if "use" in p else {}, p); full.setdefault("id", p.get("use")); full["keys"] = [dict(k, f=when(ep, first, k.get("when", 0))) for k in p.get("keys", [{"at": [0, 0, 0]}])]; props.append(full)
-    return {"shot": shot, "first": first, "length": length, "fps": ep["fps"], "on": take.get("on", 2), "size": SIZES[ep.get("format") or "reel"], "scale": take.get("scale", 2), "look": look, "lamp": take.get("lamp", {"from": [.8, -.7, .9]}), "props": props,
+        full = merge(pick(lib, "props", p["use"]) if "use" in p else {}, p); full.setdefault("id", p.get("use")); full["keys"] = [dict(k, f=when(ep, first, k.get("when", 0))) for k in p.get("keys", [{"at": [0, 0, 0]}])]; props.append(art(full, folder))
+    over = take.get("over", 1); size = [round(v * over / 2) * 2 for v in SIZES[ep.get("format") or "reel"]]; take["camera"] = [dict(k, lens=round(k.get("lens", 60) / over, 4)) for k in take["camera"]]      # a bigger picture round the same view, so the camera stand has room to move
+    return {"shot": shot, "first": first, "length": length, "fps": ep["fps"], "on": take.get("on", 2), "size": size, "over": over, "whole": take.get("whole", False), "only": take.get("only"), "only_keys": take.get("only_keys", False), "effects": [dict(timed([e], ep, first)[0], **({"until": when(ep, first, e["until"])} if "until" in e else {})) for e in take.get("effects", [])], "keys": [dict(k, f=min(length - 1, max(0, when(ep, first, k.get("when", length // 2)))), **({"paint": str(plate)} if (plate := painted(folder, shot, i)) else {})) for i, k in enumerate(take.get("keys", []))], "keep_raw": take.get("keep_raw", False), "scale": take.get("scale", 2), "look": look, "lamp": take.get("lamp", {"from": [.8, -.7, .9]}), "props": props, "wind": take.get("wind"), "write": take.get("write"), "lamps": [dict(l, **({"keys": timed(l["keys"], ep, first)} if "keys" in l else {})) for l in take.get("lamps", [])],
             "camera": {"keys": [dict(k, f=when(ep, first, k.get("when", 0))) for k in take["camera"]]}, "people": [person(lib, cast, p, ep, first, length) for p in take.get("people", [])], "python": sys.executable, **changes}
 
 
@@ -248,14 +274,45 @@ def seal(folder, shot):
     for x in t["drawings"]: x["sha256"] = digest(d / x["file"])
     t["version"] += 1; t["touched_by_hand"] = sorted(set(t.get("touched_by_hand", [])) | set(changed)); save(d / "take.json", t); print(f"{shot}: {len(changed)} drawings changed by hand and accepted. The critic has to look again"); return 0
 
+def between(out, names, job):
+    """The frames between the drawings, made by RIFE when that program was fetched to this computer (fetch.py). Without it every drawing is held for its frames."""
+    import fetch
+    program = fetch.where("rife"); on = job["on"]
+    if not program or on < 2 or len(names) < 2 or job.get("only") or job["only_keys"] or job.get("between") is False: return []
+    import cv2, numpy as np
+    out = Path(out); work = out / "raw" / "between"; shutil.rmtree(work, ignore_errors=True); made = []
+    for part in ("colour-in", "alpha-in", "colour-out", "alpha-out"): (work / part).mkdir(parents=True)
+    read = lambda p: cv2.imdecode(np.frombuffer(Path(p).read_bytes(), np.uint8), cv2.IMREAD_UNCHANGED); write = lambda p, img: Path(p).write_bytes(cv2.imencode(".png", img, [cv2.IMWRITE_PNG_COMPRESSION, 2])[1].tobytes())
+    for i, n in enumerate(names):                                  # colour and see-through go in apart, because RIFE knows only three channels
+        img = read(out / n); a = img[..., 3:].astype("f4") / 255; write(work / "colour-in" / f"{i:08d}.png", (img[..., :3] * a + .5).astype("u1")); write(work / "alpha-in" / f"{i:08d}.png", np.repeat(img[..., 3:], 3, axis=2))
+    for part in ("colour", "alpha"):
+        done = subprocess.run([program, "-i", str(work / f"{part}-in"), "-o", str(work / f"{part}-out"), "-m", "rife-v4.6", "-n", str(len(names) * on), "-f", "%08d.png"], cwd=str(Path(program).parent), capture_output=True, text=True, errors="replace")
+        if done.returncode or not any((work / f"{part}-out").iterdir()): print(f"  RIFE stopped, so every drawing is held instead: {(done.stderr or done.stdout)[-200:]}"); shutil.rmtree(work, ignore_errors=True); return []
+    first = 0 if (work / "colour-out" / f"{0:08d}.png").exists() else 1
+    for j in range((len(names) - 1) * on):
+        if j % on == 0: continue
+        c, a = read(work / "colour-out" / f"{j + first:08d}.png"), read(work / "alpha-out" / f"{j + first:08d}.png")[..., :1]; name = f"{int(names[0][:4]) + j:04d}.png"
+        write(out / name, np.dstack([np.clip(c[..., :3] / np.maximum(a.astype("f4") / 255, 1e-3), 0, 255).astype("u1"), a])); made.append(name)
+    shutil.rmtree(work, ignore_errors=True); return made
+
+def unpainted(out, least=(.9, .8)):
+    """Drawings that the key frames don't reach. A body that was never painted from this side would be drawn by guesswork, and it shows."""
+    rows = {n: c for n, c in (load(Path(out) / "painted.json") if (Path(out) / "painted.json").exists() else {}).items() if n.isdigit()}; bad = []
+    for what, low, cure in (("people", least[0], "Give that pose a key of its own, or keep the body nearer to its painted pose"), ("place", least[1], "Put the key where the camera sees the most, give the take room with «over», or move the camera less")):
+        short = sorted(n for n, c in rows.items() if c[what] < low)
+        if short: bad.append(f"the key frames show too little of the {what} in drawings {int(short[0])} to {int(short[-1])}: {len(short)} of {len(rows)} drawings, {min(rows[n][what] for n in short):.0%} at worst. {cure}")
+    return bad
+
 def take(folder, shot, **changes):
     import batata
     ep = batata.prepared(Path(folder)); people = load(Path(folder) / ep["cast"])["people"] if isinstance(ep.get("cast"), str) else ep.get("cast") or []
     out = Path(folder) / "drawn" / shot; job = resolve(folder, shot, **changes); old = load(out / "take.json") if (out / "take.json").exists() else {}
-    for f in out.glob("[0-9]*.png"): f.unlink()
-    rep = run(job, out); bad = problems(rep)
-    save(out / "take.json", {"shot": shot, "first": job["first"], "length": job["length"], "fps": job["fps"], "on": job["on"], "size": job["size"], "recipe": digest(Path(folder) / "takes" / f"{shot}.json"), "cast": batata.cast_code(people, {p["id"] for p in job["people"]}), "version": old.get("version", 0) + 1, "blender": rep.get("blender"), "problems": bad, "drawings": [{"file": n, "sha256": digest(out / n)} for n in rep["drawings"]]})
-    print(f"{shot}: {len(rep['drawings'])} drawings in {rep['seconds']} s, " + (f"{len(bad)} to fix" if bad else "nothing wrong with the body")); [print("  " + b) for b in bad]; return bad
+    for f in [*out.glob("[0-9]*.png"), *out.glob("key[0-9]*.png"), *out.glob("painted.json")]: f.unlink()      # nothing from an older version of the take stays behind
+    rep = run(job, out); bad = problems(rep) + unpainted(out); mids = between(out, rep["drawings"], job)
+    save(out / "take.json", {"shot": shot, "first": job["first"], "length": job["length"], "fps": job["fps"], "on": job["on"], "size": job["size"], "recipe": digest(Path(folder) / "takes" / f"{shot}.json"), "cast": batata.cast_code(people, {p["id"] for p in job["people"]}), "version": old.get("version", 0) + 1, "blender": rep.get("blender"), "problems": bad, "drawings": [{"file": n, "sha256": digest(out / n)} for n in rep["drawings"]], "between": [{"file": n, "sha256": digest(out / n)} for n in mids]})
+    print(f"{shot}: {len(rep['drawings'])} drawings{f' and {len(mids)} between them' if mids else ''} in {rep['seconds']} s, " + (f"{len(bad)} to fix" if bad else "nothing wrong with the body")); [print("  " + b) for b in bad]; plain = [str(i) for i, k in enumerate(job["keys"]) if "paint" not in k]
+    if plain and not job["only_keys"]: print(f"  key {', '.join(plain)} has no painting that fits this version of the take, so the desk used its own colours. plates.py status says what is missing")
+    return bad
 
 def main():
     for stream in (sys.stdout, sys.stderr):

@@ -11,7 +11,7 @@ You write what happens. The tools take care of the anatomy, and they tell you wh
 3. **Cast.** `studio.py cast FOLDER` draws a sheet for each person. Fix the person here, before any shot.
 4. **Try.** `studio.py pose FOLDER s3 --at w12` gives one quick drawing. Change the recipe and try again until it reads.
 5. **Grey version.** `studio.py rough FOLDER` cuts every shot to the recorded voice, in grey. A fresh context watches it. Finish nothing before the story reads in grey.
-6. **Take.** `studio.py take FOLDER s3` makes the finished drawings and lists what's wrong with the body. Fix the recipe, never the picture. Krita may be used for deliberate hand-painted finish or small cleanup after the pose and contacts pass; keep the layered source and register the exported edit with `studio.py seal`.
+6. **Take.** `studio.py take FOLDER s3` makes the finished drawings and lists what's wrong with the body. A painted look draws its key frames first, has them painted, and only then draws for real: [painting](painting.md) has the steps. Fix the recipe, never the picture. Krita may be used for deliberate hand-painted finish or small cleanup after the pose and contacts pass; keep the layered source and register the exported edit with `studio.py seal`.
 7. **Critic.** `studio.py sheet` and `studio.py card`, then [drawing-critic.md](../skills/drawing-critic.md) in a fresh context.
 
 ## The cast
@@ -70,19 +70,20 @@ Give the shot a second recipe with nobody in it, `takes/s3-place.json`, and draw
 - Build only what the camera sees: two walls, one opening, and three objects that belong to this person.
 - Whatever he touches or passes behind goes in his own recipe, not in the place.
 - A place is drawn from one spot, so the camera of that shot stays still. To push in, scale the finished layers in the edit, the people a little more than the place.
+- To move the camera through a place, build it inside the take instead: a prop with `"build"` and `"set": true`, such as `{"id": "temple", "build": "temple", "options": {"steps": 2}, "set": true}`. `tools/sets.py` builds grounds, walls, gates, columns, steps, roofs and rooms from a few numbers, and they are drawn with the people in every frame.
 - An object is a few boxes and tubes. A tube is a list of heights and radii, and `"curved": true` makes a jar of it.
 
 ## What a good drawing has
 
 | | |
 |---|---|
-| Size | Grown people are seven to eight heads tall. The hand is as long as the face |
+| Size | Grown people are seven to eight heads tall. The hand is as long as the face. Stand back with a long lens: a wide lens close to a body gives a big head on small legs |
 | Hands | You can say what each one is doing. Nothing passes through anything |
 | Weight | It sits over one foot, or on what he's leaning on. The shoulders tilt against the hips |
 | Face | The eyes look at something in the scene. The brows and mouth agree with the line being spoken |
 | Cloth | It hangs from the shoulders, the belt or the knee. If it could stand up without him, it's wrong |
 | Lines | Thin, tinted and gone where the light hits. No black border round people. The owner asked for this |
-| Light | One lamp. The face is lit, or it's dark for a reason you can say aloud |
+| Light | One strong light with a direction, so every body has a lit side, a dark side and a shadow on the ground. The face is lit, or it's dark for a reason you can say aloud |
 | Detail | Last, and only where we're meant to look |
 
 ## When the tool complains

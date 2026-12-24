@@ -1,6 +1,6 @@
 # Batata Stories V4: tools, skills and operating controls
 
-This is a map for someone reviewing how a story gets made. [WORKFLOW.md](WORKFLOW.md) is the production authority. Start with that file and the current record. The inventory below describes the workstation on 24 December 2026. A clone contains the workflow, its guides, templates, checker and six canonical skills. The launchers, working records, model files and OpenMontage checkout live alongside it on the production machine.
+This is a map for someone reviewing how a story gets made. [WORKFLOW.md](WORKFLOW.md) is the production authority, and [AGENTS.md](AGENTS.md) is the short map of the tools as they are used now: the job tray, the drawing desk, the painter and the camera stand. Start with that file and the current record. The inventory below describes the workstation on 24 December 2026. A clone contains the workflow, its guides, templates, checker and six canonical skills. The launchers, working records, model files and OpenMontage checkout live alongside it on the production machine.
 
 **Evidence key:** “active” means the workflow directs the operator to use it. “Local” means a file or command was found. “Optional” means the capability is available to inspect or select if authorized. “Listed” means the agent catalog exposed a tool or skill. None of these labels proves a successful provider call, available credit, a signed-in account or rights to publish.
 

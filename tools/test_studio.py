@@ -44,7 +44,7 @@ class Recipes(unittest.TestCase):
         for name, pose in studio.library()["poses"].items(): self.assertLessEqual({"root", "spine", "feet", "hands", "head"}, set(pose), name)
     def test_every_garment_can_be_made(self):
         for name, g in studio.library()["clothes"].items():
-            self.assertIn(g["type"], ("wrap", "robe", "scarf", "ready"), name)
+            self.assertIn(g["type"], ("wrap", "robe", "scarf", "ready", "hood", "band", "tails"), name)
             if g["type"] == "ready": self.assertTrue(g["file"].endswith(".mhclo") and g["kind"] in ("clothes", "hair"), name)
     def test_a_place_is_seen_by_the_camera_of_its_shot(self):
         b.save(self.folder / "takes" / "s2-place.json", {"props": [{"use": "floor"}, {"use": "jar"}]}); job = studio.resolve(self.folder, "s2-place")

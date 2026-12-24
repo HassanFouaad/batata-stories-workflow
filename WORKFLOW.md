@@ -16,11 +16,11 @@ Run `next`. It says which stage the film is in, what to fix and which guide to o
 | `story` | A spoken script, a source behind every fact, and what the viewer knows and hopes after each line | [story](stages/story.md) | [plan](long/plan.md) |
 | `voice` | Recordings, real word times, captions and planned effects | [voice-and-captions](stages/voice-and-captions.md), [sound effects](skills/sound-effects.md) | |
 | `board` | Shots, acting, light, touch and the reveal, all timed from the voice | [directing](direction/directing.md), [performance](direction/performance.md), [identity](direction/identity.md), then [museum](direction/museum.md) or [pencil](direction/pencil.md) | [picture](long/picture.md) |
-| `draw` | The cast, a grey version of the film that already works, then finished 2D drawings judged by somebody who didn't make them | [drawing](direction/drawing.md), [motion](direction/motion.md) | |
+| `draw` | The cast, a grey version of the film that already works, then finished drawings judged by somebody who didn't make them. For a painted look, key frames are painted and pinned to the moving bodies | [drawing](direction/drawing.md), [painting](direction/painting.md), [motion](direction/motion.md) | |
 | `cut` | Three moving tests, then the finished film, reviewed by somebody who hasn't read the script | [review-and-learning](stages/review-and-learning.md) | [finish](long/finish.md) |
 | `release` | Labels, Facebook's version, sources in words, permission | [release](stages/release.md) | [finish](long/finish.md) |
 
-New here? Read [one invented story](cases/worked-example.md) once to see how high the bar is.
+New here? Read [one invented story](cases/worked-example.md) once to see how high the bar is. An AI agent starts with [AGENTS.md](AGENTS.md), which maps the tools and says how to work without a shell on the owner's computer.
 
 Asked for text only? Stop after `story` and hand over the script with whatever is still open.
 
@@ -38,8 +38,13 @@ stories/                   private, outside this repository
     reel/episode.json
     reel/takes/s3.json     who does what in shot s3
     reel/drawn/s3/         the finished drawings, made by the tool
+    reel/art/keys/         key frames ready for a painter, with art/plates for what came back
+    reel/art/aligned/      paintings lined up with their drawings
+    reel/paint.json        the words for the painter
+    reel/stand.json        sky, air, fire and lens light for every shot
     film/film.json
     film/c1/chapter.json
+  _jobs/                   the job tray: todo, done, failed, logs, patches
 ```
 
 Write `"claims": "../claims.json"` and `"cast": "../cast.json"` in both records to share the research and the people. A film without a sister can keep its claims in its own record.
@@ -56,6 +61,9 @@ Write `"claims": "../claims.json"` and `"cast": "../cast.json"` in both records 
 8. **An exception needs a reason.** Add `{"check": "S7", "reason": "…"}` to `exceptions`. Three is the most a film can have. Sources, rights, risks, links, labels, reviews and permission can't be excused.
 9. **If a tool, a voice or a file is missing, say which** and carry on with the parts that don't need it. If Blender is missing, don't draw people from memory instead. `studio.py doctor` says what to fix.
 10. **Never change the checker to get a film through.** If a check is wrong, fix it in its own commit with a test. The same goes for `rig.py`, `ink.py` and the looks. The owner chose the look, so a new one needs a yes.
+11. **Everything runs on the owner's computer.** No cloud machine and no virtual machine, for any step. An agent without a shell there leaves jobs in `stories/_jobs/todo`, as [AGENTS.md](AGENTS.md) describes.
+12. **Check light first.** `python tools/tests.py` takes seconds. Key frames come before whole shots, stills before a film, one shot before all of them.
+13. **No dummy and no broken drawing.** True proportions, strong light with real shadows, and no frame that the paintings don't cover. The desk lists what breaks this, and a take with problems isn't finished.
 
 ## Changing something late
 
@@ -65,6 +73,7 @@ Write `"claims": "../claims.json"` and `"cast": "../cast.json"` in both records 
 | The recording | The same | The same |
 | A person in the cast, a pose or the look | The takes, the critic's card and the review | `take`, `sheet`, `card`, critic, render, review |
 | The length of a shot | That take | `take` for that shot, then the same |
+| A take whose key was already painted | The painting no longer belongs to the take | Draw the keys, `stand.py keys`, `repaint.py`. It says whether the painting still fits or the key needs paint again |
 | One drawing, by hand | The critic's card and the review | `seal`, `card`, critic, render, review |
 | Only the mix | The review | Render, review voice and loudness |
 | Title, cover or description | Nothing in the film | `check --to pick` |

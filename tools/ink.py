@@ -8,7 +8,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-REGIONS = "skin face lips nail white iris lash linen sash hair wood metal stone clay paper cloth_a cloth_b leather floor wall".split() + [f"own{i}" for i in range(1, 9)]
+REGIONS = "skin face lips nail white iris lash linen sash hair wood metal stone clay paper cloth_a cloth_b leather floor wall".split() + [f"own{i}" for i in range(1, 9)] + ["painted", "leaf", "glass", "gold", "rope", "grain"]
 INDEX = {name: i + 1 for i, name in enumerate(REGIONS)}
 is_in = lambda m, *names: np.isin(m, [i for n in names for r, i in INDEX.items() if r == n or n == "own" and r.startswith("own")])
 
@@ -105,11 +105,11 @@ def piece(p, a, b): d = b - a; t = np.clip(((p - a) @ d) / max(1e-12, d @ d), 0,
 
 def ramp(x, a, b): t = np.clip((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
 
-def paint_face(m, P, who, here, stub, marks, step):
+def paint_face(m, P, who, here, stub, marks, step, hair_edge=0):
     """Hairline, brows, beard and wrinkles, worked out in the head's own space, so they stay put when he turns. step is how much skin one pixel covers."""
     H = np.array(who["head"], "f4"); q = P[here] @ H[:3, :3].T + H[:3, 3]; lm = {k: np.array(v, "f4") for k, v in who["marks"].items()}; ids = m[here].copy()
     eye, ear = (lm["eye.L"] + lm["eye.R"]) / 2, lm["ear"]; gap = abs(lm["eye.L"][0] - lm["eye.R"][0]); inner = lm["brow1.L"]; hair = who.get("hair", {}); ax = np.abs(q[:, 0]); skin = ids == INDEX["face"]
-    rough = .0010 * np.sin(q[:, 0] * 1400) * np.sin(q[:, 1] * 900 + 1) + .0007 * np.sin(q[:, 0] * 3100 + q[:, 2] * 2100)
+    rough = .0010 * np.sin(q[:, 0] * 1400) * np.sin(q[:, 1] * 900 + 1) + .0007 * np.sin(q[:, 0] * 3100 + q[:, 2] * 2100) + hair_edge * (np.sin(q[:, 0] * 420 + 3 * np.sin(q[:, 1] * 260)) + np.sin(q[:, 1] * 510 + q[:, 0] * 330))
     if hair.get("style", "cropped") != "bald":
         up, bend = hair.get("line", (1.15, 1.6)); front = eye[2] + gap * up; back = q[:, 1] - ear[1]; temple = ear[2] + gap * .35
         line = np.where(back < 0, front + (temple - front) * np.clip((q[:, 1] - inner[1]) / (ear[1] - inner[1]), 0, 1) ** bend, np.maximum(temple - back * 8, ear[2] - gap * .55)) + rough

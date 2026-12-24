@@ -6,6 +6,7 @@ studio.py writes JOB.json from a cast, a take and the library. Lengths are metre
 and every pose is scaled to the person who plays it. People face -Y. +X is their left. Frames count from 0 in each take.
 """
 import json, math, os, subprocess, sys, time, traceback
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))      # Blender doesn't look beside the script by itself
 import bpy                                                         # first: it brings the other Blender modules with it
 import addon_utils
 import numpy as np
@@ -13,7 +14,7 @@ from mathutils import Matrix, Quaternion, Vector as V
 from mathutils.bvhtree import BVHTree
 from mathutils.kdtree import KDTree
 
-REGIONS = "skin face lips nail white iris lash linen sash hair wood metal stone clay paper cloth_a cloth_b leather floor wall".split() + [f"own{i}" for i in range(1, 9)]
+REGIONS = "skin face lips nail white iris lash linen sash hair wood metal stone clay paper cloth_a cloth_b leather floor wall".split() + [f"own{i}" for i in range(1, 9)] + ["painted", "leaf", "glass", "gold", "rope", "grain"]
 INDEX = {name: i + 1 for i, name in enumerate(REGIONS)}
 HIPS = .94                                                         # the body every pose in the library is written for
 BONES = {"arm": (("upperarm01", "upperarm02"), ("lowerarm01", "lowerarm02"), "wrist"), "leg": (("upperleg01", "upperleg02"), ("lowerleg01", "lowerleg02"), "foot")}
@@ -37,9 +38,11 @@ def mpfb():
     return {"human": get("humanservice", "HumanService"), "target": get("targetservice", "TargetService"), "asset": get("assetservice", "AssetService"), "packs": get("locationservice", "LocationService").get_user_data(),
             "targets": os.path.join(os.path.dirname(sys.modules[name].__file__), "data", "targets"), "version": ".".join(map(str, sys.modules[name].VERSION))}
 
-def region(name, cut=None):
-    """A material that only says which part of the drawing this is. cut is a picture whose transparent parts are left out, for strands of hair."""
-    key = f"{name}:{cut.name}" if cut else name; m = bpy.data.materials.get(key)
+KEYS = []                                                          # frames that get painted. Every material reports where its spot was in each of them
+
+def region(name, cut=None, art=None, relief=0):
+    """A material that only says which part of the drawing this is. cut is a picture whose transparent parts are left out, for strands of hair. art is a drawing on the surface, and relief carves it that deep."""
+    key = f"{name}:{cut.name}" if cut else f"{name}:{os.path.basename(art)}:{relief}" if art else name; m = bpy.data.materials.get(key)
     if m: return m
     m = bpy.data.materials.new(key); m.pass_index = INDEX[name]
     if not m.node_tree: m.use_nodes = True                         # older Blenders start a material without nodes
@@ -49,6 +52,10 @@ def region(name, cut=None):
         pic, step, clear, either = (t.nodes.new(f"ShaderNode{n}") for n in ("TexImage", "Math", "BsdfTransparent", "MixShader")); pic.image = cut; step.operation = "GREATER_THAN"; step.inputs[1].default_value = .4
         for a, b in ((pic.outputs["Alpha"], step.inputs[0]), (step.outputs[0], either.inputs[0]), (clear.outputs[0], either.inputs[1]), (d.outputs[0], either.inputs[2]), (either.outputs[0], out.inputs[0])): t.links.new(a, b)
     else: t.links.new(d.outputs[0], out.inputs[0])
+    for i in range(len(KEYS)): a, o = t.nodes.new("ShaderNodeAttribute"), t.nodes.new("ShaderNodeOutputAOV"); a.attribute_name = f"key{i}"; o.aov_name = f"key{i}"; t.links.new(a.outputs["Color"], o.inputs["Color"])
+    if art:
+        pic = t.nodes.new("ShaderNodeTexImage"); pic.image = bpy.data.images.load(art, check_existing=True); pic.interpolation = "Cubic"; t.links.new(pic.outputs["Color"], d.inputs["Color"])
+        if relief: b = t.nodes.new("ShaderNodeBump"); b.inputs["Strength"].default_value = 1; b.inputs["Distance"].default_value = relief; t.links.new(pic.outputs["Color"], b.inputs["Height"]); t.links.new(b.outputs["Normal"], d.inputs["Normal"])
     return m
 
 def link(o): bpy.context.scene.collection.objects.link(o); return o
@@ -115,6 +122,10 @@ class Person:
             vs = p.vertices[:]; p.use_smooth = True; p.material_index = 0
             for name, s in sets:
                 if all(v in s for v in vs): p.material_index = order.index(name)
+        if self.spec.get("under"):                                 # a short loincloth, drawn on the body itself. Whatever the kilt does, he's dressed
+            me.materials.append(region(self.spec["under"] if isinstance(self.spec["under"], str) else "linen")); order.append("under"); hip = self.rhead("root").z; low = {i for i, c in enumerate(self.co) if hip * .80 < c[2] < hip * 1.07 and abs(c[0]) < .24}
+            for p in me.polygons:
+                if p.material_index == 0 and all(v in low for v in p.vertices) and not any(sum(w for n, w in self.weights[v].items() if n.startswith(("upperarm", "lowerarm", "wrist", "finger", "meta"))) > .1 for v in p.vertices): p.material_index = order.index("under")
         for s in "lr":
             eye = set(self.of(f"helper-{s}-eye")); c = self.co[list(eye)]; mid = V((c.max(0) + c.min(0)) / 2)
             for p in me.polygons:
@@ -325,24 +336,103 @@ class Person:
     def dress(self, g):
         """Put one garment on. Ready-made ones follow the skeleton. The others are cloth and still have to fall."""
         if g["type"] == "ready": return self._ready(g)
-        co, k = self.co, self.k; verts, faces, pins, belt = {"wrap": self._wrap, "scarf": self._scarf}.get(g["type"], self._sewn)(g); verts = self._outside(verts, g.get("ease", .012) * .7)
+        if g["type"] == "hood": return self._hood(g)
+        if g["type"] == "band": return self._band(g)
+        co, k = self.co, self.k; verts, faces, pins, belt = {"wrap": self._wrap, "scarf": self._scarf, "tails": self._tails}.get(g["type"], self._sewn)(g); verts = verts if g["type"] == "tails" else self._outside(verts, g.get("ease", .012) * .7)
         me = bpy.data.meshes.new(g["id"]); me.from_pydata(verts, [], faces); me.validate(); o = link(bpy.data.objects.new(f"{self.id}.{g['id']}", me))
         for r in (g.get("mat", "linen"), g.get("belt", "sash")): me.materials.append(region(r))
         for i, p in enumerate(me.polygons): p.use_smooth = True; p.material_index = int(i in belt)
+        self._threads(me, verts, g)
         kd = KDTree(len(self.skin)); [kd.insert(co[i], i) for i in self.skin]; kd.balance()
         for i, v in enumerate(me.vertices):
-            for n, w in ({"head": 1.0} if g["type"] == "scarf" and i in pins else self.weights[kd.find(v.co)[1]]).items():
+            for n, w in ({"root": 1.0} if g["type"] == "tails" and g.get("from") == "belt" else {"head": 1.0} if g["type"] == "tails" or g["type"] == "scarf" and i in pins else self.weights[kd.find(v.co)[1]]).items():
                 if n in self.rest: (o.vertex_groups.get(n) or o.vertex_groups.new(name=n)).add([i], w, "REPLACE")
         hold = o.vertex_groups.new(name="pin")
         for i in pins: hold.add([int(i)], pins[i] if isinstance(pins, dict) else 1.0, "REPLACE")
         o.modifiers.new("follow", "ARMATURE").object = self.arm
         c = o.modifiers.new("fall", "CLOTH"); s, q = c.settings, c.collision_settings; stiff = g.get("stiff", 1.0)
-        s.vertex_group_mass = "pin"; s.quality = g.get("quality", 9); s.mass = .18; s.air_damping = 1.2; s.tension_stiffness = s.compression_stiffness = 14 * stiff; s.shear_stiffness = 4 * stiff; s.bending_stiffness = .06 * stiff
+        s.vertex_group_mass = "pin"; s.quality = g.get("quality", 9); s.mass = g.get("mass", .18); s.air_damping = 1.2; s.tension_stiffness = s.compression_stiffness = 14 * stiff; s.shear_stiffness = 4 * stiff; s.bending_stiffness = .06 * stiff
         s.tension_damping = s.compression_damping = 6; s.shear_damping = 4; s.bending_damping = .5; q.use_collision = True; q.distance_min = .005; q.collision_quality = 5; q.use_self_collision = g.get("folds_on_itself", False); q.self_distance_min = .003; q.collection = self.touch
         for under in self.clothes:                                 # what goes on later lies on top of what was there
             if "fall" in under.modifiers and "solid" not in under.modifiers: solid(under); self.touch.objects.link(under)
         t = o.modifiers.new("thick", "SOLIDIFY"); t.thickness = g.get("thick", .003); t.offset = 1; m = o.modifiers.new("smooth", "SUBSURF"); m.levels = m.render_levels = 1
         self.clothes.append(o); return o
+
+    def _threads(self, me, verts, g):
+        """u goes round the body and v goes down the garment, 0 at the top edge. Stripes and hems in a look's weave follow these."""
+        uv = me.uv_layers.new(name="threads"); z = [p[2] for p in verts]; top, low = max(z), min(z); cols = g.get("cols", 84)
+        for f in me.polygons:
+            us = [(i % cols) / cols if g["type"] == "wrap" else (math.atan2(verts[i][0], -verts[i][1]) / (2 * math.pi)) % 1 for i in f.vertices]; wrap = max(us) - min(us) > .5
+            for l, i, u in zip(f.loop_indices, f.vertices, us): uv.data[l].uv = (u + (1 if wrap and u < .5 else 0), (top - verts[i][2]) / (top - low + 1e-9))
+
+    def _hood(self, g):
+        """A headcloth or a wig: a shell over the skull. Its edge starts above the brows and drops behind the ears. front, side and back are heights in metres above the brow and the ear."""
+        k = self.k; m = {n: V(p) for n, p in self.marks.items()}; cols, rows = g.get("cols", 112), g.get("rows", 34); mid = np.array([0, self.rhead("head").y, m["ear"].z + .012 * k]); co = self.co[self.skin]; head = co[(co[:, 2] > m["mouth"].z) & (np.abs(co[:, 0]) < .12 * k)] - mid; far = np.linalg.norm(head, axis=1); unit = head / far[:, None]
+        soft = lambda x, a, b: (lambda t: t * t * (3 - 2 * t))(min(1, max(0, (x - a) / (b - a)))); ease, flare = g.get("ease", .008), g.get("flare", .0); bag = g.get("bag", 0) * k; front, side, back = (g.get(n, d) * k for n, d in (("front", .026), ("side", .030), ("back", -.075))); verts, rail = [], []; knot = np.array([0, .09 * k, -.045 * k])
+        for c in range(cols):
+            phi = 2 * math.pi * c / cols; a = phi - math.pi / 2; turn = min(phi, 2 * math.pi - phi); edge = (m["brow1.L"].z + front) * (1 - soft(turn, .55, 1.35)) + (m["ear"].z + side) * soft(turn, .55, 1.35) * (1 - soft(turn, 1.8, 2.5)) + (m["ear"].z + back) * soft(turn, 1.8, 2.5); path = []
+            for d in range(2, 91, 4):
+                t = math.radians(d); u = np.array([math.sin(t) * math.cos(a), math.sin(t) * math.sin(a), math.cos(t)]); near = unit @ u > math.cos(math.radians(12)); path.append(mid + u * (float(far[near].max() if near.any() else far.max() * .92) + ease))
+                if path[-1][2] < edge: break
+            while path[-1][2] > edge: q = path[-1] + np.array([math.cos(a) * flare * .0022, math.sin(a) * flare * .0022, -.012]); path.append(q)
+            if len(path) > 1: t = (path[-2][2] - edge) / max(1e-6, path[-2][2] - path[-1][2]); path[-1] = path[-2] + (path[-1] - path[-2]) * min(1, max(0, t))
+            path = np.array(path); s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(path, axis=0), axis=1))]
+            rail.append([[np.interp(s[-1] * r / (rows - 1), s, path[:, i]) for i in range(3)] for r in range(rows)])
+        rail = np.array(rail)
+        for _ in range(g.get("smooth", 7)): rail = (np.roll(rail, 1, 0) + 2 * rail + np.roll(rail, -1, 0)) / 4; rail[:, 1:-1] = (rail[:, :-2] + 2 * rail[:, 1:-1] + rail[:, 2:]) / 4
+        for c in range(cols):
+            phi = 2 * math.pi * c / cols
+            for r in range(rows):
+                p = rail[c, r]; w = p - mid; out = w / (np.linalg.norm(w) + 1e-9)
+                if g.get("folds"): d = w - knot; ang = math.atan2(d[2], d[0]) * g.get("count", 7) + .5 * math.sin(5 * phi); near = min(1, np.linalg.norm(d) / .07); p = p + out * g["folds"] * ((.45 * math.cos(2 * ang) - math.exp(-(math.sin(ang) / .30) ** 2)) * near) * min(1, r / 3) * (1 - .8 * soft(r / rows, .74, 1))
+                q = r / (rows - 1)
+                if g.get("puff"): p = p + out * (g["puff"] * soft(q, .30, .70) * (1 - soft(q, .80, .88)) + .0032 * abs(math.sin(phi * g.get("gathers", 34) / 2)) * soft(q, .40, .84) * (1 - soft(q, .85, .89)) + .0045 * soft(q, .88, .91) * (1 - soft(q, .97, 1.0)))      # gathered into a rolled band
+                if bag: turn = min(phi, 2 * math.pi - phi); p = p + np.array([0, 1, -.35]) * bag * soft(turn, 1.7, 2.7) * soft(r / rows, .42, .82)      # the cloth that hangs behind the neck
+                if g.get("strands"): p = p + out * g["strands"] * abs(math.sin(phi * g.get("count", 38) / 2)) * min(1, r / 6)
+                verts.append(tuple(p))
+        faces = [(((c + 1) % cols) * rows + r, c * rows + r, c * rows + r + 1, ((c + 1) % cols) * rows + r + 1) for c in range(cols) for r in range(rows - 1)] + [tuple(c * rows for c in range(cols))]; band = g.get("band", 2)
+        me = bpy.data.meshes.new(g["id"]); me.from_pydata(verts, [], faces); o = link(bpy.data.objects.new(f"{self.id}.{g['id']}", me))
+        for r in (g.get("mat", "cloth_a"), g.get("belt", "sash")): me.materials.append(region(r))
+        uv = me.uv_layers.new(name="threads")
+        for i, f in enumerate(me.polygons):
+            f.use_smooth = True; r = i % (rows - 1); f.material_index = int(i < cols * (rows - 1) and r >= rows - 1 - band)
+            for l, v in zip(f.loop_indices, f.vertices): uv.data[l].uv = ((v // rows) / cols, (v % rows) / (rows - 1))
+        o.vertex_groups.new(name="head").add(list(range(len(verts))), 1.0, "REPLACE"); o.modifiers.new("follow", "ARMATURE").object = self.arm; t = o.modifiers.new("thick", "SOLIDIFY"); t.thickness = g.get("thick", .004); t.offset = 1; q = o.modifiers.new("smooth", "SUBSURF"); q.levels, q.render_levels = 0, 1; self.clothes.append(o); return o
+
+    def _band(self, g):
+        """A strip of cloth tied round the head, lower at the back, with a knot. Add tails for the loose ends."""
+        k, m = self.k, {n: V(p) for n, p in self.marks.items()}; cols, rows, wide = 96, 7, g.get("wide", .034) * k; mid = np.array([0, self.rhead("head").y, m["ear"].z + .02 * k]); co = self.co[self.skin]; head = co[(co[:, 2] > m["ear"].z - .03 * k) & (np.abs(co[:, 0]) < .12 * k)]
+        top, low = m["brow1.L"].z + g.get("front", .036) * k, m["ear"].z + g.get("back", .012) * k; rail = np.zeros((cols, rows, 3))
+        for c in range(cols):
+            a = 2 * math.pi * c / cols - math.pi / 2; turn = abs(a + math.pi / 2); turn = min(turn, 2 * math.pi - turn) / math.pi; z = top + (low - top) * (turn * turn * (3 - 2 * turn)); u = np.array([math.cos(a), math.sin(a)])
+            for r in range(rows): h = z + wide * (.5 - r / (rows - 1)); near = head[np.abs(head[:, 2] - h) < .016 * k][:, :2] - mid[:2]; far = ((near @ u) - 2.2 * np.abs(near @ np.array([-u[1], u[0]]))).max(); rail[c, r] = [mid[0] + u[0] * far, mid[1] + u[1] * far, h]
+        for _ in range(6): rail[..., :2] = (np.roll(rail, 1, 0) + 2 * rail + np.roll(rail, -1, 0))[..., :2] / 4
+        verts, faces = [], []; full = lambda r: .0035 + .0045 * math.sin(math.pi * r / (rows - 1)) ** .6
+        for c in range(cols):
+            a = 2 * math.pi * c / cols - math.pi / 2
+            for r in range(rows): verts.append(tuple(rail[c, r] + np.array([math.cos(a), math.sin(a), 0]) * (full(r) + .0012 * math.sin(r * 2.4 + 3 * a)) * k))
+        faces = [(((c + 1) % cols) * rows + r, c * rows + r, c * rows + r + 1, ((c + 1) % cols) * rows + r + 1) for c in range(cols) for r in range(rows - 1)]; back = rail[cols // 2].mean(0); self.knot_at = back + np.array([0, .012 * k, 0])
+        for x, y, z, sx, sy, sz in ((0, .010, 0, .014, .012, .017), (-.017, .008, .003, .015, .008, .011), (.017, .008, -.002, .015, .008, .011)):      # the knot: a lump and two ears
+            n = len(verts); verts += [tuple(back + k * np.array([x + sx * math.sin(math.pi * i / 6) * math.cos(j * math.pi / 5), y + sy * math.sin(math.pi * i / 6) * math.sin(j * math.pi / 5), z + sz * math.cos(math.pi * i / 6)])) for i in range(7) for j in range(10)]; faces += [(n + i * 10 + j, n + (i + 1) * 10 + j, n + (i + 1) * 10 + (j + 1) % 10, n + i * 10 + (j + 1) % 10) for i in range(6) for j in range(10)]
+        me = bpy.data.meshes.new(g["id"]); me.from_pydata(verts, [], faces); me.validate(); o = link(bpy.data.objects.new(f"{self.id}.{g['id']}", me)); me.materials.append(region(g.get("mat", "cloth_a")))
+        for f in me.polygons: f.use_smooth = True
+        o.vertex_groups.new(name="head").add(list(range(len(verts))), 1.0, "REPLACE"); o.modifiers.new("follow", "ARMATURE").object = self.arm; q = o.modifiers.new("smooth", "SUBSURF"); q.levels, q.render_levels = 0, 1; self.clothes.append(o); return o
+
+    def _tails(self, g):
+        """The two loose ends of a knotted cloth, and the knot. They hang, swing and catch the wind."""
+        k = self.k; m = self.marks; belt = g.get("from") == "belt"
+        if belt:
+            z = k * HIPS * g.get("height", 1.06); own = [i for i in self.skin if abs(self.co[i][2] - z) < .04 and abs(self.co[i][0]) < .10 and self.co[i][1] < 0]; at = np.array([g.get("side", .02), self.co[own][:, 1].min() - g.get("out", .030), z])
+        elif hasattr(self, "knot_at"): at = np.array(self.knot_at)
+        else: at = np.array([0, self.crown.y + .088 * k + g.get("out", 0), m["ear"][2] + g.get("drop", -.040) * k])
+        wide, long, rows, cols = g.get("wide", .060) * k, g.get("long", .30) * k, 22, 5; verts, faces, pins = [], [], {}
+        for s in (-1, 1):
+            n = len(verts)
+            for r in range(rows + 1):
+                t = r / rows
+                for c in range(cols + 1): e = (c / cols - .5) * wide * (.35 + .75 * min(1, t * 2.4)); verts.append((at[0] + s * (.012 + .030 * t) + e, at[1] + (-1 if belt else 1) * (.010 + .030 * t + .006 * math.sin(c * 1.6)), at[2] - long * t * (1 if s < 0 else .84)))
+            faces += [(n + r * (cols + 1) + c, n + r * (cols + 1) + c + 1, n + (r + 1) * (cols + 1) + c + 1, n + (r + 1) * (cols + 1) + c) for r in range(rows) for c in range(cols)]; pins.update({n + i: 1.0 for i in range(2 * (cols + 1))})
+        self.knots = getattr(self, "knots", []) + [(at, g.get("mat", "cloth_a"))]; return verts, faces, pins, set()
 
     def _outside(self, pts, ease):
         """Cloth has to start outside the skin, or a leg ends up on the wrong side of it."""
@@ -403,13 +493,13 @@ class Person:
         rows, cols = g.get("rows", 26), g.get("cols", 84); keep = [i for i in self.skin if sum(w for n, w in self.weights[i].items() if n.startswith(("upperarm", "lowerarm", "wrist", "finger", "meta", "shoulder"))) < .1]
         co, hip, verts = self.co[keep], self.k * HIPS, []
         for r in range(rows + 1):
-            t = r / rows; z = hip * (g["top"] + (g["bottom"] - g["top"]) * t); ring = co[np.abs(co[:, 2] - z) < .02][:, :2]; mid = (ring.max(0) + ring.min(0)) / 2
+            t = r / rows; z = hip * (g["top"] + (g["bottom"] - g["top"]) * t); near = next((n for n in (np.abs(co[:, 2] - z) < d for d in (.02, .035, .05, .08)) if n.sum() > 15), np.abs(co[:, 2] - z) < .12); ring = co[near][:, :2]; mid = (ring.max(0) + ring.min(0)) / 2
             for c in range(cols):
                 a = 2 * math.pi * c / cols - math.pi / 2; u = np.array([math.cos(a), math.sin(a)]); far = ((ring - mid) @ u).max()
                 for d in (-.5, -.25, .25, .5): w = np.array([math.cos(a + d), math.sin(a + d)]); far = min(far, ((ring - mid) @ w).max() / max(.2, w @ u))
                 rad = far + g.get("ease", .012) + g.get("flare", .05) * t; verts.append((mid[0] + u[0] * rad, mid[1] + u[1] * rad, z))
         faces = [(r * cols + c, (r + 1) * cols + c, (r + 1) * cols + (c + 1) % cols, r * cols + (c + 1) % cols) for r in range(rows) for c in range(cols)]
-        return verts, faces, range(cols * 3), set(range(cols * g.get("belt_rows", 2)))
+        hold = g.get("hold", 0); return verts, faces, {i: 1.0 if i < cols * 3 else hold for i in range(len(verts)) if i < cols * 3 or hold}, set(range(cols * g.get("belt_rows", 2)))      # hold ties the cloth loosely to the legs, so a kilt goes with the thighs when he sits
 
     def _scarf(self, g):
         """Cloth over the head with an oval opening for the face. length is how far below the chin it falls, in metres. The crown and the edge round the face stay put, the rest falls."""
@@ -479,14 +569,17 @@ class World:
     def prop(self, spec):
         """An object is a few simple parts with one origin, plus named points and one handle."""
         root = link(bpy.data.objects.new(spec["id"], None)); parts = []
+        if "build" in spec: import sets; spec["parts"] = sets.build(spec["build"], spec.get("options", {})) + spec.get("parts", [])
         for i, p in enumerate(spec["parts"]):
             if "tube" in p: vs, fs = self._tube(p["tube"], p.get("sides", 24), p.get("wound"), p.get("curved"))
             elif "box" in p: vs, fs = self._box(*p["box"])
             else: vs, fs = p["verts"], p["faces"]
             me = bpy.data.meshes.new(f"{spec['id']}.{i}"); turn = Matrix.Translation(V(p.get("at", (0, 0, 0)))) @ facing(p.get("z", (0, 0, 1)), p.get("x", (1, 0, 0))).to_4x4()
-            me.from_pydata([tuple(turn @ V(v)) for v in vs], [], fs); me.validate(); me.materials.append(region(p["mat"])); o = link(bpy.data.objects.new(me.name, me)); o.parent = root; parts.append(o)
-            if "tube" in p:
-                for f in me.polygons: f.use_smooth = len(f.vertices) == 4
+            me.from_pydata([tuple(turn @ V(v)) for v in vs], [], fs)
+            if p.get("tex"): uv = me.uv_layers.new(name="art"); uv.data.foreach_set("uv", np.array(p["uv"], "f4").ravel())
+            me.validate(); me.materials.append(region(p["mat"], art=p.get("tex"), relief=p.get("relief", 0))); o = link(bpy.data.objects.new(me.name, me)); o.parent = root; parts.append(o)
+            if "tube" in p or p.get("smooth"):
+                for f in me.polygons: f.use_smooth = len(f.vertices) <= 4
         self.props[spec["id"]] = {"spec": spec, "root": root, "parts": parts, "m": Matrix.Identity(4)}
 
     @staticmethod
@@ -599,6 +692,13 @@ def pose_at(keys, f, world, who):
         for a, b in zip(keys, keys[1:]):
             g = f + LEAD[part]
             if a["f"] < g < b["f"] and part in a and part in b: t = EASE["soft"](min(1, (g - a["f"]) / min(4, b["f"] - a["f"]))); out[part] = list(V(world.point(a[part], who)).lerp(V(world.point(b[part], who)), t)); out[part] = list(who.base.inverted() @ V(out[part]) / who.k)
+    life = who.spec.get("alive", 1)
+    if life:
+        n = sum(map(ord, who.id)); w = lambda every, k: math.sin(2 * math.pi * (f / 24 / every + (n * k % 97) / 97)); breath = w(3.6, 13) + .25 * w(1.8, 13)
+        sp = dict(out.get("spine", {})); sp["bend"] = sp.get("bend", 0) - .75 * life * breath; sp["side"] = sp.get("side", 0) + .5 * life * w(5.3, 29); out["spine"] = sp; r = dict(out["root"]); r["at"] = [r["at"][0] + .0022 * life * w(6.1, 7), r["at"][1], r["at"][2] + .0014 * life * breath]; out["root"] = r
+        if out.get("hands"): out["hands"] = {s: dict(h, at=[h["at"][0], h["at"][1], h["at"][2] + .0030 * life * breath]) if isinstance(h.get("at"), (list, tuple)) and "hold" not in h and not h.get("still") else h for s, h in out["hands"].items()}
+        beat = 74 + n % 41; near = (f + n * 7) % beat; shut = {0: .5, 1: 1.0, 2: .85, 3: .35}.get(near, 0) if who.spec.get("blinks", True) else 0
+        if shut: out["face"] = dict(out.get("face", {}), shut=max(shut, out.get("face", {}).get("shut", 0)))
     if "head" in out and keys[-1] is not keys[0]:
         for a, b in zip(keys, keys[1:]):
             g = f + LEAD["head"]
@@ -611,6 +711,8 @@ def pose_at(keys, f, world, who):
 
 def set_up(job):
     s = bpy.context.scene; r = s.render; s.world = bpy.data.worlds.new("dark"); s.world.color = (0, 0, 0)
+    for n in (s.world.node_tree.nodes if s.world.node_tree else ()):  # a new world in Blender 5 glows faintly, and with one sample a pixel that glow is speckle on every tone edge
+        if n.type == "BACKGROUND": n.inputs["Color"].default_value = (0, 0, 0, 1); n.inputs["Strength"].default_value = 0
     r.engine = "CYCLES"; c = s.cycles; c.samples = 1; c.use_adaptive_sampling = c.use_denoising = False; c.max_bounces = 0; c.pixel_filter_type = "BOX"; c.filter_width = .01; c.device = "CPU"
     if job.get("gpu", True):
         try:
@@ -625,6 +727,8 @@ def set_up(job):
         except Exception as err: print("rendering on the processor:", err)
     r.film_transparent = True; r.resolution_x, r.resolution_y = job["size"]; r.resolution_percentage = int(100 * job.get("scale", 2)); r.use_persistent_data = True
     v = s.view_layers[0]; v.use_pass_combined = v.use_pass_z = False; v.use_pass_normal = v.use_pass_position = v.use_pass_material_index = v.use_pass_object_index = v.use_pass_diffuse_direct = True
+    if job["look"]["style"] == "cinema": v.use_pass_diffuse_color = v.use_pass_uv = True
+    for i in range(len(KEYS)): a = v.aovs.add(); a.name = f"key{i}"; a.type = "COLOR"
     i = r.image_settings
     if hasattr(i, "media_type"): i.media_type = "MULTI_LAYER_IMAGE"
     i.file_format, i.color_depth, i.exr_codec = "OPEN_EXR_MULTILAYER", "32", "NONE"
@@ -643,21 +747,52 @@ def seen(cam, points, job):
 def crop(cam, job, world, falls, frames):
     """The part of the frame that holds people, objects and their shadows, over the whole shot. A camera that moves gets the full frame."""
     w, h = (int(x * job.get("scale", 2)) for x in job["size"]); full = [0, 0, w, h]
-    if len(job["camera"]["keys"]) > 1 or job["look"].get("ground", "shadow") != "shadow": return full
+    if len(job["camera"]["keys"]) > 1 or job.get("whole") or job["look"].get("ground", "shadow") != "shadow" and job["look"]["style"] != "cinema": return full
     lamp, pts = V(job["lamp"]["from"]).normalized(), []
     aim(cam, job["camera"]["keys"][0], world); bpy.context.view_layer.update()
     for f in frames:
         for p in world.props.values():
-            if p["spec"]["id"] == "floor" or p["parts"][0].data.materials[0].name in ("floor", "wall"): continue
+            if p["spec"].get("set") or p["spec"]["id"] == "floor" or p["parts"][0].data.materials[0].name in ("floor", "wall"): continue
             m = p["path"][f]; pts += [m @ V(c) for o in p["parts"] for c in o.bound_box]
         for shapes in falls.values(): a = shapes[f].reshape(-1, 3)[::23]; pts += [V(x) for x in a]
         for who in world.people.values(): pts += who.path[f]
-    pts += [p - lamp * (p.z / max(.15, lamp.z)) for p in pts if p.z > 0]; xy = np.array(seen(cam, pts, job)) * job.get("scale", 2); pad = .05 * w
+    if not pts: return full
+    if job["look"]["style"] == "cinema":                           # shadows also fall on walls and steps, so follow them to whatever they hit
+        hard = [(t, i) for p in world.props.values() if p["spec"].get("set") for t, i in ((BVHTree.FromPolygons([p["m"] @ v.co for o in p["parts"] for v in o.data.vertices], _faces(p["parts"])), 0),)]
+        for p in pts[::7]:
+            hits = [h for h in (t.ray_cast(p - lamp * .02, -lamp, 14)[0] for t, _ in hard) if h]; pts = pts + [min(hits, key=lambda h: (h - p).length)] if hits else pts
+    else: pts += [p - lamp * (p.z / max(.15, lamp.z)) for p in pts if p.z > 0]
+    xy = np.array(seen(cam, pts, job)) * job.get("scale", 2); pad = .05 * w
     x0, y0 = (max(0, int((v - pad) // 16 * 16)) for v in xy.min(0)); x1, y1 = (int(-(-(v + pad) // 16) * 16) for v in xy.max(0)); return [x0, y0, min(w, x1), min(h, y1)]
 
-def solid(o):
-    o.modifiers.new("solid", "COLLISION"); c = o.collision; c.thickness_outer, c.thickness_inner, c.cloth_friction = .004, .02, 12
+def _faces(parts):
+    out, n = [], 0
+    for o in parts: out += [tuple(n + i for i in p.vertices) for p in o.data.polygons]; n += len(o.data.vertices)
+    return out
 
+def blow(job, first):
+    """Wind for cloth: a direction with its strength as length, in arbitrary units (1 is a breeze), and how uneven it is."""
+    w = job.get("wind")
+    if not w: return
+    d = V(w["to"]); bpy.ops.object.effector_add(type="WIND", location=-d.normalized() * 6); o = bpy.context.object; o.rotation_euler = d.to_track_quat("Z", "Y").to_euler(); o.field.strength = d.length * 260; o.field.noise = w.get("gusts", 1.5); o.field.flow = .5; o.field.seed = w.get("seed", 1)
+
+def solid(o, grip=12):
+    o.modifiers.new("solid", "COLLISION"); c = o.collision; c.thickness_outer, c.thickness_inner, c.cloth_friction = .004, .02, grip
+
+
+def pin(world, falls, f, n):
+    """Write down where every spot of everything is in frame f. A painting of that frame can then follow the surface wherever it goes."""
+    def note(me, co): a = me.attributes.get(f"key{n}") or me.attributes.new(f"key{n}", "FLOAT_VECTOR", "POINT"); a.data.foreach_set("vector", np.asarray(co, "f4").ravel())
+    for who in world.people.values():
+        for o in (who.body, *who.clothes):
+            if o.name in falls: note(o.data, falls[o.name][f]); continue
+            hidden = [m for m in o.modifiers if m.type != "ARMATURE" and m.show_viewport]
+            for m in hidden: m.show_viewport = False
+            bpy.context.view_layer.update(); e = o.evaluated_get(bpy.context.evaluated_depsgraph_get()).data; co = np.empty(len(e.vertices) * 3, "f4"); e.vertices.foreach_get("co", co); m = np.array(o.matrix_world); note(o.data, co.reshape(-1, 3) @ m[:3, :3].T + m[:3, 3])
+            for x in hidden: x.show_viewport = True
+    for p in world.props.values():
+        m = np.array(p["m"])
+        for o in p["parts"]: co = np.empty(len(o.data.vertices) * 3, "f4"); o.data.vertices.foreach_get("co", co); note(o.data, co.reshape(-1, 3) @ m[:3, :3].T + m[:3, 3])
 
 def settle(cloths, first, length):
     """Let the cloth fall from standing into the first pose and on through the shot. Every shape is kept, because Blender throws its own cache away when anything else moves."""
@@ -679,8 +814,8 @@ def settle(cloths, first, length):
 
 def take(job):
     """Every drawing of one shot, plus the places where things touch, measured on the finished bodies."""
-    started, tools, world, first = time.time(), mpfb(), World(job), 91           # ninety frames to get from standing into the first pose and let the cloth settle
-    s = bpy.context.scene; cam = set_up(job); length = job["length"]; s.frame_start, s.frame_end = 1, first + length
+    started, tools, world, first = time.time(), mpfb(), World(job), 101           # ninety frames to get from standing into the first pose and let the cloth settle
+    KEYS[:] = [k["f"] for k in job.get("keys", [])]; s = bpy.context.scene; cam = set_up(job); length = job["length"]; s.frame_start, s.frame_end = 1, first + length; blow(job, first)
     for p in job.get("props", []): world.prop(p)
     for i, spec in enumerate(job["people"]):
         who = world.people[spec["id"]] = Person(spec, tools); who.body.pass_index = i + 1; who.keys = spec["keys"]
@@ -701,7 +836,9 @@ def take(job):
             strain = who.strike(pose_at(who.keys, f, world, who), world)
             for part, e in strain.items():
                 w = report["strain"].setdefault(f"{who.id}.{part}", {"short_mm": 0, "twist": 0, "bend": 0}); w["short_mm"] = max(w["short_mm"], round(e["short"] * 1000)); w["twist"] = max(w["twist"], round(abs(e["twist"]))); w["bend"] = max(w["bend"], round(e["bend"]))
-            if f == 0: who.write(61); who.wait(pose_at(who.keys, 0, world, who)); who.write(1); who.strike(pose_at(who.keys, 0, world, who), world)
+            if f == 0:                                             # sits or bends with the arms out of the way, then brings them in, so no sleeve or kilt gets caught on a wrist
+                start = pose_at(who.keys, 0, world, who); high = start["root"]["at"][2]; who.write(76); away = {s: {"at": [sg * .60 + start["root"]["at"][0], start["root"]["at"][1] - .30, high + .42], "palm": [0, -.2, -1], "point": [sg, -.5, 0], "shape": "rest"} for s, sg in (("L", 1), ("R", -1))}
+                who.strike(dict(start, hands=away), world); who.write(52); who.wait(start); who.write(1); who.strike(start, world)
             who.write(first + f); who.__dict__.setdefault("path", []).append([p + d for n in ("head", "spine03", "wrist.L", "wrist.R", "foot.L", "foot.R", "lowerarm01.L", "lowerarm01.R", "lowerleg01.L", "lowerleg01.R") for p in (who.tail(n),) for d in (V((0, 0, .14)), V((.14, .14, -.02)), V((-.14, -.14, -.02)))])
         world.wear()
         for pid in world.order:
@@ -715,17 +852,29 @@ def take(job):
             o.pass_index = 100 + i
             if p["spec"].get("solid"): solid(o); hard.append(o)
     for who in world.people.values():
-        solid(who.body); who.touch = bpy.data.collections.new(who.id + ".touch"); s.collection.children.link(who.touch); [who.touch.objects.link(o) for o in (who.body, *hard)]      # cloth feels its own body and the furniture, never somebody else
+        solid(who.body, min([g.get("slip", 12) for g in who.spec.get("wears", [])] or [12])); who.touch = bpy.data.collections.new(who.id + ".touch"); s.collection.children.link(who.touch); [who.touch.objects.link(o) for o in (who.body, *hard)]      # cloth feels its own body and the furniture, never somebody else
         for g in who.spec.get("wears", []): o = who.dress(g); o.pass_index = who.body.pass_index; cloths += [o] * ("fall" in o.modifiers)
         report.setdefault("clothes", {}).update({f"{who.id}.{n}": p for n, p in who.painted.items()})
     for o in cloths: c = o.modifiers["fall"].point_cache; c.frame_start, c.frame_end = 1, first + length
     falls = settle(cloths, first, length)
-    print(f"posed and dressed in {time.time() - started:.0f} s"); anchors, touch, drawings, running = {}, {}, [], []
-    here = os.path.dirname(os.path.abspath(__file__)); raw = os.path.join(job["out"], "raw"); os.makedirs(raw, exist_ok=True)
+    print(f"posed and dressed in {time.time() - started:.0f} s"); anchors, touch, drawings, running, seen_from = {}, {}, [], [], {}
+    here = os.path.dirname(os.path.abspath(__file__)); raw = os.path.join(job["out"], "raw"); os.makedirs(raw, exist_ok=True); cinema = job["look"]["style"] == "cinema"; fast = raw
+    if cinema and os.path.isdir("/dev/shm") and not job.get("keep_raw"): fast = f"/dev/shm/batata-{os.getpid()}"; os.makedirs(fast, exist_ok=True)
+    painter = subprocess.Popen([job["python"], os.path.join(here, "paint.py"), "--serve"], stdin=subprocess.PIPE, text=True) if cinema else None
     only = job.get("only"); wanted = [f for f in range(0, length, job.get("on", 2)) if only is None or f in only]
     box = crop(cam, job, world, falls, wanted); W, H = (int(x * job.get("scale", 2)) for x in job["size"]); r = s.render; r.use_border = r.use_crop_to_border = True
     r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = (box[0] + .25) / W, min(1, (box[2] + .25) / W), (H - box[3] + .25) / H, min(1, (H - box[1] + .25) / H)
-    for f in wanted:
+    alone = cinema and box != [0, 0, W, H]; todo = [("key", i, k) for i, k in enumerate(KEYS)] + ([None] if alone else []) + ([] if job.get("only_keys") else list(wanted)); live = [o for w in world.people.values() for o in (w.body, *w.clothes)] + [o for p in world.props.values() if not p["spec"].get("set") for o in p["parts"]]
+    def stage(f):
+        """Everybody and everything where they belong in frame f."""
+        s.frame_set(first + f); world.at(f)
+        for o in cloths: o.data.vertices.foreach_set("co", falls[o.name][f]); o.data.update()
+        for who in world.people.values(): who.strike(pose_at(who.keys, f, world, who), world)
+        world.wear(); aim(cam, blend(job["camera"]["keys"], f), world); bpy.context.view_layer.update()
+    for i, k in enumerate(KEYS): stage(k); pin(world, falls, k, i)
+    for f in todo:
+        key = f[1] if isinstance(f, tuple) else None; plate = f is None; f = f[2] if key is not None else wanted[0] if plate else f; frame_box = [0, 0, W, H] if plate or key is not None else box
+        if alone: r.use_border = not plate and key is None; [setattr(o, "hide_render", plate) for o in live]
         s.frame_set(first + f); world.at(f)
         for o in cloths: o.data.vertices.foreach_set("co", falls[o.name][f]); o.data.update()
         for who in world.people.values(): who.strike(pose_at(who.keys, f, world, who), world)
@@ -755,14 +904,37 @@ def take(job):
             (_, y0), (_, y1) = seen(cam, [who.head("head"), who.head("head") + V((0, 0, .5))], job); report.setdefault("body_px", {})[who.id] = max(200, round(abs(y0 - y1) * 3.5))      # how tall he'd be in the picture, standing
         for pid, p in world.props.items():
             for n in p["spec"].get("points", {}): anchors.setdefault(f"{pid}.{n}", {})[str(f)] = [round(x, 1) for x in seen(cam, [world.point(f"{pid}.{n}")], job)[0]]
-        name = f"{f:04d}"; path = os.path.join(raw, name + ".exr"); s.render.filepath = path; bpy.ops.render.render(write_still=True)
-        meta = {"frame": f, "size": job["size"], "crop": box, "scale": job.get("scale", 2), "people": heads, "look": job["look"], "out": os.path.join(job["out"], name + ".png"), "things": {100 + i: p["spec"]["colours"] for i, p in enumerate(world.props.values()) if p["spec"].get("colours")}, "set": [100 + i for i, p in enumerate(world.props.values()) if p["spec"].get("set")]}
-        json.dump(meta, open(os.path.join(raw, name + ".json"), "w")); drawings.append(name + ".png")
+        name = f"key{key}" if key is not None else "place" if plate else f"{f:04d}"; path = os.path.join(fast, name + ".exr"); s.render.filepath = path; bpy.ops.render.render(write_still=True)
+        meta = {"frame": f, "size": job["size"], "crop": frame_box, "scale": job.get("scale", 2), "people": heads, "look": job["look"], "out": os.path.join(job["out"], name + ".png"), "things": {100 + i: p["spec"]["colours"] for i, p in enumerate(world.props.values()) if p["spec"].get("colours")}, "set": [100 + i for i, p in enumerate(world.props.values()) if p["spec"].get("set")]}
+        if cinema:
+            tall = job["size"][1] > job["size"][0]; focal = cam.data.lens / (cam.data.sensor_height if tall else cam.data.sensor_width) * max(job["size"]); mid = next((w.head("spine01") for w in world.people.values()), V(world.point(job["camera"]["keys"][0]["at"]))); to = V(job["look"].get("rim", {}).get("from", job["lamp"]["from"])).normalized(); (ax, ay), (bx, by) = seen(cam, [mid, mid + to * .15], job)
+            lamps = []
+            for l in job.get("lamps", []): l = {**l, **{k: v for k, v in blend(l["keys"], f).items() if k != "f"}} if "keys" in l else dict(l); l["at"] = list(V(world.point(l["at"]))); lamps.append(l)
+            for n, l in enumerate(lamps): anchors.setdefault(f"lamp{n}", {})[str(f)] = [round(x, 1) for x in seen(cam, [l["at"]], job)[0]]
+            for h, w in zip(heads, world.people.values()): h["weave"] = w.spec.get("weave", {})
+            view = blend(job["camera"]["keys"], f); meta.update(eye=list(cam.location), focal=focal, focus=(V(world.point(view.get("focus", view["at"]))) - cam.location).length, rim_screen=[bx - ax, by - ay], lamp=list(V(job["lamp"]["from"]).normalized()), lamps=lamps, worn=[100 + i for i, p in enumerate(world.props.values()) if "on" in p["spec"]], aim=list(cam.matrix_world.to_3x3() @ V((0, 0, -1))))
+            if job.get("effects"): meta["effects"] = [dict(e, thing=100 + list(world.props).index(e["thing"])) for e in job["effects"]]
+            if job.get("keys"): meta["keys"] = [{"f": k["f"], "paint": k.get("paint")} for k in job["keys"]]
+            if key is not None: meta["key"] = key
+            seen_from[name] = {"eye": [round(x, 4) for x in cam.location], "aim": [round(x, 5) for x in meta["aim"]], "focal": round(focal, 2)}
+        meta["basis"] = [list(cam.matrix_world.to_3x3() @ V(v)) for v in ((1, 0, 0), (0, 1, 0), (0, 0, -1))]; note = os.path.join(fast, name + ".json"); json.dump(meta, open(note, "w")); drawings += [name + ".png"] * (not plate and key is None)
+        if cinema:
+            painter.stdin.write(f"{path}\t{note}\n"); painter.stdin.flush()
+            while len([n for n in os.listdir(fast) if n.endswith(".exr")]) > 2 and painter.poll() is None: time.sleep(.05)
+            if painter.poll() is not None: sys.exit("paint.py stopped")
+            continue
         while len([p for p in running if p.poll() is None]) >= max(1, (os.cpu_count() or 2) - 1): time.sleep(.05)
         running.append(subprocess.Popen([job["python"], os.path.join(here, "ink.py"), path, path[:-4] + ".json"] + ["--keep"] * bool(job.get("keep_raw"))))
+    if painter:
+        painter.stdin.close()
+        if painter.wait(): sys.exit("paint.py stopped")
+        json.dump(seen_from, open(os.path.join(job["out"], "camera.json"), "w"))
+        if fast != raw:
+            for n in os.listdir(fast): os.remove(os.path.join(fast, n))
+            os.rmdir(fast)
     bad = [p for p in running if p.wait()]
     if bad: sys.exit(f"{len(bad)} drawings failed in ink.py")
-    report.update(blender=bpy.app.version_string, mpfb=tools["version"], packs=tools["packs"], ready=sum(n.endswith(".mhclo") for _, _, names in os.walk(tools["packs"]) for n in names), touch=touch, seconds=round(time.time() - started), drawings=drawings, on=job.get("on", 2), length=length)
+    report.update(blender=bpy.app.version_string, mpfb=tools["version"], packs=tools["packs"], ready=sum(n.endswith(".mhclo") for _, _, names in os.walk(tools["packs"]) for n in names), touch=touch, box=[round(v / job.get("scale", 2)) for v in box], place="place.png" if alone else None, seconds=round(time.time() - started), drawings=drawings, on=job.get("on", 2), length=length)
     json.dump(anchors, open(os.path.join(job["out"], "anchors.json"), "w")); json.dump(report, open(os.path.join(job["out"], "report.json"), "w"), indent=1)
     if job.get("blend"): bpy.ops.wm.save_as_mainfile(filepath=os.path.join(job["out"], "scene.blend"))
     print(f"{len(drawings)} drawings in {time.time() - started:.0f} s")

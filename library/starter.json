@@ -51,71 +51,449 @@
    "rim": 10,
    "cut": 0.5,
    "rim_from": [0.4, 0.75, 0.5],
-   "lift": {"linen": 0.16, "sash": 0.1, "stone": 0.05, "wood": 0.06, "metal": 0.08},
-   "colours": {"ink": ["#05060F", "#0E1330"], "rim": ["#F4D9B0", "#F4D9B0"], "cut": ["#2A3560", "#2A3560"], "glow": ["#BFD4FF", "#BFD4FF"]}
+   "lift": {
+    "linen": 0.16,
+    "sash": 0.1,
+    "stone": 0.05,
+    "wood": 0.06,
+    "metal": 0.08
+   },
+   "colours": {
+    "ink": ["#05060F", "#0E1330"],
+    "rim": ["#F4D9B0", "#F4D9B0"],
+    "cut": ["#2A3560", "#2A3560"],
+    "glow": ["#BFD4FF", "#BFD4FF"]
+   }
+  },
+  "nocturne": {
+   "style": "cinema",
+   "ground": "solid",
+   "bands": [0.1, 0.3, 0.58, 0.92],
+   "soft": 0.02,
+   "line": 1.5,
+   "line_ink": 0.8,
+   "lost": 0.75,
+   "set_line": 0.5,
+   "crease": 0.82,
+   "ink": "#070B1E",
+   "glint": "#FFF7E0",
+   "shadow": "#0D1738",
+   "key": {
+    "power": 1.2,
+    "colour": "#EAF1E6"
+   },
+   "sky": {
+    "power": 0.3,
+    "colour": "#6FA9C4"
+   },
+   "low": {
+    "power": 0.1,
+    "colour": "#5A6E9A"
+   },
+   "contact": 1.0,
+   "reach": 0.28,
+   "rim": {
+    "power": 0.95,
+    "colour": "#FFF2D0",
+    "wide": 6,
+    "from": [-0.6, 0.75, 0.45],
+    "things": 0.45
+   },
+   "haze": {
+    "from": 6,
+    "thick": 0.05,
+    "most": 0.55,
+    "colour": "#2B5C7C",
+    "low": 1,
+    "high": 7
+   },
+   "rough": {
+    "stone": 0.1,
+    "wall": 0.1,
+    "floor": 0.22,
+    "wood": 0.14,
+    "clay": 0.1,
+    "painted": 0.055,
+    "leaf": 0.1
+   },
+   "gloss": {
+    "metal": 0.8,
+    "hair": 0.22,
+    "clay": 0.12,
+    "gold": 0.9,
+    "iris": 0.0
+   },
+   "colours": {
+    "skin": ["#2A1A33", "#5C2F3B", "#9A4E38", "#C97A49", "#F0B47C"],
+    "lips": ["#2A1428", "#532433", "#84393A", "#A8574A", "#D08468"],
+    "white": ["#4B5B78", "#8C9DB0", "#C9D3D2", "#EDEBDD", "#FFFDF0"],
+    "iris": ["#05060F", "#0A0A16", "#141018", "#2A1A18", "#3A241C"],
+    "lash": ["#05060F", "#05060F", "#05060F", "#05060F", "#05060F"],
+    "linen": ["#1E2C55", "#41597F", "#8AA2B0", "#CFD6CF", "#F7F0DC"],
+    "sash": ["#102848", "#1C4E72", "#2F7E97", "#59ACB8", "#A6DDD6"],
+    "hair": ["#03040A", "#070914", "#0F111E", "#1B1F33", "#3A4460"],
+    "stone": ["#0F1C3E", "#1F3F62", "#3C6B80", "#6E9BA2", "#B8CDBE"],
+    "wall": ["#0E1A3A", "#1C3A5C", "#36637A", "#67939C", "#AFC6BA"],
+    "floor": ["#0B1430", "#1A3052", "#30506E", "#517487", "#8FA6A2"],
+    "wood": ["#1A1630", "#3A2A3E", "#6B4640", "#9C6B4C", "#D3A373"],
+    "metal": ["#131C38", "#2C4461", "#5B7F95", "#9DBBC0", "#EAF3EA"],
+    "clay": ["#24172E", "#4F2A38", "#8A4438", "#B8664A", "#E39C70"],
+    "leaf": ["#060A1A", "#0B1830", "#123049", "#1E5266", "#4C8E92"],
+    "cloth_a": "#5A7F99",
+    "cloth_b": "#8A5560",
+    "leather": "#7A4A35",
+    "paper": ["#3A3550", "#7A6A66", "#B79C74", "#DFC591", "#FBEBC0"],
+    "nail": ["#3A2036", "#7A4440", "#B06A4C", "#DB9A70", "#F7CFA4"],
+    "gold": ["#3A2333", "#7A4A2E", "#BE8537", "#EDB95A", "#FFE7A8"],
+    "rope": ["#2A2338", "#5A4640", "#8E7352", "#BFA374", "#EBD9A8"],
+    "grain": ["#3A2333", "#7A4F30", "#B98440", "#E3B45F", "#FFE3A0"],
+    "glass": "#7FA9B8"
+   },
+   "face_fill": 0.09,
+   "focus": {
+    "far": 2.2,
+    "near": 13,
+    "behind": [0.4, 2.4],
+    "before": [0.28, 0.6]
+   }
   }
  },
  "clothes": {
-  "kilt": {"type": "wrap", "top": 1.1, "bottom": 0.56, "flare": 0.05, "mat": "linen", "belt": "sash"},
-  "long_kilt": {"type": "wrap", "top": 1.1, "bottom": 0.22, "flare": 0.08, "mat": "linen", "belt": "sash"},
-  "galabeya": {"type": "robe", "hem": 0.12, "sleeve": 0.92, "ease": 0.035, "mat": "cloth_a"},
-  "headscarf": {"type": "scarf", "length": 0.32, "ease": 0.014, "mat": "linen"},
-  "dress": {"type": "robe", "hem": 0.42, "sleeve": 0.55, "ease": 0.03, "mat": "cloth_b"},
-  "tshirt_jeans": {"type": "ready", "kind": "clothes", "file": "male_casualsuit04/male_casualsuit04.mhclo"},
-  "sweater_jeans": {"type": "ready", "kind": "clothes", "file": "male_casualsuit02/male_casualsuit02.mhclo"},
-  "shirt_jeans": {"type": "ready", "kind": "clothes", "file": "male_casualsuit03/male_casualsuit03.mhclo"},
-  "jacket_jeans": {"type": "ready", "kind": "clothes", "file": "male_casualsuit05/male_casualsuit05.mhclo"},
-  "work_clothes": {"type": "ready", "kind": "clothes", "file": "male_casualsuit01/male_casualsuit01.mhclo"},
-  "overalls": {"type": "ready", "kind": "clothes", "file": "male_worksuit01/male_worksuit01.mhclo"},
-  "suit": {"type": "ready", "kind": "clothes", "file": "male_elegantsuit01/male_elegantsuit01.mhclo"},
-  "tshirt_jeans_woman": {"type": "ready", "kind": "clothes", "file": "female_casualsuit01/female_casualsuit01.mhclo"},
-  "jacket_skirt": {"type": "ready", "kind": "clothes", "file": "female_elegantsuit01/female_elegantsuit01.mhclo"},
-  "fedora": {"type": "ready", "kind": "clothes", "file": "fedora01/fedora01.mhclo"},
-  "boots": {"type": "ready", "kind": "clothes", "file": "shoes01/shoes01.mhclo"},
-  "shoes": {"type": "ready", "kind": "clothes", "file": "shoes02/shoes02.mhclo"},
-  "shoes_black": {"type": "ready", "kind": "clothes", "file": "shoes03/shoes03.mhclo"},
-  "trainers": {"type": "ready", "kind": "clothes", "file": "shoes06/shoes06.mhclo"},
-  "hair_short01": {"type": "ready", "kind": "hair", "file": "short01/short01.mhclo"},
-  "hair_short02": {"type": "ready", "kind": "hair", "file": "short02/short02.mhclo"},
-  "hair_short03": {"type": "ready", "kind": "hair", "file": "short03/short03.mhclo"},
-  "hair_short04": {"type": "ready", "kind": "hair", "file": "short04/short04.mhclo"},
-  "hair_long01": {"type": "ready", "kind": "hair", "file": "long01/long01.mhclo"},
-  "hair_bob01": {"type": "ready", "kind": "hair", "file": "bob01/bob01.mhclo"},
-  "hair_bob02": {"type": "ready", "kind": "hair", "file": "bob02/bob02.mhclo"},
-  "hair_braid01": {"type": "ready", "kind": "hair", "file": "braid01/braid01.mhclo"},
-  "hair_ponytail01": {"type": "ready", "kind": "hair", "file": "ponytail01/ponytail01.mhclo"},
-  "hair_afro01": {"type": "ready", "kind": "hair", "file": "afro01/afro01.mhclo"}
+  "kilt": {
+   "type": "wrap",
+   "top": 1.1,
+   "bottom": 0.56,
+   "flare": 0.09,
+   "mat": "linen",
+   "belt": "sash",
+   "slip": 1.5,
+   "ease": 0.016
+  },
+  "long_kilt": {
+   "type": "wrap",
+   "top": 1.1,
+   "bottom": 0.22,
+   "flare": 0.12,
+   "mat": "linen",
+   "belt": "sash",
+   "slip": 1.5
+  },
+  "galabeya": {
+   "type": "robe",
+   "hem": 0.12,
+   "sleeve": 0.92,
+   "ease": 0.035,
+   "mat": "cloth_a"
+  },
+  "headscarf": {
+   "type": "scarf",
+   "length": 0.32,
+   "ease": 0.014,
+   "mat": "linen"
+  },
+  "dress": {
+   "type": "robe",
+   "hem": 0.42,
+   "sleeve": 0.55,
+   "ease": 0.03,
+   "mat": "cloth_b"
+  },
+  "tshirt_jeans": {
+   "type": "ready",
+   "kind": "clothes",
+   "file": "male_casualsuit04/male_casualsuit04.mhclo"
+  },
+  "sweater_jeans": {
+   "type": "ready",
+   "kind": "clothes",
+   "file": "male_casualsuit02/male_casualsuit02.mhclo"
+  },
+  "shirt_jeans": {
+   "type": "ready",
+   "kind": "clothes",
+   "file": "male_casualsuit03/male_casualsuit03.mhclo"
+  },
+  "jacket_jeans": {
+   "type": "ready",
+   "kind": "clothes",
+   "file": "male_casualsuit05/male_casualsuit05.mhclo"
+  },
+  "work_clothes": {
+   "type": "ready",
+   "kind": "clothes",
+   "file": "male_casualsuit01/male_casualsuit01.mhclo"
+  },
+  "overalls": {
+   "type": "ready",
+   "kind": "clothes",
+   "file": "male_worksuit01/male_worksuit01.mhclo"
+  },
+  "suit": {
+   "type": "ready",
+   "kind": "clothes",
+   "file": "male_elegantsuit01/male_elegantsuit01.mhclo"
+  },
+  "tshirt_jeans_woman": {
+   "type": "ready",
+   "kind": "clothes",
+   "file": "female_casualsuit01/female_casualsuit01.mhclo"
+  },
+  "jacket_skirt": {
+   "type": "ready",
+   "kind": "clothes",
+   "file": "female_elegantsuit01/female_elegantsuit01.mhclo"
+  },
+  "fedora": {
+   "type": "ready",
+   "kind": "clothes",
+   "file": "fedora01/fedora01.mhclo"
+  },
+  "boots": {
+   "type": "ready",
+   "kind": "clothes",
+   "file": "shoes01/shoes01.mhclo"
+  },
+  "shoes": {
+   "type": "ready",
+   "kind": "clothes",
+   "file": "shoes02/shoes02.mhclo"
+  },
+  "shoes_black": {
+   "type": "ready",
+   "kind": "clothes",
+   "file": "shoes03/shoes03.mhclo"
+  },
+  "trainers": {
+   "type": "ready",
+   "kind": "clothes",
+   "file": "shoes06/shoes06.mhclo"
+  },
+  "hair_short01": {
+   "type": "ready",
+   "kind": "hair",
+   "file": "short01/short01.mhclo"
+  },
+  "hair_short02": {
+   "type": "ready",
+   "kind": "hair",
+   "file": "short02/short02.mhclo"
+  },
+  "hair_short03": {
+   "type": "ready",
+   "kind": "hair",
+   "file": "short03/short03.mhclo"
+  },
+  "hair_short04": {
+   "type": "ready",
+   "kind": "hair",
+   "file": "short04/short04.mhclo"
+  },
+  "hair_long01": {
+   "type": "ready",
+   "kind": "hair",
+   "file": "long01/long01.mhclo"
+  },
+  "hair_bob01": {
+   "type": "ready",
+   "kind": "hair",
+   "file": "bob01/bob01.mhclo"
+  },
+  "hair_bob02": {
+   "type": "ready",
+   "kind": "hair",
+   "file": "bob02/bob02.mhclo"
+  },
+  "hair_braid01": {
+   "type": "ready",
+   "kind": "hair",
+   "file": "braid01/braid01.mhclo"
+  },
+  "hair_ponytail01": {
+   "type": "ready",
+   "kind": "hair",
+   "file": "ponytail01/ponytail01.mhclo"
+  },
+  "hair_afro01": {
+   "type": "ready",
+   "kind": "hair",
+   "file": "afro01/afro01.mhclo"
+  },
+  "headcloth": {
+   "type": "hood",
+   "mat": "cloth_a",
+   "belt": "sash",
+   "folds": 0.0035,
+   "count": 5,
+   "front": 0.01,
+   "side": 0.004,
+   "back": -0.06,
+   "band": 5,
+   "ease": 0.011,
+   "bag": 0.022,
+   "puff": 0.014,
+   "gathers": 30,
+   "cols": 168,
+   "rows": 44,
+   "smooth": 9
+  },
+  "wig_short": {
+   "type": "hood",
+   "mat": "hair",
+   "belt": "hair",
+   "strands": 0.004,
+   "count": 44,
+   "front": 0.012,
+   "side": -0.06,
+   "back": -0.11,
+   "band": 0,
+   "ease": 0.016,
+   "flare": 1.0,
+   "thick": 0.012
+  },
+  "wig_long": {
+   "type": "hood",
+   "mat": "hair",
+   "belt": "hair",
+   "strands": 0.005,
+   "count": 46,
+   "front": 0.012,
+   "side": -0.17,
+   "back": -0.215,
+   "band": 0,
+   "ease": 0.018,
+   "flare": 1.6,
+   "thick": 0.014
+  },
+  "sash_ends": {
+   "type": "tails",
+   "from": "belt",
+   "mat": "sash",
+   "long": 0.3,
+   "wide": 0.075,
+   "height": 1.07
+  },
+  "headband": {
+   "type": "band",
+   "mat": "cloth_a",
+   "wide": 0.036,
+   "front": 0.034,
+   "back": 0.014
+  },
+  "band_ends": {
+   "type": "tails",
+   "mat": "cloth_a",
+   "long": 0.4,
+   "wide": 0.036,
+   "mass": 0.1
+  }
  },
  "props": {
   "chisel": {
-   "parts": [{"tube": [[0, 0.0015], [0.02, 0.005], [0.05, 0.008], [0.19, 0.0095], [0.21, 0.013], [0.218, 0.012]], "mat": "metal"}],
-   "handle": {"from": [0, 0, 0.05], "to": [0, 0, 0.2], "r": 0.009},
-   "points": {"tip": [0, 0, 0], "butt": [0, 0, 0.218]}
+   "parts": [
+    {
+     "tube": [[0, 0.0015], [0.02, 0.005], [0.05, 0.008], [0.19, 0.0095], [0.21, 0.013], [0.218, 0.012]],
+     "mat": "metal"
+    }
+   ],
+   "handle": {
+    "from": [0, 0, 0.05],
+    "to": [0, 0, 0.2],
+    "r": 0.009
+   },
+   "points": {
+    "tip": [0, 0, 0],
+    "butt": [0, 0, 0.218]
+   }
   },
   "mallet": {
    "parts": [
-    {"tube": [[-0.26, 0.0135], [-0.15, 0.0145], [-0.05, 0.0125], [0.02, 0.0125]], "mat": "wood"},
-    {"tube": [[-0.072, 0.036], [-0.068, 0.041], [0.068, 0.041], [0.072, 0.036]], "mat": "wood", "z": [1, 0, 0], "sides": 30}
+    {
+     "tube": [[-0.26, 0.0135], [-0.15, 0.0145], [-0.05, 0.0125], [0.02, 0.0125]],
+     "mat": "wood"
+    },
+    {
+     "tube": [[-0.072, 0.036], [-0.068, 0.041], [0.068, 0.041], [0.072, 0.036]],
+     "mat": "wood",
+     "z": [1, 0, 0],
+     "sides": 30
+    }
    ],
-   "handle": {"from": [0, 0, -0.25], "to": [0, 0, -0.06], "r": 0.0138},
-   "points": {"face": [0.072, 0, 0], "end": [0, 0, -0.26]}
+   "handle": {
+    "from": [0, 0, -0.25],
+    "to": [0, 0, -0.06],
+    "r": 0.0138
+   },
+   "points": {
+    "face": [0.072, 0, 0],
+    "end": [0, 0, -0.26]
+   }
   },
-  "floor": {"set": true, "solid": true, "parts": [{"box": [[-6, -6, -0.05], [6, 6, 0]], "mat": "floor"}]},
-  "block": {"set": true, "solid": true, "parts": [{"box": [[-0.42, -0.3, 0], [0.42, 0.3, 0.4]], "mat": "stone"}], "points": {"top": [0, 0, 0.4]}},
+  "floor": {
+   "set": true,
+   "solid": true,
+   "parts": [
+    {
+     "box": [[-6, -6, -0.05], [6, 6, 0]],
+     "mat": "floor"
+    }
+   ]
+  },
+  "block": {
+   "set": true,
+   "solid": true,
+   "parts": [
+    {
+     "box": [[-0.42, -0.3, 0], [0.42, 0.3, 0.4]],
+     "mat": "stone"
+    }
+   ],
+   "points": {
+    "top": [0, 0, 0.4]
+   }
+  },
   "letter": {
-   "parts": [{"box": [[-0.075, -0.0006, -0.105], [0.075, 0.0006, 0.105]], "mat": "paper"}],
-   "handle": {"from": [-0.06, 0, -0.05], "to": [-0.06, 0, 0.05], "r": 0.003},
-   "points": {"middle": [0, 0, 0]}
+   "parts": [
+    {
+     "box": [[-0.075, -0.0006, -0.105], [0.075, 0.0006, 0.105]],
+     "mat": "paper"
+    }
+   ],
+   "handle": {
+    "from": [-0.06, 0, -0.05],
+    "to": [-0.06, 0, 0.05],
+    "r": 0.003
+   },
+   "points": {
+    "middle": [0, 0, 0]
+   }
   },
   "chair": {
    "solid": true,
    "parts": [
-    {"box": [[-0.21, -0.09, 0.42], [0.21, 0.33, 0.455]], "mat": "wood"},
-    {"box": [[-0.198, -0.078, 0], [-0.162, -0.042, 0.42]], "mat": "wood"},
-    {"box": [[-0.198, 0.282, 0], [-0.162, 0.318, 0.92]], "mat": "wood"},
-    {"box": [[0.162, -0.078, 0], [0.198, -0.042, 0.42]], "mat": "wood"},
-    {"box": [[0.162, 0.282, 0], [0.198, 0.318, 0.92]], "mat": "wood"},
-    {"box": [[-0.18, 0.285, 0.7], [0.18, 0.315, 0.88]], "mat": "wood"}
+    {
+     "box": [[-0.21, -0.09, 0.42], [0.21, 0.33, 0.455]],
+     "mat": "wood"
+    },
+    {
+     "box": [[-0.198, -0.078, 0], [-0.162, -0.042, 0.42]],
+     "mat": "wood"
+    },
+    {
+     "box": [[-0.198, 0.282, 0], [-0.162, 0.318, 0.92]],
+     "mat": "wood"
+    },
+    {
+     "box": [[0.162, -0.078, 0], [0.198, -0.042, 0.42]],
+     "mat": "wood"
+    },
+    {
+     "box": [[0.162, 0.282, 0], [0.198, 0.318, 0.92]],
+     "mat": "wood"
+    },
+    {
+     "box": [[-0.18, 0.285, 0.7], [0.18, 0.315, 0.88]],
+     "mat": "wood"
+    }
    ]
   },
   "tarboush": {
@@ -123,11 +501,22 @@
    "sit": [0, 0.004, -0.074],
    "tip": -7,
    "parts": [
-    {"tube": [[0, 0.083], [0.004, 0.0845], [0.105, 0.066], [0.112, 0.063], [0.114, 0.0]], "sides": 40, "mat": "own1"},
-    {"tube": [[0.112, 0.004], [0.12, 0.0035], [0.121, 0]], "sides": 10, "mat": "own2"}
+    {
+     "tube": [[0, 0.083], [0.004, 0.0845], [0.105, 0.066], [0.112, 0.063], [0.114, 0.0]],
+     "sides": 40,
+     "mat": "own1"
+    },
+    {
+     "tube": [[0.112, 0.004], [0.12, 0.0035], [0.121, 0]],
+     "sides": 10,
+     "mat": "own2"
+    }
    ],
    "stretch": [1.0, 1.2, 1.0],
-   "colours": {"own1": "#8E2F2B", "own2": "#1E1C22"}
+   "colours": {
+    "own1": "#8E2F2B",
+    "own2": "#1E1C22"
+   }
   },
   "turban": {
    "on": "",
@@ -135,25 +524,7 @@
    "tip": -10,
    "parts": [
     {
-     "tube": [
-      [-0.004, 0.076],
-      [0.002, 0.09],
-      [0.0122, 0.0982],
-      [0.0184, 0.1038],
-      [0.0246, 0.1082],
-      [0.0308, 0.111],
-      [0.037, 0.112],
-      [0.0432, 0.111],
-      [0.0494, 0.1082],
-      [0.0556, 0.1038],
-      [0.0618, 0.0982],
-      [0.068, 0.092],
-      [0.078, 0.088],
-      [0.088, 0.074],
-      [0.096, 0.052],
-      [0.101, 0.026],
-      [0.103, 0]
-     ],
+     "tube": [[-0.004, 0.076], [0.002, 0.09], [0.0122, 0.0982], [0.0184, 0.1038], [0.0246, 0.1082], [0.0308, 0.111], [0.037, 0.112], [0.0432, 0.111], [0.0494, 0.1082], [0.0556, 0.1038], [0.0618, 0.0982], [0.068, 0.092], [0.078, 0.088], [0.088, 0.074], [0.096, 0.052], [0.101, 0.026], [0.103, 0]],
      "sides": 64,
      "wound": [2, 0.007],
      "mat": "linen"
@@ -172,121 +543,775 @@
    ],
    "set": true
   },
-  "wall": {"parts": [{"box": [[-2, 0, 0], [2, 0.16, 2.6]], "mat": "wall"}], "set": true},
+  "wall": {
+   "parts": [
+    {
+     "box": [[-2, 0, 0], [2, 0.16, 2.6]],
+     "mat": "wall"
+    }
+   ],
+   "set": true
+  },
   "wall_door": {
    "parts": [
-    {"box": [[-3, 0, 0], [-0.45, 0.16, 2.6]], "mat": "wall"},
-    {"box": [[0.45, 0, 0], [3, 0.16, 2.6]], "mat": "wall"},
-    {"box": [[-0.45, 0, 1.95], [0.45, 0.16, 2.6]], "mat": "wall"},
-    {"box": [[-0.54, -0.03, 1.95], [0.54, 0.02, 2.06]], "mat": "wood"},
-    {"box": [[-0.54, -0.03, 0], [-0.45, 0.02, 1.95]], "mat": "wood"},
-    {"box": [[0.45, -0.03, 0], [0.54, 0.02, 1.95]], "mat": "wood"}
+    {
+     "box": [[-3, 0, 0], [-0.45, 0.16, 2.6]],
+     "mat": "wall"
+    },
+    {
+     "box": [[0.45, 0, 0], [3, 0.16, 2.6]],
+     "mat": "wall"
+    },
+    {
+     "box": [[-0.45, 0, 1.95], [0.45, 0.16, 2.6]],
+     "mat": "wall"
+    },
+    {
+     "box": [[-0.54, -0.03, 1.95], [0.54, 0.02, 2.06]],
+     "mat": "wood"
+    },
+    {
+     "box": [[-0.54, -0.03, 0], [-0.45, 0.02, 1.95]],
+     "mat": "wood"
+    },
+    {
+     "box": [[0.45, -0.03, 0], [0.54, 0.02, 1.95]],
+     "mat": "wood"
+    }
    ],
    "set": true
   },
   "bench": {
    "parts": [
-    {"box": [[-0.55, -0.16, 0.36], [0.55, 0.16, 0.42]], "mat": "wood"},
-    {"box": [[-0.5, -0.14, 0], [-0.42, 0.14, 0.36]], "mat": "wood"},
-    {"box": [[0.42, -0.14, 0], [0.5, 0.14, 0.36]], "mat": "wood"}
+    {
+     "box": [[-0.55, -0.16, 0.36], [0.55, 0.16, 0.42]],
+     "mat": "wood"
+    },
+    {
+     "box": [[-0.5, -0.14, 0], [-0.42, 0.14, 0.36]],
+     "mat": "wood"
+    },
+    {
+     "box": [[0.42, -0.14, 0], [0.5, 0.14, 0.36]],
+     "mat": "wood"
+    }
    ],
    "set": true
   },
   "table": {
    "parts": [
-    {"box": [[-0.6, -0.4, 0.72], [0.6, 0.4, 0.76]], "mat": "wood"},
-    {"box": [[-0.5700000000000001, -0.37, 0], [-0.51, -0.31000000000000005, 0.72]], "mat": "wood"},
-    {"box": [[-0.5700000000000001, 0.31000000000000005, 0], [-0.51, 0.37, 0.72]], "mat": "wood"},
-    {"box": [[0.51, -0.37, 0], [0.5700000000000001, -0.31000000000000005, 0.72]], "mat": "wood"},
-    {"box": [[0.51, 0.31000000000000005, 0], [0.5700000000000001, 0.37, 0.72]], "mat": "wood"}
+    {
+     "box": [[-0.6, -0.4, 0.72], [0.6, 0.4, 0.76]],
+     "mat": "wood"
+    },
+    {
+     "box": [[-0.5700000000000001, -0.37, 0], [-0.51, -0.31000000000000005, 0.72]],
+     "mat": "wood"
+    },
+    {
+     "box": [[-0.5700000000000001, 0.31000000000000005, 0], [-0.51, 0.37, 0.72]],
+     "mat": "wood"
+    },
+    {
+     "box": [[0.51, -0.37, 0], [0.5700000000000001, -0.31000000000000005, 0.72]],
+     "mat": "wood"
+    },
+    {
+     "box": [[0.51, 0.31000000000000005, 0], [0.5700000000000001, 0.37, 0.72]],
+     "mat": "wood"
+    }
    ],
    "set": true,
    "solid": true
+  },
+  "adze": {
+   "parts": [
+    {
+     "tube": [[0, 0.0165], [0.03, 0.015], [0.36, 0.014], [0.62, 0.0165], [0.7, 0.0205], [0.715, 0.018]],
+     "mat": "wood"
+    },
+    {
+     "box": [[-0.024, -0.215, 0.648], [0.024, -0.02, 0.664]],
+     "mat": "metal"
+    },
+    {
+     "tube": [[0.622, 0.024], [0.63, 0.0275], [0.64, 0.024], [0.648, 0.0275], [0.658, 0.024], [0.668, 0.0275], [0.678, 0.024]],
+     "mat": "rope"
+    }
+   ],
+   "handle": {
+    "from": [0, 0, 0.04],
+    "to": [0, 0, 0.6],
+    "r": 0.015
+   },
+   "points": {
+    "tip": [0, -0.215, 0.656],
+    "head": [0, 0, 0.69],
+    "rest": [0, 0, 0.47],
+    "butt": [0, 0, 0]
+   }
+  },
+  "spear": {
+   "parts": [
+    {
+     "tube": [[0, 0.011], [0.02, 0.013], [2.05, 0.013]],
+     "mat": "wood"
+    },
+    {
+     "tube": [[2.0, 0.017], [2.06, 0.018], [2.1, 0.012], [2.13, 0.026], [2.2, 0.03], [2.44, 0.001]],
+     "mat": "metal"
+    },
+    {
+     "tube": [[1.93, 0.0165], [2.02, 0.0165]],
+     "mat": "rope"
+    }
+   ],
+   "handle": {
+    "from": [0, 0, 0.3],
+    "to": [0, 0, 1.9],
+    "r": 0.013
+   },
+   "points": {
+    "tip": [0, 0, 2.44],
+    "foot": [0, 0, 0]
+   }
+  },
+  "staff": {
+   "parts": [
+    {
+     "tube": [[0, 0.013], [0.02, 0.016], [1.52, 0.0145]],
+     "mat": "wood"
+    },
+    {
+     "tube": [[1.5, 0.017], [1.53, 0.026], [1.57, 0.026], [1.6, 0.01]],
+     "mat": "gold"
+    }
+   ],
+   "handle": {
+    "from": [0, 0, 0.5],
+    "to": [0, 0, 1.45],
+    "r": 0.0148
+   },
+   "points": {
+    "foot": [0, 0, 0],
+    "top": [0, 0, 1.6]
+   }
+  },
+  "reed": {
+   "parts": [
+    {
+     "tube": [[0, 0.0012], [0.018, 0.003], [0.2, 0.0034]],
+     "mat": "rope"
+    },
+    {
+     "tube": [[-0.0005, 0.0014], [0.02, 0.0033]],
+     "mat": "leather"
+    }
+   ],
+   "handle": {
+    "from": [0, 0, 0.03],
+    "to": [0, 0, 0.12],
+    "r": 0.0034
+   },
+   "points": {
+    "tip": [0, 0, 0]
+   }
+  },
+  "brush": {
+   "parts": [
+    {
+     "tube": [[0.03, 0.005], [0.24, 0.0044]],
+     "mat": "rope"
+    },
+    {
+     "tube": [[0, 0.0008], [0.012, 0.005], [0.034, 0.0058]],
+     "mat": "leather"
+    }
+   ],
+   "handle": {
+    "from": [0, 0, 0.05],
+    "to": [0, 0, 0.18],
+    "r": 0.005
+   },
+   "points": {
+    "tip": [0, 0, 0]
+   }
   }
  },
  "poses": {
   "stand": {
-   "root": {"at": [0, 0, 0.915], "side": 2.5},
-   "spine": {"bend": 3, "side": -4},
-   "feet": {"L": {"at": [0.11, -0.13], "turn": 9}, "R": {"at": [-0.12, -0.05], "turn": -14}},
-   "hands": {
-    "L": {"at": [0.27, -0.02, 0.8], "palm": [-1, 0.1, 0], "point": [0.05, -0.12, -1], "shape": "rest", "elbow": [0.5, 1, -0.2]},
-    "R": {"at": [-0.27, -0.02, 0.8], "palm": [1, 0.1, 0], "point": [-0.05, -0.12, -1], "shape": "rest", "elbow": [-0.5, 1, -0.2]}
+   "root": {
+    "at": [0, 0, 0.915],
+    "side": 2.5
    },
-   "head": {"look": [0, -6, 1.55]}
+   "spine": {
+    "bend": 3,
+    "side": -4
+   },
+   "feet": {
+    "L": {
+     "at": [0.11, -0.13],
+     "turn": 9
+    },
+    "R": {
+     "at": [-0.12, -0.05],
+     "turn": -14
+    }
+   },
+   "hands": {
+    "L": {
+     "at": [0.27, -0.02, 0.8],
+     "palm": [-1, 0.1, 0],
+     "point": [0.05, -0.12, -1],
+     "shape": "rest",
+     "elbow": [0.5, 1, -0.2]
+    },
+    "R": {
+     "at": [-0.27, -0.02, 0.8],
+     "palm": [1, 0.1, 0],
+     "point": [-0.05, -0.12, -1],
+     "shape": "rest",
+     "elbow": [-0.5, 1, -0.2]
+    }
+   },
+   "head": {
+    "look": [0, -6, 1.55]
+   }
   },
   "tired": {
-   "root": {"at": [0, 0.02, 0.905], "side": 4, "lean": -3},
-   "spine": {"bend": 20, "side": -6},
-   "feet": {"L": {"at": [0.1, -0.14], "turn": 12}, "R": {"at": [-0.13, -0.02], "turn": -18}},
-   "hands": {
-    "L": {"at": [0.25, -0.12, 0.77], "palm": [-1, 0.1, 0], "point": [0.05, -0.12, -1], "shape": "rest", "elbow": [0.5, 1, -0.2]},
-    "R": {"at": [-0.25, -0.1, 0.77], "palm": [1, 0.1, 0], "point": [-0.05, -0.12, -1], "shape": "rest", "elbow": [-0.5, 1, -0.2]}
+   "root": {
+    "at": [0, 0.02, 0.905],
+    "side": 4,
+    "lean": -3
    },
-   "head": {"look": [0.2, -1.6, 0.5]},
-   "face": {"worry": 0.5, "shut": 0.25}
+   "spine": {
+    "bend": 20,
+    "side": -6
+   },
+   "feet": {
+    "L": {
+     "at": [0.1, -0.14],
+     "turn": 12
+    },
+    "R": {
+     "at": [-0.13, -0.02],
+     "turn": -18
+    }
+   },
+   "hands": {
+    "L": {
+     "at": [0.25, -0.12, 0.77],
+     "palm": [-1, 0.1, 0],
+     "point": [0.05, -0.12, -1],
+     "shape": "rest",
+     "elbow": [0.5, 1, -0.2]
+    },
+    "R": {
+     "at": [-0.25, -0.1, 0.77],
+     "palm": [1, 0.1, 0],
+     "point": [-0.05, -0.12, -1],
+     "shape": "rest",
+     "elbow": [-0.5, 1, -0.2]
+    }
+   },
+   "head": {
+    "look": [0.2, -1.6, 0.5]
+   },
+   "face": {
+    "worry": 0.5,
+    "shut": 0.25
+   }
   },
   "kneel": {
-   "root": {"at": [0, 0.1, 0.5], "lean": 12},
-   "spine": {"bend": 16},
-   "feet": {"L": {"at": [0.17, -0.34], "turn": 8, "knee": [0.25, -1, 0.3]}, "R": {"at": [-0.13, 0.4], "heel": 58, "knee": [-0.15, -1, -0.5]}},
-   "hands": {
-    "L": {"at": [0.17, -0.34, 0.55], "palm": [0, 0.05, -1], "point": [-0.1, -1, -0.25], "shape": "cup"},
-    "R": {"at": [-0.28, -0.05, 0.38], "palm": [1, 0.1, 0], "point": [-0.05, -0.12, -1], "shape": "rest", "elbow": [-0.5, 1, -0.2]}
+   "root": {
+    "at": [0, 0.1, 0.5],
+    "lean": 12
    },
-   "head": {"look": [0, -1.6, 0.6]}
+   "spine": {
+    "bend": 16
+   },
+   "feet": {
+    "L": {
+     "at": [0.17, -0.34],
+     "turn": 8,
+     "knee": [0.25, -1, 0.3]
+    },
+    "R": {
+     "at": [-0.13, 0.4],
+     "heel": 58,
+     "knee": [-0.15, -1, -0.5]
+    }
+   },
+   "hands": {
+    "L": {
+     "at": [0.17, -0.34, 0.55],
+     "palm": [0, 0.05, -1],
+     "point": [-0.1, -1, -0.25],
+     "shape": "cup"
+    },
+    "R": {
+     "at": [-0.28, -0.05, 0.38],
+     "palm": [1, 0.1, 0],
+     "point": [-0.05, -0.12, -1],
+     "shape": "rest",
+     "elbow": [-0.5, 1, -0.2]
+    }
+   },
+   "head": {
+    "look": [0, -1.6, 0.6]
+   }
   },
   "sit_ground": {
-   "root": {"at": [0, 0.12, 0.115], "lean": -14},
-   "spine": {"bend": 38},
-   "feet": {"L": {"at": [0.16, -0.5], "turn": 10, "knee": [0.35, -0.4, 1]}, "R": {"at": [-0.16, -0.46], "turn": -10, "knee": [-0.35, -0.4, 1]}},
-   "hands": {
-    "L": {"at": [0.17, -0.36, 0.5], "palm": [-0.2, 0.35, -1], "point": [-0.35, -1, -0.45], "shape": "rest", "elbow": [1, 0.3, -0.2]},
-    "R": {"at": [-0.17, -0.34, 0.5], "palm": [0.2, 0.35, -1], "point": [0.35, -1, -0.45], "shape": "rest", "elbow": [-1, 0.3, -0.2]}
+   "root": {
+    "at": [0, 0.12, 0.115],
+    "lean": -14
    },
-   "head": {"look": [0, -2, 0.45]}
+   "spine": {
+    "bend": 38
+   },
+   "feet": {
+    "L": {
+     "at": [0.16, -0.5],
+     "turn": 10,
+     "knee": [0.35, -0.4, 1]
+    },
+    "R": {
+     "at": [-0.16, -0.46],
+     "turn": -10,
+     "knee": [-0.35, -0.4, 1]
+    }
+   },
+   "hands": {
+    "L": {
+     "at": [0.17, -0.36, 0.5],
+     "palm": [-0.2, 0.35, -1],
+     "point": [-0.35, -1, -0.45],
+     "shape": "rest",
+     "elbow": [1, 0.3, -0.2]
+    },
+    "R": {
+     "at": [-0.17, -0.34, 0.5],
+     "palm": [0.2, 0.35, -1],
+     "point": [0.35, -1, -0.45],
+     "shape": "rest",
+     "elbow": [-1, 0.3, -0.2]
+    }
+   },
+   "head": {
+    "look": [0, -2, 0.45]
+   }
   },
   "squat": {
-   "root": {"at": [0, 0.16, 0.3], "lean": 20},
-   "spine": {"bend": 26},
-   "feet": {"L": {"at": [0.18, -0.16], "turn": 18, "heel": 14, "knee": [0.5, -1, 0.5]}, "R": {"at": [-0.18, -0.12], "turn": -18, "heel": 14, "knee": [-0.5, -1, 0.5]}},
-   "hands": {
-    "L": {"at": [0.16, -0.42, 0.42], "palm": [-1, 0.2, -0.3], "point": [-0.3, -1, -0.5], "shape": "rest", "elbow": [1, 0.2, -0.4]},
-    "R": {"at": [-0.16, -0.42, 0.42], "palm": [1, 0.2, -0.3], "point": [0.3, -1, -0.5], "shape": "rest", "elbow": [-1, 0.2, -0.4]}
+   "root": {
+    "at": [0, 0.16, 0.3],
+    "lean": 20
    },
-   "head": {"look": [0, -1.4, 0.3]}
+   "spine": {
+    "bend": 26
+   },
+   "feet": {
+    "L": {
+     "at": [0.18, -0.16],
+     "turn": 18,
+     "heel": 14,
+     "knee": [0.5, -1, 0.5]
+    },
+    "R": {
+     "at": [-0.18, -0.12],
+     "turn": -18,
+     "heel": 14,
+     "knee": [-0.5, -1, 0.5]
+    }
+   },
+   "hands": {
+    "L": {
+     "at": [0.16, -0.42, 0.42],
+     "palm": [-1, 0.2, -0.3],
+     "point": [-0.3, -1, -0.5],
+     "shape": "rest",
+     "elbow": [1, 0.2, -0.4]
+    },
+    "R": {
+     "at": [-0.16, -0.42, 0.42],
+     "palm": [1, 0.2, -0.3],
+     "point": [0.3, -1, -0.5],
+     "shape": "rest",
+     "elbow": [-1, 0.2, -0.4]
+    }
+   },
+   "head": {
+    "look": [0, -1.4, 0.3]
+   }
   },
   "sit_chair": {
-   "root": {"at": [0, 0.1, 0.5], "lean": -4},
-   "spine": {"bend": 14},
-   "feet": {"L": {"at": [0.13, -0.46], "turn": 6, "knee": [0.1, -1, 0.6]}, "R": {"at": [-0.13, -0.36], "turn": -8, "knee": [-0.1, -1, 0.6]}},
-   "hands": {
-    "L": {"at": [0.15, -0.26, 0.6], "palm": [-0.1, 0, -1], "point": [-0.2, -1, -0.1], "shape": "cup", "elbow": [1, 0.5, -0.3]},
-    "R": {"at": [-0.15, -0.26, 0.6], "palm": [0.1, 0, -1], "point": [0.2, -1, -0.1], "shape": "cup", "elbow": [-1, 0.5, -0.3]}
+   "root": {
+    "at": [0, 0.1, 0.5],
+    "lean": -4
    },
-   "head": {"look": [0, -4, 1.0]}
+   "spine": {
+    "bend": 14
+   },
+   "feet": {
+    "L": {
+     "at": [0.13, -0.46],
+     "turn": 6,
+     "knee": [0.1, -1, 0.6]
+    },
+    "R": {
+     "at": [-0.13, -0.36],
+     "turn": -8,
+     "knee": [-0.1, -1, 0.6]
+    }
+   },
+   "hands": {
+    "L": {
+     "at": [0.15, -0.26, 0.6],
+     "palm": [-0.1, 0, -1],
+     "point": [-0.2, -1, -0.1],
+     "shape": "cup",
+     "elbow": [1, 0.5, -0.3]
+    },
+    "R": {
+     "at": [-0.15, -0.26, 0.6],
+     "palm": [0.1, 0, -1],
+     "point": [0.2, -1, -0.1],
+     "shape": "cup",
+     "elbow": [-1, 0.5, -0.3]
+    }
+   },
+   "head": {
+    "look": [0, -4, 1.0]
+   }
   },
   "lean_in": {
-   "root": {"at": [0, 0.04, 0.9], "lean": 10},
-   "spine": {"bend": 20},
-   "feet": {"L": {"at": [0.1, -0.34], "turn": 6}, "R": {"at": [-0.12, 0.16], "heel": 22, "turn": -12}},
-   "hands": {
-    "L": {"at": [0.18, -0.42, 1.12], "palm": [-0.5, -0.8, 0.1], "point": [-0.2, -0.2, 1], "shape": "open", "elbow": [1, 0.4, -0.8]},
-    "R": {"at": [-0.27, 0.08, 0.82], "palm": [1, 0.1, 0], "point": [-0.05, -0.12, -1], "shape": "rest", "elbow": [-0.5, 1, -0.2]}
+   "root": {
+    "at": [0, 0.04, 0.9],
+    "lean": 10
    },
-   "head": {"look": [0, -3, 1.35]},
-   "face": {"brow_up": 0.6, "open": 0.25}
+   "spine": {
+    "bend": 20
+   },
+   "feet": {
+    "L": {
+     "at": [0.1, -0.34],
+     "turn": 6
+    },
+    "R": {
+     "at": [-0.12, 0.16],
+     "heel": 22,
+     "turn": -12
+    }
+   },
+   "hands": {
+    "L": {
+     "at": [0.18, -0.42, 1.12],
+     "palm": [-0.5, -0.8, 0.1],
+     "point": [-0.2, -0.2, 1],
+     "shape": "open",
+     "elbow": [1, 0.4, -0.8]
+    },
+    "R": {
+     "at": [-0.27, 0.08, 0.82],
+     "palm": [1, 0.1, 0],
+     "point": [-0.05, -0.12, -1],
+     "shape": "rest",
+     "elbow": [-0.5, 1, -0.2]
+    }
+   },
+   "head": {
+    "look": [0, -3, 1.35]
+   },
+   "face": {
+    "brow_up": 0.6,
+    "open": 0.25
+   }
   },
   "refuse": {
-   "root": {"at": [0, 0.05, 0.905], "lean": -5},
-   "spine": {"bend": -4, "turn": 10},
-   "feet": {"L": {"at": [0.12, -0.22], "turn": 10}, "R": {"at": [-0.12, 0.06], "turn": -16}},
-   "hands": {
-    "L": {"at": [0.2, -0.44, 1.22], "palm": [0, -1, 0.1], "point": [0.05, 0.1, 1], "shape": "flat", "elbow": [1, 0.2, -1]},
-    "R": {"at": [-0.3, 0.02, 0.82], "palm": [1, 0.1, 0], "point": [-0.05, -0.12, -1], "shape": "fist", "elbow": [-0.5, 1, -0.2]}
+   "root": {
+    "at": [0, 0.05, 0.905],
+    "lean": -5
    },
-   "head": {"look": [0, -3, 1.5], "tilt": -4},
-   "face": {"brow_down": 0.8, "press": 0.6}
+   "spine": {
+    "bend": -4,
+    "turn": 10
+   },
+   "feet": {
+    "L": {
+     "at": [0.12, -0.22],
+     "turn": 10
+    },
+    "R": {
+     "at": [-0.12, 0.06],
+     "turn": -16
+    }
+   },
+   "hands": {
+    "L": {
+     "at": [0.2, -0.44, 1.22],
+     "palm": [0, -1, 0.1],
+     "point": [0.05, 0.1, 1],
+     "shape": "flat",
+     "elbow": [1, 0.2, -1]
+    },
+    "R": {
+     "at": [-0.3, 0.02, 0.82],
+     "palm": [1, 0.1, 0],
+     "point": [-0.05, -0.12, -1],
+     "shape": "fist",
+     "elbow": [-0.5, 1, -0.2]
+    }
+   },
+   "head": {
+    "look": [0, -3, 1.5],
+    "tilt": -4
+   },
+   "face": {
+    "brow_down": 0.8,
+    "press": 0.6
+   }
+  },
+  "sit_step": {
+   "root": {
+    "at": [0, 0, 0.45],
+    "lean": 8
+   },
+   "spine": {
+    "bend": 30
+   },
+   "feet": {
+    "L": {
+     "at": [0.15, -0.64],
+     "turn": 10,
+     "knee": [0.25, -1, 0.8]
+    },
+    "R": {
+     "at": [-0.15, -0.58],
+     "turn": -12,
+     "knee": [-0.25, -1, 0.8]
+    }
+   },
+   "hands": {
+    "L": {
+     "at": [0.07, -0.5, 0.52],
+     "palm": [-0.6, 0.1, -0.8],
+     "point": [-0.5, -0.9, -0.5],
+     "shape": "rest",
+     "elbow": [1, 0.1, -0.5]
+    },
+    "R": {
+     "at": [-0.05, -0.46, 0.55],
+     "palm": [0.6, 0.1, -0.8],
+     "point": [0.5, -0.9, -0.5],
+     "shape": "rest",
+     "elbow": [-1, 0.1, -0.5]
+    }
+   },
+   "head": {
+    "look": [0, -4, 1.0]
+   }
+  },
+  "sit_tall": {
+   "root": {
+    "at": [0, 0, 0.45],
+    "lean": -3
+   },
+   "spine": {
+    "bend": 8
+   },
+   "feet": {
+    "L": {
+     "at": [0.15, -0.64],
+     "turn": 10,
+     "knee": [0.25, -1, 0.8]
+    },
+    "R": {
+     "at": [-0.15, -0.58],
+     "turn": -12,
+     "knee": [-0.25, -1, 0.8]
+    }
+   },
+   "hands": {
+    "L": {
+     "at": [0.17, -0.4, 0.58],
+     "palm": [0, 0.05, -1],
+     "point": [-0.15, -1, -0.1],
+     "shape": "cup",
+     "elbow": [1, 0.5, -0.2]
+    },
+    "R": {
+     "at": [-0.17, -0.38, 0.58],
+     "palm": [0, 0.05, -1],
+     "point": [0.15, -1, -0.1],
+     "shape": "cup",
+     "elbow": [-1, 0.5, -0.2]
+    }
+   },
+   "head": {
+    "look": [0, -6, 1.3]
+   }
+  },
+  "cross_legged": {
+   "root": {
+    "at": [0, 0.06, 0.125],
+    "lean": 4
+   },
+   "spine": {
+    "bend": 20
+   },
+   "feet": {
+    "L": {
+     "at": [-0.1, -0.3],
+     "turn": -62,
+     "knee": [1, -0.75, 0.22]
+    },
+    "R": {
+     "at": [0.12, -0.4],
+     "turn": 62,
+     "knee": [-1, -0.75, 0.22]
+    }
+   },
+   "hands": {
+    "L": {
+     "at": [0.2, -0.34, 0.33],
+     "palm": [0, 0.05, -1],
+     "point": [-0.4, -1, -0.1],
+     "shape": "rest",
+     "elbow": [1, 0.3, -0.2]
+    },
+    "R": {
+     "at": [-0.2, -0.34, 0.33],
+     "palm": [0, 0.05, -1],
+     "point": [0.4, -1, -0.1],
+     "shape": "rest",
+     "elbow": [-1, 0.3, -0.2]
+    }
+   },
+   "head": {
+    "look": [0, -1.4, 0.3]
+   }
+  },
+  "open_palm": {
+   "root": {
+    "at": [0, 0, 0.915],
+    "side": 2,
+    "lean": 2
+   },
+   "spine": {
+    "bend": 5,
+    "turn": 8
+   },
+   "feet": {
+    "L": {
+     "at": [0.12, -0.18],
+     "turn": 10
+    },
+    "R": {
+     "at": [-0.13, 0.04],
+     "turn": -16
+    }
+   },
+   "hands": {
+    "L": {
+     "at": [0.27, -0.02, 0.8],
+     "palm": [-1, 0.1, 0],
+     "point": [0.05, -0.12, -1],
+     "shape": "rest",
+     "elbow": [0.5, 1, -0.2]
+    },
+    "R": {
+     "at": [-0.17, -0.52, 1.12],
+     "palm": [-0.1, -0.25, 1],
+     "point": [0.1, -1, 0.12],
+     "shape": "open",
+     "elbow": [-0.7, 0.4, -1]
+    }
+   },
+   "head": {
+    "look": [0, -4, 1.5]
+   }
+  },
+  "plead": {
+   "root": {
+    "at": [0, 0, 0.915],
+    "lean": 3
+   },
+   "spine": {
+    "bend": 7
+   },
+   "feet": {
+    "L": {
+     "at": [0.12, -0.16],
+     "turn": 12
+    },
+    "R": {
+     "at": [-0.12, -0.02],
+     "turn": -14
+    }
+   },
+   "hands": {
+    "L": {
+     "at": [0.21, -0.44, 1.06],
+     "palm": [-0.2, -0.3, 1],
+     "point": [0.1, -1, 0.15],
+     "shape": "open",
+     "elbow": [0.7, 0.4, -1]
+    },
+    "R": {
+     "at": [-0.21, -0.44, 1.06],
+     "palm": [0.2, -0.3, 1],
+     "point": [-0.1, -1, 0.15],
+     "shape": "open",
+     "elbow": [-0.7, 0.4, -1]
+    }
+   },
+   "head": {
+    "look": [0, -4, 1.55]
+   }
+  },
+  "fist_up": {
+   "root": {
+    "at": [0, -0.03, 0.915],
+    "lean": 4
+   },
+   "spine": {
+    "bend": 2,
+    "turn": -10
+   },
+   "feet": {
+    "L": {
+     "at": [0.12, -0.24],
+     "turn": 8
+    },
+    "R": {
+     "at": [-0.13, 0.1],
+     "heel": 16,
+     "turn": -14
+    }
+   },
+   "hands": {
+    "L": {
+     "at": [0.27, -0.05, 0.82],
+     "palm": [-1, 0.1, 0],
+     "point": [0.05, -0.12, -1],
+     "shape": "fist",
+     "elbow": [0.5, 1, -0.2]
+    },
+    "R": {
+     "at": [-0.24, -0.2, 1.72],
+     "palm": [0.2, -1, 0],
+     "point": [0, 0.05, 1],
+     "shape": "fist",
+     "elbow": [-1, -0.2, -0.4]
+    }
+   },
+   "head": {
+    "look": [0, -5, 1.8]
+   },
+   "face": {
+    "open": 0.8,
+    "brow_down": 0.7,
+    "flare": 0.5
+   }
   }
  },
  "people": {}
