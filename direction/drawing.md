@@ -11,7 +11,7 @@ You write what happens. The tools take care of the anatomy, and they tell you wh
 3. **Cast.** `studio.py cast FOLDER` draws a sheet for each person. Fix the person here, before any shot.
 4. **Try.** `studio.py pose FOLDER s3 --at w12` gives one quick drawing. Change the recipe and try again until it reads.
 5. **Grey version.** `studio.py rough FOLDER` cuts every shot to the recorded voice, in grey. A fresh context watches it. Finish nothing before the story reads in grey.
-6. **Take.** `studio.py take FOLDER s3` makes the finished drawings and lists what's wrong with the body. Fix the recipe, never the picture.
+6. **Take.** `studio.py take FOLDER s3` makes the finished drawings and lists what's wrong with the body. Fix the recipe, never the picture. Krita may be used for deliberate hand-painted finish or small cleanup after the pose and contacts pass; keep the layered source and register the exported edit with `studio.py seal`.
 7. **Critic.** `studio.py sheet` and `studio.py card`, then [drawing-critic.md](../skills/drawing-critic.md) in a fresh context.
 
 ## The cast

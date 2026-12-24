@@ -2,7 +2,7 @@
 
 ## Record
 
-The channel's voice is Charon in Egyptian Arabic. Direct it. A flat read usually has a flat instruction behind it. Write `voice.read` the way you'd talk to an actor:
+The channel's voice is always Charon in Egyptian Arabic. Use the approved local Charon route and keep its pronunciation and delivery consistent across the whole film. Before any remote request, check that the current record or owner authorizes the spend and that the route's cost or free allowance is known. A general instruction to use Charon does not remove a no-spend limit. Direct it. A flat read usually has a flat instruction behind it. Write `voice.read` the way you'd talk to an actor:
 
 > احكيها لصاحبك على القهوة بالليل، بصوت واطي ومن غير حماس مذيعين. هدّي قبل آخر جملة، وخد نفس قبل آخر كلمة.
 
@@ -57,3 +57,7 @@ No music, ever. Use [sound effects](../skills/sound-effects.md) to plan cues, cl
 Recording our own is best. A phone in a quiet kitchen gives the channel a library it owns: paper folded and torn, a key, a latch, a drawer, a match, a spoon in a glass, steps on tile and sand, cloth, a coin, a suitcase, a tin lid, a pencil, a chair. Note the date and the device as evidence and use the licence `own`. Otherwise use CC0 or public-domain sounds and save the page that says so. Good places to look: Freesound with the licence filter set to Creative Commons 0, the CC0 section of OpenGameArt, Kenney's audio packs, and Wikimedia Commons files marked public domain or CC0. Read the licence on the sound's own page every time. Leave the BBC sound effects archive alone: its free licence covers personal, educational and research use, and a channel that earns is none of those.
 
 Keep sounds under the voice. If one hides a consonant on a phone speaker, turn it down. Aim for −14 LUFS, one either way, with peaks under −1 dBTP at 48 kHz. YouTube turns louder files down and leaves quieter ones quiet. `review` measures both on the finished file. Mixing must never change the script, the words or the cuts.
+
+## Artwork tools
+
+The approved drawing desk and Museum treatment are the source of the film's artwork. Cloudflare image generation is optional for a specific background or texture when it can be separated into layers and inspected against the palette and shot plan. It must not generate or stand in for identifiable people, the motorcycle, or a finished scene. Check the local Cloudflare plan and daily allowance before requesting anything; record the saved image's provenance and rights metadata. Do not make a request when the budget is unknown or the current brief says no spending. Krita is available for hand painting or small corrections to drawings made by the desk. Keep the layered source, export a new version, and use `studio.py seal` so the edit is fingerprinted and reviewed. Never paint over a pose or contact problem to conceal it; fix the shot recipe first.
