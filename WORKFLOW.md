@@ -14,7 +14,7 @@ Run `next`. It says which stage the film is in, what to fix and which guide to o
 |---|---|---|---|
 | `pick` | One story that beat two others, with its title, cover and first frame | [pick-and-package](stages/pick-and-package.md) | [plan](long/plan.md) |
 | `story` | A spoken script, a source behind every fact, and what the viewer knows and hopes after each line | [story](stages/story.md) | [plan](long/plan.md) |
-| `voice` | Recordings, real word times, captions | [voice-and-captions](stages/voice-and-captions.md) | |
+| `voice` | Recordings, real word times, captions and planned effects | [voice-and-captions](stages/voice-and-captions.md), [sound effects](skills/sound-effects.md) | |
 | `board` | Shots, acting, light, touch and the reveal, all timed from the voice | [directing](direction/directing.md), [performance](direction/performance.md), [identity](direction/identity.md), then [museum](direction/museum.md) or [pencil](direction/pencil.md) | [picture](long/picture.md) |
 | `draw` | The cast, a grey version of the film that already works, then finished 2D drawings judged by somebody who didn't make them | [drawing](direction/drawing.md), [motion](direction/motion.md) | |
 | `cut` | Three moving tests, then the finished film, reviewed by somebody who hasn't read the script | [review-and-learning](stages/review-and-learning.md) | [finish](long/finish.md) |

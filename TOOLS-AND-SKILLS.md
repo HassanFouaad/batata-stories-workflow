@@ -1,6 +1,6 @@
 # Batata Stories V4: tools, skills and operating controls
 
-This is a map for someone reviewing how a story gets made. [WORKFLOW.md](WORKFLOW.md) is the production authority. Start with that file and the current record. The inventory below describes the workstation on 24 December 2026. A clone contains the workflow, its guides, templates, checker and four canonical skills. The launchers, working records, model files and OpenMontage checkout live alongside it on the production machine.
+This is a map for someone reviewing how a story gets made. [WORKFLOW.md](WORKFLOW.md) is the production authority. Start with that file and the current record. The inventory below describes the workstation on 24 December 2026. A clone contains the workflow, its guides, templates, checker and six canonical skills. The launchers, working records, model files and OpenMontage checkout live alongside it on the production machine.
 
 **Evidence key:** “active” means the workflow directs the operator to use it. “Local” means a file or command was found. “Optional” means the capability is available to inspect or select if authorized. “Listed” means the agent catalog exposed a tool or skill. None of these labels proves a successful provider call, available credit, a signed-in account or rights to publish.
 
@@ -243,6 +243,8 @@ The names below are relative to the namespace. They describe discovery only. Che
 </details>
 
 ## Installed skills by location
+
+The inventory below predates two additions. Install [drawing critic](skills/drawing-critic.md) as `batata-drawing-critic` and [sound effects](skills/sound-effects.md) as `batata-sound-effects` beside the other four Batata skills. Copy each file as `SKILL.md` inside its named directory.
 
 The workspace has 48 skill names, including `reel-captions`, which was absent from the exposed session list. The OpenMontage installations even use different spellings for `video-toolkit` and `video_toolkit`. Directory counts include only entries with `SKILL.md`, including immediate `.system` children where found. Repeated names indicate overlapping installations. A listed skill can also come from outside the workspace. Read the applicable definition before relying on it. All four `skills/batata-*/SKILL.md` copies matched the canonical text after normalizing line endings and trimming outer whitespace.
 

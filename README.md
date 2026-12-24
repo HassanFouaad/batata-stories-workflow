@@ -27,7 +27,7 @@ python tools/studio.py pose ..\stories\empty-flat\reel s3
 | `stages` | What to do at each step, for both formats |
 | `long` | What's different about a long film |
 | `direction` | How it looks, moves and feels. [identity.md](direction/identity.md) belongs to every film |
-| `skills` | Five jobs to hand to a fresh AI context |
+| `skills` | Scouting, source checks, Egyptian dialogue, drawing critique, cold reading and [sound effects](skills/sound-effects.md) |
 | `library` | Poses, clothes, props and looks to start from |
 | `cases` | Mistakes we've already made, and [one invented story](cases/worked-example.md) taken from bad draft to long film |
 | `templates`, `tools` | Blank records, the checker, the drawing desk and their tests |

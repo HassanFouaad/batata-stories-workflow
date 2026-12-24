@@ -42,7 +42,7 @@ The box comes from the clear areas in Meta's and Google's guides for vertical ad
 
 ## Sound
 
-No music, ever. That makes every other sound matter more.
+No music, ever. Use [sound effects](../skills/sound-effects.md) to plan cues, clear each recording and check the mix.
 
 | `job` | What it does | How much |
 |---|---|---|
