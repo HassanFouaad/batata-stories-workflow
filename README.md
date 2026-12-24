@@ -1,5 +1,8 @@
 # Batata Stories · حكاوي بطاطا
 
+[Tools, skills and operating controls](TOOLS-AND-SKILLS.md) maps the workstation, research, analytics and provider routes for reviewers. [WORKFLOW.md](WORKFLOW.md) governs production.
+
+
 How we turn a true story into a film told in Egyptian Arabic. Our own drawings, one narrator, no music, no extra spending. A story starts as a **reel** of about a minute. When people ask for more, it can become a **long film** of about ten.
 
 **Start with [WORKFLOW.md](WORKFLOW.md).** Each film lives in a private folder outside this repository. A small Python tool reads its record, tells you what's missing and names the guide to open.
