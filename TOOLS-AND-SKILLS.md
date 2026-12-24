@@ -19,20 +19,62 @@ Run these examples from the parent reels workspace. Replace `<slug>` with the st
 
 Run `next` after each stage. Exit 1 accompanied by a stage means work is pending. Read only the guide it names for production. Follow the four stops in the workflow. At HOLD, preserve the work and wait for the required decision. A source, an older approval and an upload request for another version carry no authority over this record.
 
+### Decisions, records and checks
+
+The six stages are `pick`, `story`, `voice`, `board`, `cut` and `release`. The owner makes four decisions: **spending money**, **publishing**, **accepting a risk marked true in `pick.risk`**, and **changing something the owner locked**. Preserve the current defaults until the owner changes them. At a missing dependency, name it and continue independent work. Do not bypass a failed check. A checker defect needs its own fix and test.
+
+- A vertical reel lasts 45–60 seconds. Its [episode record](templates/episode.json) lives at `stories/<slug>/reel/episode.json`. A wide film lasts 8–13 minutes and uses a [film record](templates/film.json) plus five to eight [chapter records](templates/chapter.json) under `film/c1`, `film/c2`, and so on. A shared `../claims.json` can supply the research for both formats.
+- After editing the selected record, run `.\Batata.ps1 check FOLDER --to STAGE`, then `.\Batata.ps1 next FOLDER`. A plain `check` defaults to `release`. For a long film, follow the specific chapter that `next` names. A text-only brief ends after `story` with unresolved items identified.
+- The workflow allows up to three reasoned exceptions in `exceptions`. Sources, rights, risks, links, labels, reviews and permission cannot be excused. Inspect the [reel tests](tools/test_batata.py), [film tests](tools/test_film.py) and [invented example](cases/worked-example.md) when comparing the written rules to enforcement.
+
 ### What the commands control
 
 - **State:** `new` initializes a record, `next` reports the outstanding stage, `check` evaluates the record. Inspect [the checker](tools/batata.py) and [film handling](tools/film.py) for current arguments, validation and failure messages. The workspace `Batata.ps1` adds checks and dispatches local work.
-- **Story and timing:** `align` produces local word timing. The wrapper verifies the alignment input before passing `words` to the checker. `anchors` connects staging to timing. `frames` is the workflow frame command. Keep one timeline at 24 fps and check picture against the recorded voice.
+- **Story and timing:** `align` produces local word timing. The wrapper verifies the alignment input before passing `words` to the checker. `anchors` connects staging to timing. `frames` resolves word cues to frames and writes `timeline.json` and `captions.srt`. Keep one timeline at 24 fps and check picture against the recorded voice.
 - **Picture and sound:** `proof` makes a moving test, `render` builds the picture and `mix` handles audio. The wrapper sends `join` through the local engine for the checked join. Preserve each finished version and review the exact file intended for release.
-- **Evidence and delivery:** `hash FILE` fingerprints an asset. `sheets FOLDER VIDEO` prepares stills for inspection. `review` records review information. `facebook` handles the version without the closing ask. `log` records release information. The [release guide](stages/release.md) controls the handoff. No command here grants upload permission.
+- **Evidence and delivery:** `hash FILE` fingerprints an asset. `sheets FOLDER VIDEO` prepares stills for inspection. `review FOLDER VIDEO` measures the file and opens a blank `review-<digest>.json` card for those exact bytes. `facebook` handles the version without the closing ask. `log` records release information. The [release guide](stages/release.md) controls the handoff. No command here grants upload permission.
 
 ### Research through release
 
 1. **Find a story.** Start with prior results and the oldest-first release ledger. Use [scout](skills/scout.md) to rank true Egyptian leads and collect supporting sources. Separate primary evidence, retellings and unresolved claims. Check the hook and title against what can be proved. The owner currently rules out a third crime reel.
-2. **Challenge the facts and shape the voice.** Give [source-check](skills/source-check.md) a fresh context with the claims and no script. Resolve or remove unsupported claims. Use [Egyptian ear](skills/egyptian-ear.md) once facts are settled. Keep spoken Egyptian Arabic natural and check pronunciations against the read. Keep the spoken like line last in its own shot.
-3. **Make and test the picture.** Default to the paper cone and amber light, with no cart. Follow the local renderer guide. Test the first five seconds, the hardest action and the ending with sound. Give each to a separate [cold reader](skills/cold-reader.md) without revealing the intended story. Save raw replies privately and record what the reader saw in `proofs`. Count failures in `tries`. Fix staging first, then delivery, then wording. Restage after three failed tries.
+2. **Challenge the facts and shape the voice.** Give [source-check](skills/source-check.md) a fresh context with the claims and no script. Resolve or remove unsupported claims. Use [Egyptian ear](skills/egyptian-ear.md) in another fresh context once facts are settled. Keep spoken Egyptian Arabic natural and check pronunciations against the read. Keep the spoken like line last in its own shot.
+3. **Make and test the picture.** Default to the paper cone and amber light, with no cart. Follow the local renderer guide. For a reel, test the first five seconds, the hardest action and the ending with sound. Give each to a separate [cold reader](skills/cold-reader.md) without revealing the intended story. Save raw replies privately and record what the reader saw in `proofs`. Count failures in `tries`. Fix staging first, then delivery, then wording. Restage after three failed tries.
 4. **Review and account for every asset.** Inspect the sheets, watch the finished cut and listen to the mix. Use fresh readers for every reel, chapter and joined long film. Keep hashes, licence, evidence and commercial-use status for drawings, audio, fonts and generated material. Record generation tool and date. Remove anything whose rights cannot be shown. Follow [review and learning](stages/review-and-learning.md) and [long-film finishing](long/finish.md). Record only checks that actually happened.
 5. **Prepare destination files.** Target −14 LUFS, with no music or new spend. Remove the like shot on Facebook and Instagram. Use no links, including internal YouTube links. Enable AI disclosure on every destination. Verify the approved file and destination. Require current explicit authorization for uploads, live changes, outreach or payments. Keep records, raw replies, media and sources in `stories/` outside Git. Keep provider settings and credentials out of all records.
+
+### From voice to the reviewed file
+
+Use the chosen recording unchanged. The [voice guide](stages/voice-and-captions.md) calls for three complete reel takes. Check names, numbers, foreign words and all guessed timings by ear. For a film, record each chapter separately in the same session with the same settings. The local aligner tags its output with the recording's SHA-256. Check any external timing list that lacks a fingerprint manually.
+
+The examples below show the handoffs for a reel. `$dir` is its private folder. Replace the example digest, cue names and filenames with those for the current version. Run each step only when its stage is ready.
+
+```powershell
+.\Batata.ps1 align $dir
+.\Batata.ps1 words $dir "$dir/alignment-0123456789ab.json"
+# Listen, correct guesses in words.json, group captions and complete the board.
+.\Batata.ps1 frames $dir
+.\Batata.ps1 check $dir --to board
+.\Batata.ps1 anchors $dir
+.\Batata.ps1 proof $dir opening-01.mp4 --end five_seconds
+.\Batata.ps1 proof $dir turn-01.mp4 --start reach --end released
+.\Batata.ps1 proof $dir ending-01.mp4 --start payoff
+# Record three fresh readings and set candidate to the new filename.
+.\Batata.ps1 render $dir cut-01.mp4
+.\Batata.ps1 sheets $dir "$dir/cut-01.mp4"
+.\Batata.ps1 review $dir "$dir/cut-01.mp4"
+```
+
+- **Picture:** `w12`, `w12.out`, `w12+4` and named `cues` connect a shot to a word, its end or an offset in frames. Ranges include the first frame and exclude the end. The renderer reads `timeline.json`. A board's `art` identifies ordered drawings. Optional `layers` specify boxes, pivots and keyed poses. `anchors.json` measures authored pivots. Inspect actual contact in the picture. `render` requires a passing board and three proof notes. Stale timing, changed media, missing rights and reused output names can block it.
+- **Captions and mix:** reels use a fixed right-to-left group with a maximum of two lines, five words or 34 characters, whichever limit comes first. Chapters use subtitles only. Plan intentional silence and mark the reason for gaps over 1.2 seconds. Time `space`, `contact` and `turn` sounds on the same clock. `mix FOLDER audition-02.wav --fx-db -2` auditions an effects adjustment. Carry the chosen offset into the new render. Measure the encoded file at 48 kHz, −14 LUFS ±1, with peaks below −1 dBTP.
+- **Review:** a fresh reader watches before seeing the script. The reel passes cover muted action, voiced delivery, contact, light, captions, reveal and loop, and claims. Give each observation a time or frame. Record blocking issues and the version that fixes them. A blank card certifies no viewing. Disclose missing listening access; a transcript comparison alone cannot certify delivery.
+- **Revisions:** a changed line or take invalidates timing, captions, cues and review. Reimport words, rebuild frames, render and review. Rehash changed art and recheck rights, contact and light. A mix change needs a new render and review. Recheck packaging with `check FOLDER --to pick` after a title, cover or description edit.
+- **Release:** verify the source selected by `next` with the owner. Record who approved and when in `release.owner_permission` and name sources in `sources_in_words`. The desk requires AI disclosure everywhere, including YouTube, where the general release guide allows judgment. Recheck official platform guidance once its recorded check is over 60 days old. For reels use the reviewed master on YouTube and TikTok. `facebook FOLDER FOLDER/meta-01.mp4` creates the Facebook and Instagram version inside the record folder with `captions-facebook.srt`. Avoid displaying a second caption track over burned-in text. After authorized publication use `log FOLDER` and update the private release ledger.
+
+### Long-film differences
+
+Record audience requests in `pick.from_reel` and at least two unanswered questions in `pick.reel_left_out`. The [plan](long/plan.md) also calls for a second account of events, later developments that change the story, and documentary material the viewer can see. Check repeated questions in comments before proposing a film.
+
+Use `words` on individual chapters and `frames` on the film folder for chapter timelines, subtitles and chapter list. The three film tests cover the **first 30 seconds**, **hardest acted moment** and **last minute**. Record these in the film's `proofs`. Review each chapter, match size, frame rate, codec and colour tags, and keep chapters within 1.5 LU. Use the checked `join FOLDER film-01.mp4`, set the film's candidate, then run `sheets` and `review` for the whole film with a fresh reader. A revised chapter needs its own new review, a new join and a new whole-film review.
 
 ## Research and analytics tools
 
@@ -45,6 +87,19 @@ Use the local `skills/cross-platform-analytics/SKILL.md` before planning new con
 - `ig-audit` and `yt-audit` interpret past performance. `yt-retention` examines viewer drop-off from an export. `ig-viral` and `yt-viral` research examples and relative outliers. `ig-profile` reviews account presentation. Keep the evidence behind a recommendation available for review.
 - `ig-plan`, `yt-plan`, `ig-reel`, `yt-script`, `yt-shorts`, `ig-repurpose`, `ig-story` and `ig-carousel` support planning and drafts. `ig-human`, `ig-caption`, `yt-package`, `yt-seo` and `yt-chapters` help edit copy and packaging. `ig-comment`, `ig-reply`, `ig-dm` and `yt-comment` support drafts only until the owner authorizes outreach. Apply Batata restrictions to every proposed output.
 
+### Keep the two private histories distinct
+
+The [workflow's learning guide](stages/review-and-learning.md) puts post-release numbers on the film's row in `stories/ledger.json` at 24 hours, 72 hours and seven days. The analytics skill separately reads `channels/<channel>/accounts.json` to verify the creator identity and appends each observation to `channels/<channel>/performance.jsonl`. Reconcile records by confirmed post and story identity. Do not assume automatic synchronization or invent snapshots for missed windows.
+
+Record `observed_at` in UTC, `platform`, `content_id`, `content_url` or `source_url`, `project_slug`, `age_hours`, `window`, `metrics` and `notes` privately. Use null for unknown age or unconfirmed project. Omit unavailable metrics. Account totals have `content_id=null` and `window=account`. Avoid duplicate observations with the same ID, timestamp and window. Keep internal source URLs out of public copy.
+
+- **Instagram:** verify the profile and Reel in Professional dashboard or View insights. Collect reach, plays, watch time, interactions, shares, saves and follows where shown.
+- **YouTube:** match the Short in Manage videos and open Analytics. Record engaged views, stayed-to-watch, average duration and percentage, watch time and subscriber changes. Use retention exports for detailed drop-offs.
+- **Facebook:** verify the Page and post in Insights. Keep 3-second and 1-minute views separate from total views, engagement and watch time. Keep Page totals separate from post metrics.
+- **TikTok:** match title and video ID in analytics or TikTok Studio. Capture average watch time, completion, retention drops, traffic sources and follows where visible.
+
+State the denominator of each rate. Compare the same creative across platforms with the reporting window visible. A weak initial choice to watch points to the first frame; a sharp early exit warrants checking the promise against the first line. A spike at the reveal can mean interest or confusion. Check comments before deciding why.
+
 ## Local production stack and provider routes
 
 `Studio.ps1` establishes the workspace paths and Python environment. `Batata.ps1` dispatches between the versioned workflow and the separate `OpenMontage/remotion-composer/batata-v4/` directory. Read that directory's `README.md` for the renderer contract. Reference checkout: `batata-engine-v4`, revision `e50e54002028`. Local files can differ from that revision. Changes to this guide do not update that checkout.
@@ -54,7 +109,15 @@ Use the local `skills/cross-platform-analytics/SKILL.md` before planning new con
 - **Separate cloud alignment:** `skills/reel-captions/cf_align.py` references Cloudflare `@cf/openai/whisper-large-v3-turbo`. That helper is a separate network route. Do not substitute it for the V4 local path or send private audio as a recovery step.
 - **Optional images:** local Cloudflare code references `@cf/black-forest-labs/flux-1-schnell`, `@cf/black-forest-labs/flux-2-klein-4b` and `@cf/black-forest-labs/flux-2-klein-9b`. `runtime/nvidia_image.py` also references NVIDIA image services. Confirm permission, rights, cost and availability before a request. Preserve tool, date and rights evidence with each accepted asset.
 - **Quota:** `runtime/cf_ledger.py` defines `DAILY_LIMIT = 10_000` and `ALIGNMENT_RESERVE = 300`. These are local guardrails. Check the ledger and provider allowance independently. The reserve remains defined even though active V4 alignment is local. No automatic switch to a paid provider is authorized.
-- **Maintenance discrepancy:** `skills/openmontage-update/SKILL.md` mentions `.\Studio.ps1 -Update`. The inspected `Studio.ps1` has no `-Update` switch. A separate `Update-OpenMontage.ps1` exists. Inspect its parameters and branch protections before any authorized maintenance. Its existence alone does not establish an equivalent or tested update procedure.
+- **Maintenance discrepancy:** `skills/openmontage-update/SKILL.md` mentions `.\Studio.ps1 -Update`. The inspected `Studio.ps1` has no `-Update` switch. The separate `Update-OpenMontage.ps1` requires OpenMontage `main` and attempts a fast-forward pull. It would refuse the inspected `batata-engine-v4` branch. Keep that branch intact. Resolve this discrepancy before an authorized update. Preserve local changes and record the starting revision, then retest the local check, resume, a sample render and a caption cue after maintenance.
+
+### Local service entry points
+
+- `GeminiVoice.ps1` takes `-Script`, `-Output` and optional `-Preview`. `runtime/gemini_voice.py` references `generativelanguage.googleapis.com`. Verify the script and choose a unique output. Treat any networked preview as subject to the same permission and cost controls as a full take.
+- `CloudflareImage.ps1` accepts `-Prompt`, `-Output`, `-Model` (`Schnell`, `Klein` or `Klein9B`) and `-PlanOnly`. `runtime/cloudflare_image.py` references `api.cloudflare.com`, estimates usage and checks existing outputs and sidecars. The ledger exposes `status`, `available`, `reserve` and `commit`. Reconcile any partial request before retrying. The 10,000 and 300 figures above are in neurons.
+- `CloudflareAlign.ps1` takes `-Audio` and `-OutputDirectory` and exposes `-Prompt`, `-Phrases` and `-NoWhole`. This belongs to the separate cloud helper. V4 timing stays on the local route.
+- The NVIDIA helper is marked **provisional**. It references `ai.api.nvidia.com` and `black-forest-labs/flux-3-image-klein`, with `--plan-only` for local planning. The file and model identifier are evidence of an implementation only.
+- `Studio/catalog.csv` and `Studio/README.md` index local art, props, expressions, hand poses, backgrounds, fonts, lighting, textures, effects, templates and licences. Inspect the specific file and rights evidence before recording its hash. `runtime/shot-analysis`, `runtime/ink-vision` and `runtime/render-utils` are separate local environments. The renderer's `migrate.py` is for one-time cutover and must stay off an active desk.
 
 ### Workstation file inventory
 
@@ -70,8 +133,41 @@ Use `OpenMontage/skills/INDEX.md` to find the relevant toolkit guide. Inspect th
 
 The source index below groups analysis, audio, avatar, capture, character, enhancement, graphics, subtitle, publishing, video and other tools by path. Read the module's entry point and associated guide for its inputs and output files. Generic HyperFrames, GSAP, Remotion, conversion, capture and media helpers are available for other workflows. For Batata, keep the local V4 renderer, approval stops, voice and spending controls in force.
 
+### How OpenMontage chooses tools
+
+The toolkit's `skills/INDEX.md` points to `tools/tool_registry.py` for runtime discovery. Inspect its capability catalog and the selected tool's provider before relying on this snapshot. `tts_selector`, `image_selector` and `video_selector` route generic requests. Use `tools/provider_routing.py`, `provider_jobs.py`, `provider_pricing.py` and `cost_tracker.py` to trace selection, submitted jobs and cost accounting. `lib/pipeline_loader.py` and `lib/checkpoint.py` are starting points for tracing a generic pipeline. Batata's stage state stays in the V4 records.
+
+The `skills/pipelines/` directories hold guides for animation, avatar, character, cinematic, clip, documentary, explainer, hybrid, localization, podcast, screen-demo and talking-head work. The desk has no top-level `OpenMontage/pipelines/` directory. The publishing module found under `tools/publishers/` is `export_bundle.py`. Verify any delivery route separately.
+
 <details>
-<summary>OpenMontage source index: tracked tool scripts, pipeline definitions and creative guides</summary>
+<summary>Provider identifiers and supporting files in the separate checkout</summary>
+
+These identifiers come from literal `provider` assignments in tracked tool source. They include local processors, selectors, stock sources and remote services. A dynamic provider can be absent. Audio and music entries are part of the generic toolkit inventory; Batata uses no music.
+
+- `tools/`: `fal.ai`, `minicut`, `openmontage`.
+- `tools/analysis/`: `azure`, `dashscope`, `ffmpeg`, `ffprobe`, `local`, `mediapipe`, `mistral`, `multi`, `transformers`, `whisperx`, `youtube-transcript-api`, `yt-dlp`.
+- `tools/audio/`: `azure`, `cartesia`, `comfyui`, `dashscope`, `doubao`, `elevenlabs`, `fal.ai`, `ffmpeg`, `fish_audio`, `freesound`, `gemini`, `google`, `google_tts`, `grok`, `heygen`, `inworld`, `kling_official`, `local`, `microsoft_mai`, `minicut`, `mistral`, `openai`, `piper`, `pixabay_music`, `realtime_audio`, `selector`, `suno`.
+- `tools/avatar/`: `heygen`, `kling_official`, `sadtalker`, `wav2lip`.
+- `tools/capture/`: `cap`, `ffmpeg`, `selector`.
+- `tools/character/`: `openmontage`.
+- `tools/enhancement/`: `codeformer`, `ffmpeg`, `mediapipe`, `minicut`, `realesrgan`, `rembg`.
+- `tools/graphics/`: `atlas_cloud`, `atlascloud`, `bfl`, `blender`, `bria`, `bytedance`, `comfyui`, `dashscope`, `fal`, `flux`, `google_imagen`, `grok`, `hunyuan_cloud`, `ideogram`, `kling_official`, `local_diffusion`, `manim`, `mermaid`, `meshy`, `microsoft_mai`, `minimax`, `multi`, `openai`, `pexels`, `pixabay`, `pygments`, `qwen_local`, `recraft`, `replicate`, `selector`, `threejs`.
+- `tools/publishers/`: `local`.
+- `tools/subtitle/`: `openmontage`.
+- `tools/video/`: `ark`, `atlascloud`, `bmts-lite`, `cogvideo`, `comfyui`, `ffmpeg`, `gemini_omni`, `grok`, `heygen`, `higgsfield`, `hunyuan`, `hunyuan_cloud`, `hyperframes`, `kling`, `kling_official`, `ltx`, `ltx-modal`, `minimax`, `openai`, `openmontage`, `pexels`, `pika`, `pixabay`, `remotion`, `replicate`, `runway`, `seedance`, `selector`, `veo`, `volcengine`, `wan`.
+- `tools/video/stock_sources/`: `archive_org`, `coverr`, `dareful`, `envato`, `esa`, `jaxa`, `loc`, `nara`, `nasa`, `noaa`, `openverse`, `pexels`, `pixabay`, `pond5`, `unsplash`, `videvo`, `wikimedia`.
+
+Supporting files and provider contracts:
+
+- `lib/`: `asset_cache.py`, `checkpoint.py`, `clip_embedder.py`, `config_model.py`, `corpus.py`, `delivery_promise.py`, `env_loader.py`, `events.py`, `hyperframes_style_bridge.py`, `media_profiles.py`, `paths.py`, `pipeline_loader.py`, `playbook_generator.py`, `scoring.py`, `shot_prompt_builder.py`, `slideshow_risk.py`, `source_media_review.py`, `variation_checker.py`, `verify_scene_pacing.py`.
+- `tools/_comfyui/`: `client.py`, `metadata.py`.
+- `tools/_kling/`: `account.py`, `callbacks.py`, `client.py`, `elements.py`, `errors.py`, `media.py`, `omni.py`, `schemas.py`.
+- `tools/provider_contracts/`: `atlas_refresh.json`, `bfl_flux3.json`, `fal_models.json`, `heygen_catalog.json`, `ltx_refresh.json`, `pika_h3_flex.json`, `replicate_refresh.json`.
+
+</details>
+
+<details>
+<summary>OpenMontage source index: tracked tool scripts, pipeline guides and creative guides</summary>
 
 Paths below are relative to the separate checkout. Test, example, dependency and credential files are excluded. A module may be an internal helper. Check its caller before treating it as a command or a service.
 
@@ -123,9 +219,30 @@ The agent can read files (`read`), find paths (`glob`), search text (`grep`), ed
 - `opencode` and `rune`: session, worktree, model discovery and user-interface controls. Keep workflow Git operations scoped to `workflow/`. `image_retry` exposes read-only image retry diagnostics.
 - `generate_image`, `generate_video` and `classify`: listed generation and classification interfaces. Generation requires an explicit request and cost clearance. Automated labels cannot stand in for source verification, listening or fresh-reader review.
 
+<details>
+<summary>Action names by integration in this session</summary>
+
+The names below are relative to the namespace. They describe discovery only. Check access, the selected account and any side effects before use. Keep administrative, posting and other write actions outside a read-only review.
+
+- `automation`: `create`, `delete`, `list`, `pause`, `resume`, `update`.
+- `browse`: `click`, `console`, `demonstrate`, `dialog`, `drag`, `emulate`, `eval`, `fill`, `handoff`, `hover`, `navigate`, `network`, `press`, `recording`, `screenshot`, `screenshot_diff`, `scroll`, `select`, `settings`, `snapshot`, `status`, `tabs`, `type`, `upload`, `wait_for`, `webmcp`.
+- `context7`: `query-docs`, `resolve-library-id`.
+- `elasticsearch`: `analyze_text`, `create_data_stream`, `create_index`, `delete_alias`, `delete_by_query`, `delete_data_stream`, `delete_document`, `delete_index`, `general_api_request`, `get_alias`, `get_cluster_health`, `get_cluster_stats`, `get_data_stream`, `get_document`, `get_index`, `index_document`, `list_aliases`, `list_indices`, `put_alias`, `search_documents`.
+- `image_retry`: `status`.
+- `opencode`: `list_mcp_events`, `list_mcp_resources`, `models`, `read_mcp_resource`, `session.create`, `session.interrupt`, `session.move`, `session.prompt`, `session.rename`, `worktree_create`, `worktree_list`, `worktree_remove`.
+- `playwright`: `browser_click`, `browser_close`, `browser_console_messages`, `browser_drag`, `browser_drop`, `browser_emulate_media`, `browser_evaluate`, `browser_file_upload`, `browser_fill_form`, `browser_find`, `browser_handle_dialog`, `browser_hover`, `browser_navigate`, `browser_navigate_back`, `browser_network_request`, `browser_network_requests`, `browser_press_key`, `browser_resize`, `browser_run_code_unsafe`, `browser_select_option`, `browser_snapshot`, `browser_tabs`, `browser_take_screenshot`, `browser_type`, `browser_wait_for`.
+- `rune`: `browser_cdp`, `browser_close`, `browser_evaluate`, `browser_file`, `browser_files`, `browser_focus`, `browser_highlight`, `browser_navigate`, `browser_open`, `browser_screenshot`, `browser_snapshot`, `browser_tabs`, `knobs_list`, `knobs_reset`, `knobs_set`, `open_diff`, `open_file`, `open_terminal`, `settings_get`, `settings_set`.
+- `kibana`, add and create: `activate_fork`, `add_case_comment`, `add_esql_metric_panel`, `add_esql_table_panel`, `add_esql_xy_panel`, `add_library_panel`, `add_panel`, `bulk_reassign`, `bulk_unenroll`, `bulk_upgrade`, `check_fleet_permissions`, `copy_saved_objects_to_spaces`, `create_agent_policy`, `create_alert_rule`, `create_case`, `create_connector`, `create_dashboard`, `create_data_view`, `create_detection_rule`, `create_exception_item`, `create_exception_list`, `create_or_update_role`, `create_output`, `create_package_policy`, `create_short_url`, `create_space`, `create_synthetic_monitor`, `create_synthetic_param`, `create_synthetic_private_location`, `create_value_list`, `create_value_list_item`, `create_visualization`.
+- `kibana`, delete through fork: `deactivate_fork`, `delete_agent_policy`, `delete_alert_rule`, `delete_apm_agent_config`, `delete_case`, `delete_connector`, `delete_dashboard`, `delete_data_view`, `delete_detection_rule`, `delete_exception_item`, `delete_exception_list`, `delete_output`, `delete_package_policy`, `delete_panel`, `delete_role`, `delete_runtime_field`, `delete_short_url`, `delete_space`, `delete_stream`, `delete_synthetic_monitor`, `delete_synthetic_param`, `delete_synthetic_private_location`, `delete_value_list`, `delete_value_list_item`, `delete_visualization`, `describe_data_view`, `disable_alert_rule`, `disable_detection_rule`, `disable_streams`, `duplicate_exception_list`, `enable_alert_rule`, `enable_detection_rule`, `enable_streams`, `execute_connector`, `export_exception_list`, `export_saved_objects`, `find_detection_rules`, `find_exception_items`, `find_exception_lists`, `find_saved_objects`, `find_timelines`, `find_value_list_items`, `find_value_lists`, `fork_stream`.
+- `kibana`, get: `get_agent`, `get_agent_policy`, `get_agent_status_summary`, `get_alert_rule`, `get_alerting_health`, `get_apm_agent_config`, `get_case`, `get_connector`, `get_dashboard`, `get_default_data_view`, `get_detection_rule`, `get_enrollment_key`, `get_exception_list`, `get_fleet_settings`, `get_kibana_stats`, `get_kibana_status`, `get_output_health`, `get_package`, `get_package_policy`, `get_prepackaged_rules_status`, `get_role`, `get_saved_object`, `get_space`, `get_stream`, `get_stream_ingest`, `get_synthetic_monitor`, `get_task_manager_health`, `get_upgrade_status`, `get_uptime_settings`, `get_visualization`.
+- `kibana`, import through list: `import_exception_list`, `import_saved_objects`, `install_package`, `list_agent_diagnostics`, `list_agent_policies`, `list_agent_tags`, `list_agent_versions`, `list_agents`, `list_alert_rules`, `list_apm_agent_configs`, `list_apm_environments`, `list_apm_sourcemaps`, `list_cases`, `list_connectors`, `list_data_views`, `list_detection_rule_tags`, `list_enrollment_keys`, `list_fleet_server_hosts`, `list_installed_packages`, `list_outputs`, `list_package_categories`, `list_package_policies`, `list_packages`, `list_roles`, `list_rule_types`, `list_spaces`, `list_streams`, `list_synthetic_monitors`, `list_synthetic_params`, `list_synthetic_private_locations`, `list_uninstall_tokens`.
+- `kibana`, remaining actions: `mute_alert`, `mute_alert_rule`, `overwrite_exception_list`, `overwrite_saved_objects`, `overwrite_saved_objects_in_spaces`, `reassign_agent`, `replace_detection_rule`, `request_agent_diagnostics`, `resolve_short_url`, `resync_streams`, `search_apm_annotations`, `search_dashboards`, `search_detection_alerts`, `search_visualizations`, `set_default_data_view`, `set_stream_processing`, `set_stream_retention`, `share_saved_objects_to_spaces`, `snooze_alert_rule`, `test_synthetic_monitor`, `unenroll_agent`, `uninstall_package`, `unmute_alert`, `unmute_alert_rule`, `unshare_saved_objects_from_spaces`, `unsnooze_alert_rule`, `update_agent_policy`, `update_agent_tags`, `update_alert_rule`, `update_alert_rule_api_key`, `update_case`, `update_connector`, `update_dashboard`, `update_data_view`, `update_detection_rule`, `update_exception_list`, `update_output`, `update_package_policy`, `update_panel`, `update_space`, `update_synthetic_monitor`, `update_synthetic_param`, `update_synthetic_private_location`, `update_visualization`, `upgrade_agent`, `upsert_apm_agent_config`, `upsert_runtime_field`.
+
+</details>
+
 ## Installed skills by location
 
-Directory counts include only entries with `SKILL.md`, including immediate `.system` children where found. Repeated names indicate overlapping installations. A listed skill can also come from outside the workspace. Read the applicable definition before relying on it. All four `skills/batata-*/SKILL.md` copies matched the canonical text after normalizing line endings and trimming outer whitespace.
+The workspace has 48 skill names, including `reel-captions`, which was absent from the exposed session list. The OpenMontage installations even use different spellings for `video-toolkit` and `video_toolkit`. Directory counts include only entries with `SKILL.md`, including immediate `.system` children where found. Repeated names indicate overlapping installations. A listed skill can also come from outside the workspace. Read the applicable definition before relying on it. All four `skills/batata-*/SKILL.md` copies matched the canonical text after normalizing line endings and trimming outer whitespace.
 
 - `skills` (48): `batata-cold-reader`, `batata-egyptian-ear`, `batata-scout`, `batata-source-check`, `crikk-reel-tts`, `cross-platform-analytics`, `gsap-core`, `gsap-timeline`, `hyperframes`, `hyperframes-animation`, `hyperframes-cli`, `hyperframes-core`, `hyperframes-creative`, `hyperframes-media`, `hyperframes-registry`, `ig-audit`, `ig-caption`, `ig-carousel`, `ig-comment`, `ig-dm`, `ig-human`, `ig-plan`, `ig-profile`, `ig-reel`, `ig-reply`, `ig-repurpose`, `ig-story`, `ig-viral`, `media-use`, `motion-graphics`, `music-to-video`, `openmontage-update`, `remotion`, `remotion-best-practices`, `remotion-to-hyperframes`, `video-edit`, `website-to-video`, `yt-audit`, `yt-chapters`, `yt-comment`, `yt-edit`, `yt-package`, `yt-plan`, `yt-retention`, `yt-script`, `yt-seo`, `yt-shorts`, `yt-viral`.
 - `.agents/skills` (48): same directory names as `skills`.
