@@ -32,6 +32,8 @@ These happened in earlier films or versions. The right column says where to look
 | A kilt that stood up by itself when he sat down | The critic's `clothes` pass, before and after he sits |
 | A stonemason carving the air | The critic's `poses` and `hands`, then the frame of impact in `contact` |
 | Walkers with both soles flat and one foot off the ground | The critic's `poses` and the `contact` pass on each step |
+| A gate crew looked airborne because their toes and ground shadow did not meet | Inspect the feet and the shadow together in the final crop; if the contact still reads false, simplify the walk or hold the group on planted feet |
+| A bowl beside a worker and a written record made a wage comparison look like a meal payout | Put both sides of a comparison in one clear visual relation, then give the wordless board to a fresh reader before animating it |
 | Heavy black borders round everybody | Compare the first painting with the chosen [look](../direction/looks.md) at phone size |
 | A tool was installed and no page said when to use it | Keep the [inventory](../TOOLS-AND-SKILLS.md) current. Leave retired tools out of production |
 

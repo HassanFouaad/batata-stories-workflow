@@ -4,7 +4,7 @@ The painter is quick and never tired, and it doesn't know your story. Everything
 
 ## The eight checks
 
-Go through them with every painting, before anybody else sees it. The owner made this list. One no means the picture goes back.
+Go through them with every painting, before anybody else sees it. The owner made this list. Judge the result at the intended phone crop and ask whether a flaw changes the story, breaks a visible contact or continuity, or violates a required record. Send back a blocking fault; accept and record small flaws that don't affect those things. Don't spend a generation repairing a cosmetic detail the viewer won't see.
 
 | | Check | How to look | When the answer is no |
 |---|---|---|---|
@@ -19,7 +19,7 @@ Go through them with every painting, before anybody else sees it. The owner made
 
 Checks 1 to 5 are for the painting. Checks 6 to 8 are for the finished frame. The film for check 1 is on YouTube, `watch?v=4kuS4wLX06Q`. Look at it in the browser, and don't download it.
 
-Be hard. Say plainly when something isn't good enough, and never promise more than you can show.
+Be precise. A wrong action, unclear outcome, floating body, broken prominent hand or prop contact, continuity jump, historically wrong prominent object, or unintended readable lettering needs a repair or simpler staging. Minor texture, a small imperfect finger outside the focal area, or detail hidden by the final crop can stay when the story still reads. Say plainly what remains and never promise more than you can show.
 
 ## A request has six parts
 
@@ -92,6 +92,8 @@ Look at a real reference for every garment, tool, lamp and vehicle, and note it 
 ## When it keeps going wrong
 
 Ask again with the fault named, not with the whole request repeated. Change one thing at a time.
+
+Before asking again, check that the fault is visible in the final crop and affects the action, contact, continuity or required record. If it does, describe the exact visual evidence that failed and change only the instruction tied to it. If it doesn't, keep the painting and note the imperfection. A repaint is not a substitute for simplifying a crowded action or showing a missing contact.
 
 Three failed tries mean the staging is wrong, not the painter. Then:
 

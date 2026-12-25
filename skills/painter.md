@@ -31,6 +31,18 @@ All free. Never pay, and never change to another account to get more pictures.
 
 ## 1. Open the film's chat
 
+### Plan a prompt that can be painted in one pass
+
+Before writing the batch, read the board, `cast.json`, the look, the reference notes and the exact picture plan. For each picture, write down the one story action the viewer must read, the visible evidence that makes it readable, and the one continuity detail that must match its neighbours. Put those facts in the request; don't make the painter infer them from a mood word or from the story's history.
+
+- Describe one frozen instant with a clear verb. Say what each visible hand holds, touches or supports, where the eyes look, and what bears the body's weight. For feet on a floor, name the contact and the cast shadow touching the same ground. For a comparison, put both sides in one view and make the shared measure or relation visible; don't rely on a later camera move to explain it.
+- State camera, place, period, people and distinguishing features, light source and direction, subject placement, and the constraints the final crop needs. Reuse the cast sentence exactly. For a matched pair, say what stays fixed and name only the change. Use the grid and phone crop to decide what needs detail; details that won't survive the crop don't earn extra prompt space.
+- Resolve the hard visual question before requesting a batch: make a small rough composition or inspect the nearest existing painting and name the likely failure in the prompt. If the action needs several unsupported contacts, many overlapping hands, or a large move between poses, simplify the staging, split the action, or plan a matched intermediate pose first.
+- Keep each image's ask to the few details that determine its action, continuity and framing. Remove repeated adjectives and competing instructions. Negative constraints should target likely errors for this scene (for example, no extra people, no visible writing, feet planted on the paving), not become a generic wall of prohibitions.
+- Batch only pictures whose people, place, light and camera can share the same instructions. Keep a difficult action or a matched pair together only when the shared reference will actually help; otherwise make it its own request. Don't spend a four-image batch on four variations of an unresolved staging problem.
+
+After the first painting, check the actual result at full view and at the intended crop before using it as a reference or sending the rest of the batch. After each batch, match every download to its planned name and check the whole sheet for action, continuity, light and crop. Record a specific miss while the prompt is still in view; use that evidence to improve the next request.
+
 One film, one new chat. The chat remembers its own pictures, and that memory keeps the people the same.
 
 **Look at the prompt box before you type.** If the "Images" button is on, switch it off. In plain chat Gemini paints several pictures in one answer. With the button on, the same request fails, or gives one picture in four minutes.
@@ -129,7 +141,9 @@ Look at the sheet at once, and compare each name with its picture. Two swapped n
 
 Judge with the [eight checks](../direction/drawing.md). Refuse a picture with a wrong number of people, a hand that joins nowhere, light from the wrong side, a white border, letters, or a door that wandered to the other side.
 
-Name the fault and change one thing: "The same picture again, but his left hand has five fingers and holds the lower corner of the sheet." After three tries the staging is wrong, not the painter: come closer, hide it, or split it in two.
+Use the final phone framing and the story action to decide whether a flaw matters. Repaint or restage when a viewer could misunderstand who acts, what changed, what supports a body or object, where a hand is going, or when a prominent figure breaks period or place continuity. A bad contact shadow that makes a person look airborne is a blocker. So is a comparison whose staging suggests the wrong outcome. A small irregular finger, soft background detail, or other flaw outside the final crop can stay when it doesn't affect the story, contact, continuity, or required record. Note accepted visible flaws honestly in the critic handoff; don't spend another generation on a cosmetic difference.
+
+If a blocker remains, name the visible fault and change one thing in the request. After three failed tries, the staging is wrong: come closer, hide the difficult contact, simplify the number of actions, or split it in two. Don't repeat the same full prompt and hope for a different result.
 
 Never save over a painting that's already in. A new one gets a new name, `reads-a2`, and its row in the plan gets that name too. The checker wants every painting the film uses in the plan, the empty versions as well.
 
