@@ -1,6 +1,6 @@
 # Acting, camera, light and weight
 
-For both treatments. [Directing](directing.md) comes before this page, and [drawing](drawing.md) after it. The numbers are starting points at 24 frames a second. Trust your eye over them and note what you changed.
+For every painted [look](looks.md). [Directing](directing.md) comes before this page, and [drawing](drawing.md) after it. The acting times are starting points at 24 frames a second. Trust your eye over them and note what you changed.
 
 ## Acting
 
@@ -25,7 +25,9 @@ In any other order it reads as a puppet. Break the order only for a shock.
 
 Put the biggest feeling in the smallest movement. Show the person hearing the news as well as the one saying it.
 
-A hold needs a reason and one living thing in it: a breath every three seconds or so, a sleeve, steam, a flame.
+A hold needs a reason in `hold`. Even in a hold, three things move besides the camera. When a person is present, one must be that person. A lifted chest, a lamp flame and its wavering light can keep a quiet shot alive. Check `stand FOLDER alive`, then look at the picture: the viewer must see the movements.
+
+If someone stays on screen longer than 1.2 seconds in a reel or 3 seconds in a chapter, show the change from `pose_from` to `pose_to` unless there's a reason to hold. Paint two poses of the same `part`, or give a layer or a `stir` a single `go` timed to the decision. Breathing alone won't play it. [Motion](motion.md) shows how.
 
 A joke needs a straight face. Wait 10 or 12 frames after the line before anybody reacts.
 
@@ -83,19 +85,22 @@ Can't make a touch believable? Move closer, put something in front of it, or cut
 
 ## Say what touches what
 
-Declare every hand on a handle, planted foot and rolling object. `studio.py anchors` measures them on the finished bodies and writes `anchors.json`, and the checker compares them frame by frame. For a hold, `a` is `tenant.grip.R` and `b` is `letter.grip.R`. For a planted foot, `a` is `tenant.foot.L`.
+Mark every hand on a handle, planted foot and rolling object on the board. Look at the frame before the touch, every frame of the hold and the frame after. Check the pictures between poses too. Does the hand close round the handle? Does the foot stay down? Does a wheel turn in the direction it travels?
+
+For a separate layer, measure the point that should stay put. For example, in shot `gate` the guard stands with his feet at `[0.86, 0.93]` in the painting. Give his layer `"part": "guard"`, `"about": [0.86, 0.93]` and `"planted": true` in `stand.json`. Put the contact in the **record**:
 
 ```json
-{"contacts": [{"id": "k1", "a": "tenant.hand", "b": "door.handle", "from": "w12", "to": "w12+18", "px": 3},
-              {"id": "k2", "a": "tenant.left_foot", "from": "w12", "to": "w13"},
-              {"id": "k3", "a": "orange", "roll": 64, "from": "w40", "to": "w41+6"}]}
+{"contacts": [{"id": "k1", "a": "gate.guard", "b": "gate.guard.ground", "from": "w3", "to": "w3+30", "px": 3},
+             {"id": "k2", "a": "front-wheel", "from": "w12", "to": "w14", "roll": 160}]}
 ```
 
-`anchors.json` looks like `{"tenant.hand": {"120": [512, 801]}}`, with one entry per frame. Rolling things add their angle in degrees, clockwise positive. `roll` is the diameter in pixels. For a drawn pose with no coordinates, mark the points by hand on the frame before the touch, the touch and the frame after.
+`stand FOLDER anchors` writes `anchors.json`. `SHOT.PART` is the layer's `about` point in the frame; `SHOT.PART.ground` is where the background puts that same point as the camera moves. M2 compares them for each frame from `from` up to, but excluding, `to`. Here they must stay within three pixels. Use just the planted interval. For two parts held together, compare their two `SHOT.PART` names only if their measured points are the actual contact. For a wheel, `roll` is its diameter in pixels; M2 checks that its angle turns the right way by the distance it travels.
+
+The stand exports a pair of coordinates for each point. It doesn't track individual fingers or supply a wheel's angle. Check those by eye in the `contact` pass. If the entire film uses whole paintings and there is no separate layer to check, give the specific M3 reason in [painting](painting.md#what-the-checker-wants). Never excuse a sliding layer or skip the visual pass.
 
 ## The board
 
-One row per shot, in order, with no gaps. `verb`, `pose_from` and `pose_to` are the acting. `change` is what's different by the end. If nothing is, cut the shot.
+One row per shot, in order, with no gaps, from frame 0 to `total`. `verb`, `pose_from` and `pose_to` are the acting. `change` is what's different by the end. If nothing is, cut the shot. `focus` and `box` are left, top, width and height in pixels. Here's part of a reel record:
 
 ```json
 {"shots": [{"id": "s1", "from": "0", "to": "w6-2", "place": "landing", "size": "close", "angle": "low", "focus": [420, 480, 240, 220],
@@ -108,6 +113,8 @@ One row per shot, in order, with no gaps. `verb`, `pose_from` and `pose_to` are 
  "reveal": {"from": "answer", "full": "answer+8", "clear_until": "w99.out+40", "words_on_screen": 3}}
 ```
 
-`sets` lists backgrounds that may come back more than four times. Characters and props may not. `opening` names the frames where something happens, where it's odd, where it changes and where the second question opens. `clear_until` keeps the answer on screen for half a second plus about a third of a second for each word on it, and never less than one second. The film runs at least half a second past the last syllable.
+`art` names the asset IDs used in the shot. `sets` lists backgrounds that may come back more than four times. Each other drawing gets at most four shots. `opening` names the frames where something happens, where it's odd, where it changes and where the second question opens.
 
-The like line has a shot of its own, the last one, and it starts at least half a second after the story's last word. Bring the opening picture back there, the way it looks now that we know the answer. It costs no new drawing, and a replay joins up by itself.
+Count from the later of `reveal.full` and the end of the reveal line (`reveal_last`). Keep the answer clear until `clear_until` for at least 0.5 seconds plus 0.35 seconds per word on screen, with a minimum of one second. Fit that time **before** the like shot. The master also runs at least half a second past its last syllable.
+
+The like line has a shot of its own, the last one. Start the shot at least half a second after the story's last word and no later than the first word of the ask. Bring the opening picture back there, the way it looks now that we know the answer. Check the replay and the ending without that shot for Facebook and Instagram.

@@ -22,9 +22,12 @@ The words are in paint.json beside the record:
    "cast": {"scribe": "words for his model sheet"},
    "sheets": {"scribe": "art/plates/sheet-scribe-a.png"},
    "people": {"scribe": "the scribe"},                what he is called when his sheet is handed over
-   "shots": {"scribe": "what this picture shows", "write-1": "a key of its own"}}
+   "shots": {"scribe": "what this picture shows", "write-1": "a key of its own"},
+   "go_on": "what to say when a key goes on from the paintings before it"}
 
-The order of work: draw the keys (studio.py take, with only_keys), stand.py keys, paint, repaint.py, then draw for real.
+The order of work: draw the keys (studio.py take --keys), stand.py keys, paint the first key of each shot, repaint.py,
+then studio.py again and stand.py keys once more: every other key now has a picture to go on from (art/keys/KEY-from.png),
+the first painting carried on to its moment. Paint those, repaint.py, and draw for real.
 Standard library only.
 """
 import argparse, datetime, hashlib, json, os, re, sys
@@ -33,6 +36,7 @@ from pathlib import Path
 SIZE, SHEET = [1008, 1792], [1536, 1024]
 MOST = 2000                                                         # letters a picture job may carry
 NTH = ["second", "third", "fourth"]
+GO_ON = "The first image is a frame of a hand-painted animated film that is nearly finished. Some parts of it are still flat and unpainted. Finish it: paint those parts in exactly the same brushwork, lines, colours and light as the rest, and leave everything that is already painted as it is. The second image is the drawing of this same frame: take the place, the pose, the hands and the expression of every person from it. No text, no border."
 
 
 def load(p): return json.loads(Path(p).read_text(encoding="utf-8-sig"))
@@ -67,6 +71,7 @@ def words(folder, key, shot, paint):
     who = [w for w in people_of(folder, shot) if (folder / paint.get("sheets", {}).get(w, "-")).is_file()][:3]
     cast = " ".join(f"The {NTH[i]} image is the model sheet of {paint.get('people', {}).get(w, w)}: give this person exactly that face, hair and clothes." for i, w in enumerate(who))
     scene = paint.get("shots", {}).get(key) or paint.get("shots", {}).get(shot, "")
+    if (folder / "art" / "keys" / f"{key}-from.png").is_file(): return " ".join(x for x in (paint.get("go_on", GO_ON), paint.get("shots", {}).get(key, "")) if x), [f"art/keys/{key}-from.png", f"art/keys/{key}.png"]      # the paintings before this one, carried on to this moment by «studio.py again». The painter only finishes what they never showed, so the people stay who they are
     return " ".join(x for x in (paint["style"], cast, scene) if x), [f"art/keys/{key}.png"] + [paint["sheets"][w] for w in who]
 
 def free(folder, name):

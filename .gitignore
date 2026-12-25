@@ -1,6 +1,27 @@
 # Public handoff only. Git ignores every new file and folder here by default:
-# engine checkouts, media, credentials, channel data, drafts, episodes, reviews and logs.
+# engine checkouts, renders, outputs, media, credentials, channel data, drafts,
+# episodes, reviews and logs.
 *
+
+# Renders, exports and outputs stay local. So do the sound files, their evidence
+# and the look example pictures: the public library holds only the catalogues.
+/renders/
+/outputs/
+/exports/
+/out/
+/library/sounds/
+/library/looks/
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.wav
+*.mp3
+*.m4a
+*.jpg
+*.jpeg
+*.png
+*.webp
 
 # Only these paths can be committed. Add new ones by exact name and read the diff.
 !/.gitignore
@@ -25,6 +46,7 @@
 !/direction/performance.md
 !/direction/museum.md
 !/direction/pencil.md
+!/direction/looks.md
 !/skills/
 !/skills/scout.md
 !/skills/source-check.md
@@ -39,8 +61,12 @@
 !/templates/episode.json
 !/templates/film.json
 !/templates/chapter.json
+!/templates/pictures.json
+!/templates/stand.json
 !/library/
 !/library/starter.json
+!/library/looks.json
+!/library/sounds.json
 !/tools/
 !/tools/batata.py
 !/tools/film.py
@@ -73,3 +99,12 @@
 !/tools/test_jobs.py
 !/tools/test_mend.py
 !/tools/test_plates.py
+!/tools/cut.py
+!/tools/inbox.py
+!/tools/test_cut.py
+!/tools/test_inbox.py
+!/tools/test_stand.py
+!/tools/test_fetch.py
+!/tools/easel.py
+!/tools/test_easel.py
+!/tools/test_look.py

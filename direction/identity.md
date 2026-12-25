@@ -9,22 +9,22 @@ The storyteller is a grown man who sells roasted sweet potato from a cart at nig
 - He likes people. He can laugh at a situation and never at somebody weaker than him.
 - One dry line a film, and he doesn't wait for the laugh.
 - When he doesn't know, he says «محدش عارف». He never guesses.
-- He gives his own view once (`insight`) and moves on.
+- He gives his own view briefly (`insight`) and moves on. A reel has one or two such lines; a [long film](../long/plan.md) has three to eight in all.
 - He never greets and never sells. He asks for one like, in the last sentence, and for nothing else.
 
 ## What stays the same
 
 | Sign | Rule |
 |---|---|
-| Paper cone, القرطاس | A real object somewhere in the picture, for under a second: a wrapper on a desk, a page in a hand, a lining in a drawer. At the end of the story, the key object rests on it or it folds over that object. We draw our own newsprint and never use a scan. It's a device, so never pass it off as evidence |
+| Paper cone, القرطاس | Paint it as an object in the scene, for under a second: a wrapper on a desk, a page in a hand, a lining in a drawer. At the end of the story, the key object rests on it or it folds over that object. Draw our own newsprint, never use a scan and never pass it off as evidence |
 | Coal glow | One amber, `#F2A93B`. It's the only warm light we use, and it means somebody is being looked after. When hope goes, it goes |
-| Paper sound | One fold, recorded by us, on the story's last beat, before the like line. That's the whole jingle |
-| Voice | Charon, close and low |
-| Captions | One font, size, place and outline in both treatments |
+| Paper sound | One fold on the story's last beat, before the like shot. Use a cleared [sound](../skills/sound-effects.md) and record its actual origin. No music |
+| Voice | Charon, close and low, in Egyptian Arabic |
+| Captions | Same font, size, place and outline across reel looks. Wide chapters use separate Arabic subtitles |
 | Cover | The same place for the title. One face, hand or object. Amber on one thing only |
 
-Never show a child at the cart. None of this appears in the first three seconds unless the story put it there. Everything else is free: the period, the colours, the camera, the length.
+Keep the cart off screen. Never show a child at the cart. Keep these visual signs out of the first three seconds unless the story put them there. The story must feel complete before the like shot: that shot comes off for Facebook and Instagram.
 
 ## Is it working?
 
-Take three stills from our films and three from other channels, and cover every name. Ask a fresh context which ones share a maker and what gave it away. If the only answer is the captions, the identity isn't there yet.
+For a private comparison, cover the names on three stills of ours and three other stills we're allowed to use. Ask a fresh context which ones share a maker and what gave it away. If the only answer is the captions, the identity isn't there yet. Keep comparison material out of the film.

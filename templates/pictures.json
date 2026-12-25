@@ -1,0 +1,17 @@
+{
+ "about": "Every picture the film needs, planned before the first one is painted. One row is one picture. 'name' is what inbox take is given, so reads-a becomes art/plates/reads-a.jpg: small letters, digits and hyphens. 'shot' is the shot's id on the board, or a list of ids when one picture serves several shots. 'ask' is the whole request in the words that are sent to the painter. Two moments of one shot are two pictures, NAME-a and NAME-b. 'look' names the look in library/looks.json and 'tail' closes every request. Replace both example rows. direction/painting.md, step 3, says how many pictures a film needs.",
+ "look": "dark-novel",
+ "tail": "Vertical 9:16. Everything important is in the upper half of the picture, and the bottom third is only dark ground fading into black ink. The edges fall into rough black ink, no white corners, no text, no signature.",
+ "pictures": [
+  {
+   "name": "reads-a",
+   "shot": "reads",
+   "ask": "A close shot at eye level on the stone stairs of an old Cairo house at night, 1962. A postman of about fifty, broad, with a thick grey moustache and a worn blue uniform jacket with one button missing, sits on a step and holds a blank sheet of paper in both hands, close to a small brass oil lamp that stands on the step at the right. His lips are parted as if he speaks the words aloud, his eyes follow lines that are not there, his brow is worried. The lamp lights his face, both hands and the paper from the right in hot amber, the left half of his face sinks into blue-black shadow, and his shadow falls on the wall behind him. His face is in the upper third of the picture, the paper and the hands just under it."
+  },
+  {
+   "name": "reads-b",
+   "shot": "reads",
+   "ask": "Your picture of the postman with the blank sheet of paper, painted again as it looks two seconds later: exactly the same camera, stairs, lamp, light and colours, and the same man in the same place. What changes: he has lowered the sheet to his chest and looks up, past the camera, lips closed, as if somebody had just caught him. Nothing else changes."
+  }
+ ]
+}

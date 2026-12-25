@@ -1,119 +1,104 @@
-# Draw people who hold together
+# A painting worth showing
 
-Don't draw a body from memory. That's where bad hands, stiff cloth and one face on six people come from. Here Blender holds the pose, like the wooden figure on an artist's desk, and `tools/ink.py` draws over it in flat 2D. Nobody watching ever sees Blender.
+The painter is quick and never tired, and it doesn't know your story. Everything good in a picture was in your words, or you picked it out and sent the others back. This page says what good is, how to ask for it, and when to ask again.
 
-You write what happens. The tools take care of the anatomy, and they tell you when a pose is impossible.
+## The eight checks
 
-## The order of work
+Go through them with every painting, before anybody else sees it. The owner made this list. One no means the picture goes back.
 
-1. **Look.** Find a real reference for each person, garment, object and pose. Look at it, don't trace it, and note it in `refs`.
-2. **Check the shelf.** `studio.py library` lists the poses, clothes, props and looks we already have. Use those first.
-3. **Cast.** `studio.py cast FOLDER` draws a sheet for each person. Fix the person here, before any shot.
-4. **Try.** `studio.py pose FOLDER s3 --at w12` gives one quick drawing. Change the recipe and try again until it reads.
-5. **Grey version.** `studio.py rough FOLDER` cuts every shot to the recorded voice, in grey. A fresh context watches it. Finish nothing before the story reads in grey.
-6. **Take.** `studio.py take FOLDER s3` makes the finished drawings and lists what's wrong with the body. A painted look draws its key frames first, has them painted, and only then draws for real: [painting](painting.md) has the steps. Fix the recipe, never the picture. Krita may be used for deliberate hand-painted finish or small cleanup after the pose and contacts pass; keep the layered source and register the exported edit with `studio.py seal`.
-7. **Critic.** `studio.py sheet` and `studio.py card`, then [drawing-critic.md](../skills/drawing-critic.md) in a fresh context.
+| | Check | How to look | When the answer is no |
+|---|---|---|---|
+| 1 | **Would it hold up beside a frame of the painted recap film of The Witcher 3?** That's the owner's measure | Lay it on one sheet beside the look's example picture — the `example` plate named in `library/looks.json`, if it is on this computer — or beside a frame of that film. Would a stranger say one hand painted both? | Say more about light and less about things. Ask again |
+| 2 | **Are bodies, hands and sizes right?** | Count the fingers of every hand. Compare head and body: a grown person is seven to eight heads tall, and a hand is as long as a face | Name the fault: "the same picture, but his left hand has five fingers and holds the bag by its handle" |
+| 3 | **Is the light on the bodies strong, with real shadows?** | Find on each body the lit side, the dark side, the thin cold rim, and the shadow on the ground | Add the light sentence below |
+| 4 | **Do faces and poses tell the story without sound?** | Cover the text and say what each person wants. Then ask somebody who doesn't know the story | Rewrite the verb and the face, not the scenery |
+| 5 | **Do hair, skin and cloth have detail?** | Zoom in: `--crop` round one face and one shoulder. Look for strands, lines, sweat, dust, folds. On the body too, not only on the face | Add the skin sentence below |
+| 6 | **Do at least three things move besides the camera?** | `stand alive` names them | [Motion](motion.md) |
+| 7 | **Are place and people the same as in the shot before?** | Lay both pictures side by side. Same hair, same clothes, same door, same side for the lamp and the moon? | Point back: "the same stairs as in your picture of …" |
+| 8 | **Do the Arabic captions read correctly?** | Zoom in on one finished frame. The letters must be joined and run from right to left. Once they came out apart and backwards | Set text with `stand` on this computer, never with another tool |
 
-## The cast
+Checks 1 to 5 are for the painting. Checks 6 to 8 are for the finished frame. The film for check 1 is on YouTube, `watch?v=4kuS4wLX06Q`. Look at it in the browser, and don't download it.
 
-One `cast.json` beside `claims.json`, shared by the reel and its long film. Write `"cast": "../cast.json"` in the record.
+Be hard. Say plainly when something isn't good enough, and never promise more than you can show.
 
-```json
-{"people": [{"id": "tenant", "who": "the man who pays the rent", "only_his": "long ears and a stoop", "stoop": 6, "body": {"gender": 1, "age": 0.7, "muscle": 0.4, "weight": 0.3, "height": 0.5, "proportions": 0.55},
-             "sliders": {"nose/nose-hump-incr": 0.7, "ears/ear-scale-incr": 0.7}, "hair": {"style": "cropped", "line": [1.4, 1.5]}, "beard": {"stubble": 1}, "brow": 0.0045, "wrinkles": 0.7,
-             "skin": ["#B07B55", "#6A4238"], "wears": [{"use": "shirt_jeans", "colours": ["#8B8F7A", "#4E5663"]}, "shoes", "hair_short02"], "refs": [{"for": "the shirt collar", "ref": "newspaper photograph, 1962, page 4"}]}]}
-```
+## A request has six parts
 
-- Two people have to differ in at least four ways: age, weight, nose, jaw, ears, hair. The checker measures it.
-- Give each person one thing nobody else has, big enough to see in a black shape.
-- Bodies say what happened to them. Hungry is `weight` under 0.3 and hollow cheeks. Tired is `stoop`.
-- `age` runs from 0 to 1, and 0.5 is a man of twenty-five. The slider names are the file names in MPFB's `targets` folder, without `l-` or `r-`.
+Write them in this order, three to six sentences in all.
 
-## The wardrobe
+1. **How close, and from where.** "A close shot at eye level", "a wide shot from a low angle", "a very close shot from straight above".
+2. **Where and when.** "On the stone stairs of an old Cairo house at night, 1962."
+3. **Who, with one strong verb.** Their sentence from `cast.json`, then what they do. "A broad postman of about fifty with a thick grey moustache reads aloud from a blank sheet." One action in one picture.
+4. **Face and hands.** What the person wants, in body words. "His lips are parted, his brow is worried, and he looks past the sheet at the old woman. He holds the sheet by its two lower corners."
+5. **The light.** The source, its side, what it touches, and what stays dark. "One small brass oil lamp on the step at the right lights his face, his hands and the paper from the right in hot amber. The left half of his face sinks into blue-black shadow. A thin cold rim of moonlight runs along his shoulder."
+6. **Where it lies in the picture.** "His face and the sheet are in the upper half, the head near the top." Then the `tail` of your plan: vertical, dark at the bottom, black edges, no text.
 
-| For | On the shelf |
-|---|---|
-| Ancient Egypt | `kilt`, `long_kilt` |
-| Village and city | `galabeya`, `dress`, `headscarf`, with `tarboush` and `turban` among the props |
-| The last hundred years | `suit`, `shirt_jeans`, `jacket_jeans`, `tshirt_jeans`, `sweater_jeans`, `work_clothes`, `overalls`, `jacket_skirt`, `tshirt_jeans_woman`, `boots`, `shoes`, `shoes_black`, `trainers`, `fedora` |
-| Hair | `hair_short01` to `hair_short04`, `hair_long01`, `hair_bob01`, `hair_bob02`, `hair_braid01`, `hair_ponytail01`, `hair_afro01`. With none of these it's painted on, cropped or `bald` |
+A bad request: "A sad postman reads a letter to an old woman, cinematic, highly detailed, masterpiece." It names a feeling and no body, no light and no place. The painter fills the gaps with whatever is most common, and you get a stranger in a nice picture.
 
-- Kilts, robes and scarves are cloth, and the tool lets them fall. The rest is ready-made, bends with the body and costs no time.
-- `colours` paints a ready-made garment, biggest part first. One colour each is enough, and the tool makes the shade. `report.json` lists the parts under `clothes`. Choose them from the film's palette, because the photo colours are only a start.
-- A hat is a prop with `on`: `{"use": "tarboush", "on": "clerk.head"}`. Glasses and earrings work the same way.
-- Check every garment against the year and the class of the person. A slim suit on a clerk in 1935 is wrong even when it's drawn well.
-- For anything else, look in MakeHuman's packs, and take only the ones listed as CC0. The CC-BY ones need a credit line we have nowhere to put.
+## Words that work
 
-## The recipe for a shot
+| You want | Write | Without it |
+|---|---|---|
+| A real body | "true proportions, seen from a little distance as with a long lens" | big heads on short legs in close wide views |
+| Good hands | say what each hand does, and "correct hands with five fingers each" | six fingers, or hands hidden behind the back |
+| A face that thinks | what the person wants, then brow, eyelids, mouth, and where the eyes look | the same handsome, empty face on everybody |
+| Skin that lives | "skin with pores, dust, sweat and small scars, on the face and on the body" | a doll |
+| Hair | "hair in strands, a few loose ones on the forehead" | a helmet |
+| Cloth | "worn linen with folds that hang from the belt, a torn hem" | cardboard |
+| Strong light | one source, its side, what it touches, what stays dark, "and throws his long shadow to the left on the steps" | flat grey light from everywhere |
+| Cold night | "a thin cold blue rim of moonlight on heads and shoulders, the moon itself out of the picture" | a full moon in every sky |
+| Several people | the number, and one thing only each one has: "three men: the one with the headband, the old one with the white beard, the young one with the curls" | five men with one face |
+| Something hidden | "in the dark doorway behind her, hard to see, stands …" | it stands in the middle, in full light |
+| Weather | paint it: "rain in long thin streaks, wet stones that shine" | the stand has no rain |
 
-One file for each shot with somebody in it: `takes/s3.json`. `when` is a cue such as `w12+4`, or frames from the start of the shot.
+Two lights never fall on the same cheek. Fire is small and warm, and it reaches about a metre. Moonlight is cold and everywhere. Give each its own side of the body.
 
-```json
-{"look": "pencil", "camera": [{"from": [2.5, -2.7, 1.0], "at": [0, -0.1, 0.6], "lens": 56}], "lamp": {"from": [0.75, -0.55, 0.85]},
- "props": [{"use": "floor"}, {"use": "letter", "keys": [{"at": [0.05, -0.35, 1.15], "z": [0, -0.4, 0.9]}]}],
- "people": [{"who": "tenant", "at": [0, 0], "facing": 20, "keys": [{"when": 0, "pose": "stand"}, {"when": "w12", "pose": "tired", "hands": {"R": {"hold": "letter", "at": 0.5}}, "ease": "slow_in"}]}]}
-```
+Words that bring trouble: paper, watercolour, sketch and splash bring white borders. Names of real people, and anything that sounds like a document or an official mark, get refused at once ([painter](../skills/painter.md) has the list and the cure).
 
-- People face −Y, and +X is their left. Numbers are metres on a body whose hips are 0.94 m up. The tool scales them to each person.
-- `pose` comes from the library. Anything written beside it changes only that part.
-- `hold` closes the hand on an object finger by finger. The object leads and the hand follows, so move the object.
-- Hang everything that matters on a word.
-
-## The place behind them
-
-Give the shot a second recipe with nobody in it, `takes/s3-place.json`, and draw it once with `studio.py take FOLDER s3-place`. It uses the camera and the lamp of `s3`, so the floor, the walls and the light agree.
-
-```json
-{"props": [{"use": "floor"}, {"id": "back", "use": "wall_door", "keys": [{"at": [0, 1.9, 0]}]}, {"use": "bench", "keys": [{"at": [0.6, 1.5, 0]}]}, {"use": "jar", "keys": [{"at": [-1.2, 0.8, 0]}]}]}
-```
-
-- Build only what the camera sees: two walls, one opening, and three objects that belong to this person.
-- Whatever he touches or passes behind goes in his own recipe, not in the place.
-- A place is drawn from one spot, so the camera of that shot stays still. To push in, scale the finished layers in the edit, the people a little more than the place.
-- To move the camera through a place, build it inside the take instead: a prop with `"build"` and `"set": true`, such as `{"id": "temple", "build": "temple", "options": {"steps": 2}, "set": true}`. `tools/sets.py` builds grounds, walls, gates, columns, steps, roofs and rooms from a few numbers, and they are drawn with the people in every frame.
-- An object is a few boxes and tubes. A tube is a list of heights and radii, and `"curved": true` makes a jar of it.
-
-## What a good drawing has
+## When is a body right?
 
 | | |
 |---|---|
-| Size | Grown people are seven to eight heads tall. The hand is as long as the face. Stand back with a long lens: a wide lens close to a body gives a big head on small legs |
+| Weight | It rests on one foot, or on what the person leans on. The shoulders tilt against the hips. Nobody stands like a soldier unless they are one |
 | Hands | You can say what each one is doing. Nothing passes through anything |
-| Weight | It sits over one foot, or on what he's leaning on. The shoulders tilt against the hips |
-| Face | The eyes look at something in the scene. The brows and mouth agree with the line being spoken |
-| Cloth | It hangs from the shoulders, the belt or the knee. If it could stand up without him, it's wrong |
-| Lines | Thin, tinted and gone where the light hits. No black border round people. The owner asked for this |
-| Light | One strong light with a direction, so every body has a lit side, a dark side and a shadow on the ground. The face is lit, or it's dark for a reason you can say aloud |
-| Detail | Last, and only where we're meant to look |
+| Face | The eyes look at something in the scene. Brow and mouth agree with the moment, or hide it on purpose |
+| Cloth | It hangs from shoulder, belt or knee. If it could stand up without the person, it's wrong |
+| Life | The body shows what happened to it. Hungry: hollow cheeks, ribs, a belt with a new hole. Tired: a bent back and heavy eyelids |
+| Outline | Filled with black and made small, it still says what the person does |
+| Detail | Most of it lies where we're meant to look. The rest is dark or simple |
 
-## When the tool complains
+## The same people, the same place
 
-| It says | Do this |
-|---|---|
-| can't reach | Move the hips or the object. Stretching never looks right |
-| twisted, or bends at the wrist | Turn the object, then try another `elbow` direction |
-| isn't really holding it | Check that the prop has a `handle`, and that `at` is on it |
-| sinks into the object | Make the handle thinner, or hold it somewhere else |
-| goes through the cloth | Start the shot in an easier pose, slow the move down, or choose looser cloth |
-| heads tall, hand to face | Go back to the cast. Don't fix it in the shot |
+- One film, one chat. The painter remembers its own pictures, so "the same stairs as in your picture of the postman" works.
+- The sentence from `cast.json` goes into every request, word for word. Don't write "he" and hope.
+- Paint the wide view of a place first. The closer ones come out of it.
+- Decide once on which side the lamp stands and on which side the moon. Write it on the board, and keep it for every shot in that place.
+- Whatever changes, changes because of the story: a bag that's fuller, a sleeve that's torn now.
 
-Three failed tries mean the staging is wrong. Come closer, hide the contact, or cut.
+## The year is right
 
-## Add to the shelf
+Look at a real reference for every garment, tool, lamp and vehicle, and note it in `refs`. Look, don't copy.
 
-When a pose, garment or object works, put it in the film's `new.json` and run `studio.py keep FOLDER poses NAME`. It goes to `library.json` beside the ledger, and the next film starts with it. People stay in their own story.
+- Check each thing against the year **and** the person's money. A slim suit on a clerk in 1935 is wrong, even when it's painted well.
+- Painters like to add wires, screws, zips, wristwatches and plastic. Zoom in and look for them.
+- Signs, papers and labels stay unreadable. We add every readable word ourselves, from a claim.
 
-## Set up, once for each computer
+## What we don't paint
 
-1. Blender 4.2 or later. Everything here was tested on 4.5.18 and 5.3.
-2. MPFB, the free body generator, installed as an **extension**. Copied into the old add-ons folder it fails with `The "package" does not name an extension`.
-3. The clothes: MakeHuman's CC0 pack called «MakeHuman system assets», unzipped into the folder that `doctor` names.
-4. `python tools/studio.py doctor`. It draws one man and says what's missing.
+- The blow itself, a wound, a body lying in blood. Show the hand before and the face after. It's stronger, and platforms don't pay for blood.
+- The face of a real victim, or of a private person who may still be alive. Show hands, a back, an empty chair, or use the look `paper-shadow`.
+- A drawing that could be taken for a real photograph or a real document.
+- Trade marks, and characters that belong to somebody else.
 
-```powershell
-& "C:\Program Files\Blender Foundation\Blender 4.5\blender.exe" --command extension install-file -r user_default -e mpfb-2.0.18.zip
-python -m pip install numpy opencv-python-headless
-python tools\studio.py doctor
-```
+## When it keeps going wrong
 
-Next: [how things move](motion.md).
+Ask again with the fault named, not with the whole request repeated. Change one thing at a time.
+
+Three failed tries mean the staging is wrong, not the painter. Then:
+
+1. **Come closer.** Two hands and a key say more than two people in a room.
+2. **Hide the difficult part.** Behind a door, in the dark, outside the frame.
+3. **Split it.** Two easy pictures instead of a hard one.
+
+A small fault on an otherwise great picture, such as one bad finger, can be painted over by a person in Krita. Save the repaired picture as a copy, put it into the workspace's `inbox` folder, and take it in under a new name.
+
+Next: [the draw stage, step by step](painting.md).

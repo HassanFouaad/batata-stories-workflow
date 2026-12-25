@@ -8,7 +8,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-REGIONS = "skin face lips nail white iris lash linen sash hair wood metal stone clay paper cloth_a cloth_b leather floor wall".split() + [f"own{i}" for i in range(1, 9)] + ["painted", "leaf", "glass", "gold", "rope", "grain"]
+REGIONS = "skin face lips nail white iris lash linen sash hair wood metal stone clay paper cloth_a cloth_b leather floor wall".split() + [f"own{i}" for i in range(1, 9)] + ["painted", "leaf", "glass", "gold", "rope", "grain", "strand"]
 INDEX = {name: i + 1 for i, name in enumerate(REGIONS)}
 is_in = lambda m, *names: np.isin(m, [i for n in names for r, i in INDEX.items() if r == n or n == "own" and r.startswith("own")])
 
@@ -110,15 +110,16 @@ def paint_face(m, P, who, here, stub, marks, step, hair_edge=0):
     H = np.array(who["head"], "f4"); q = P[here] @ H[:3, :3].T + H[:3, 3]; lm = {k: np.array(v, "f4") for k, v in who["marks"].items()}; ids = m[here].copy()
     eye, ear = (lm["eye.L"] + lm["eye.R"]) / 2, lm["ear"]; gap = abs(lm["eye.L"][0] - lm["eye.R"][0]); inner = lm["brow1.L"]; hair = who.get("hair", {}); ax = np.abs(q[:, 0]); skin = ids == INDEX["face"]
     rough = .0010 * np.sin(q[:, 0] * 1400) * np.sin(q[:, 1] * 900 + 1) + .0007 * np.sin(q[:, 0] * 3100 + q[:, 2] * 2100) + hair_edge * (np.sin(q[:, 0] * 420 + 3 * np.sin(q[:, 1] * 260)) + np.sin(q[:, 1] * 510 + q[:, 0] * 330))
+    grown = who.get("strands", [])                                 # what hair.py has made of real hairs. Under those the paint is only a soft shade
     if hair.get("style", "cropped") != "bald":
         up, bend = hair.get("line", (1.15, 1.6)); front = eye[2] + gap * up; back = q[:, 1] - ear[1]; temple = ear[2] + gap * .35
         line = np.where(back < 0, front + (temple - front) * np.clip((q[:, 1] - inner[1]) / (ear[1] - inner[1]), 0, 1) ** bend, np.maximum(temple - back * 8, ear[2] - gap * .55)) + rough
-        ringed = np.linalg.norm((q[:, 1:] - ear[1:]) * (1, .8), axis=1) < gap * .58; ids[(q[:, 2] > line) & ~(ringed & (ax > abs(ear[0]) * .90)) & skin] = INDEX["hair"]
+        ringed = np.linalg.norm((q[:, 1:] - ear[1:]) * (1, .8), axis=1) < gap * .58; ids[(q[:, 2] > line + .0035 * ("scalp" in grown)) & ~(ringed & (ax > abs(ear[0]) * .90)) & skin] = INDEX["hair"]
     mk = np.zeros(len(q), np.uint8); thick = who.get("brow", .0042); lift = who.get("brow_lift", 0)
     for s in "LR":                                                 # one tapered stroke from the nose out to the temple
         a, b, c = (lm[f"brow{i}.{s}"] for i in (1, 2, 3)); mid = 2 * b - (a + c) / 2; t = np.linspace(0, 1, 13)[:, None]; pts = (1 - t) ** 2 * a + 2 * t * (1 - t) * mid + t * t * c; best = np.full(len(q), 9.0, "f4"); along = np.zeros(len(q), "f4"); flat = np.array([1, .2, 1])
         for i in range(12): d, k = piece(q * flat, pts[i] * flat, pts[i + 1] * flat); near = d < best; best = np.where(near, d, best); along = np.where(near, (i + k) / 12, along)
-        mk[(best < thick * np.interp(along, (0, .12, .5, 1), (.50, .95, 1, .12))) & (q[:, 1] < ear[1] - gap * .5)] = 1
+        mk[(best < thick * np.interp(along, (0, .12, .5, 1), (.50, .95, 1, .12))) & (q[:, 1] < ear[1] - gap * .5)] = 4 if "brow" in grown else 1
     age = who.get("wrinkles", 0); mouth, nose, chin = lm["mouth"], lm["nose"], lm["chin"]
     if age:
         thin = .00045 + .0004 * age
@@ -138,7 +139,7 @@ def paint_face(m, P, who, here, stub, marks, step, hair_edge=0):
         if beard.get("stubble"):
             cell = .0019; g = np.floor(q / cell); n = g.astype(np.int64); r = lambda k: (((n[:, 0] * 73856093) ^ (n[:, 1] * 19349663) ^ (n[:, 2] * 83492791) ^ (k * 2654435)) % 9973) / 9973
             off = np.linalg.norm((q / cell - g) - np.stack([.3 + .4 * r(1), .3 + .4 * r(2), .3 + .4 * r(3)], 1), axis=1); dots = np.clip((.34 - off) / .10 + .5, 0, 1) * (r(4) < .8); far = np.clip((step / cell - .30) / .35, 0, 1)
-            v = np.zeros(m.shape, "f4"); v[here] = area * (.24 + dots * (1 - far) * .62 + far * .16) * beard["stubble"] * (ids == INDEX["face"]); stub += v
+            v = np.zeros(m.shape, "f4"); v[here] = area * (.24 + (0 if "stubble" in grown else dots * (1 - far) * .62 + far * .16)) * beard["stubble"] * (ids == INDEX["face"]); stub += v
     m[here] = ids; marks[here] = np.maximum(marks[here], mk)
 
 # ------------------------------------------------------------------ the picture

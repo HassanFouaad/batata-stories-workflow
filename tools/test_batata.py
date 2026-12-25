@@ -429,6 +429,85 @@ class Gates(unittest.TestCase):
         self.breaks("A1", lambda e: (e["assets"][0].update(licence="found online"), e.update(exceptions=[{"check": "A1", "reason": "we are in a hurry this week, sorry"}])))
 
 
+def easel(folder):
+    """The same film as paintings: a picture plan, two paintings with their notes for every shot, a stand file that makes each
+    one live, a board and a critic's card. It stands in for what a painter, inbox.py and stand.py make."""
+    shutil.rmtree(folder / "takes"); shutil.rmtree(folder / "drawn"); [p.unlink() for p in folder.glob("drawings-*.json")]
+    (folder / "art" / "plates").mkdir(parents=True); (folder / "proofs").mkdir(exist_ok=True); (folder / "proofs" / "board.jpg").write_bytes(b"board")
+    raw, rows, shots = b.load(folder / "episode.json"), [], {}
+    for s in raw["shots"]:
+        for pose in "ab":
+            pic = folder / "art" / "plates" / f"{s['id']}-{pose}.jpg"; pic.write_bytes(pic.stem.encode()); b.save(pic.with_suffix(".json"), {"file": f"art/plates/{pic.name}", "sha256": b.sha(pic), "licence": "ai-generated"})
+            rows.append({"name": pic.stem, "shot": s["id"], "ask": f"A postman reads an empty page aloud on the stairs, light from the window on the left, moment {pose}"})
+        shots[s["id"]] = {"plates": [{"file": f"art/plates/{s['id']}-a.jpg", "part": "postman", "until": 12}, {"file": f"art/plates/{s['id']}-b.jpg", "part": "postman", "when": 12}, {"lamp": {"at": {"on": [.5, .5]}}}, {"dust": {"count": 30}}]}
+    b.save(folder / "pictures.json", {"pictures": rows}); b.save(folder / "stand.json", {"shots": shots}); raw["animatic"] = "proofs/board.jpg"; b.save(folder / "episode.json", raw)
+    card(folder)
+
+def card(folder):
+    """A fresh critic's card for the paintings as they are now."""
+    ep = b.prepared(folder); code = b.paintings_code(ep, folder, b.painted(folder))
+    b.save(folder / f"drawings-{code[:12]}.json", {"reviewer": "fresh context 2", "fresh_context": True, "issues": [], "hands": [{"shot": s["id"], "fingers": 5, "reads": "holding a page"} for s in ep["shots"]], "passes": {k: f"looked at {k} in s1, painting 2, nothing wrong" for k in b.DRAWN}})
+
+
+class Painted(unittest.TestCase):
+    """The draw stage of a painted film. Each test takes the passing painted film, breaks one thing, and expects the matching code."""
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory(); self.folder = Path(self.tmp.name) / "sample"; self.ep = sample(self.folder); easel(self.folder); self.ep["animatic"] = "proofs/board.jpg"
+    tearDown, codes, breaks, edit = Gates.tearDown, Gates.codes, Gates.breaks, Gates.edit
+    def stand(self, plates): self.edit("stand.json", lambda s: s["shots"]["s3"].update(plates=plates))
+    def painting(self, name="s3-a"): return self.folder / "art" / "plates" / f"{name}.jpg"
+
+    def test_painted_film_passes_every_gate(self): self.assertEqual(self.codes(), set())
+    def test_film_with_takes_and_no_painted_shot_is_not_painted(self):
+        (self.folder / "takes").mkdir(); self.edit("stand.json", lambda s: s.update(shots={})); self.assertIsNone(b.painted(self.folder))
+    def test_nothing_was_planned(self): (self.folder / "pictures.json").unlink(); self.assertIn("D2", self.codes())
+    def test_shot_nobody_planned(self): self.edit("pictures.json", lambda p: p.update(pictures=[x for x in p["pictures"] if x["shot"] != "s3"])); self.assertIn("D2", self.codes())
+    def test_one_picture_can_serve_two_shots(self):
+        self.edit("pictures.json", lambda p: (p["pictures"].__setitem__(slice(None), [x for x in p["pictures"] if x["shot"] != "s4"]), [x.update(shot=["s3", "s4"]) for x in p["pictures"] if x["shot"] == "s3"]))
+        self.edit("stand.json", lambda s: s["shots"].update(s4=s["shots"]["s3"])); [p.unlink() for p in self.folder.glob("drawings-*.json")]; card(self.folder); self.assertEqual(self.codes(), set())
+    def test_painting_nobody_planned(self): self.edit("pictures.json", lambda p: p["pictures"].remove(next(x for x in p["pictures"] if x["name"] == "s3-b"))); self.assertIn("D2", self.codes())
+    def test_request_too_thin_to_paint_from(self): self.edit("pictures.json", lambda p: p["pictures"][0].update(ask="a man on the stairs")); self.assertIn("D2", self.codes())
+    def test_two_pictures_with_one_name(self): self.edit("pictures.json", lambda p: p["pictures"][1].update(name=p["pictures"][0]["name"])); self.assertIn("D2", self.codes())
+    def test_no_board_of_the_paintings(self):
+        self.breaks("D2", lambda e: e["proofs"].update(animatic=""))
+        self.breaks("D2", lambda e: e.update(animatic="proofs/gone.jpg"))
+    def test_shot_without_a_painting(self): self.edit("stand.json", lambda s: s["shots"].pop("s3")); self.assertIn("D3", self.codes())
+    def test_painting_is_missing(self): self.painting().unlink(); self.assertIn("D3", self.codes())
+    def test_painting_touched_by_hand(self): self.painting().write_bytes(b"touched up"); self.assertIn("D3", self.codes())
+    def test_painting_without_its_note(self): self.painting().with_suffix(".json").unlink(); self.assertIn("D3", self.codes())
+    def test_layer_cut_from_a_painting_needs_no_note(self):
+        (self.folder / "art" / "layers").mkdir(); (self.folder / "art" / "layers" / "s3-man.png").write_bytes(b"cut out")
+        self.edit("stand.json", lambda s: s["shots"]["s3"]["plates"].append({"file": "art/layers/s3-man.png", "bob": {}})); [p.unlink() for p in self.folder.glob("drawings-*.json")]; card(self.folder); self.assertEqual(self.codes(), set())
+    def test_still_picture_is_not_a_shot(self): self.stand([{"file": "art/plates/s3-a.jpg"}]); self.assertIn("D4", self.codes())
+    def test_fire_and_dust_do_not_make_a_person_live(self): self.stand([{"file": "art/plates/s3-a.jpg"}, {"fire": {"at": {"on": [.5, .5]}}}, {"dust": {}}]); self.assertIn("D4", self.codes())
+    def test_one_pose_where_the_board_wants_two(self):
+        stirred = lambda **more: [{"file": "art/plates/s3-a.jpg", "stir": [{"at": [.5, .3], "size": .01, **more}]}, {"lamp": {"at": {"on": [.5, .5]}}}, {"dust": {}}]
+        self.stand(stirred(every=80)); self.assertEqual(self.codes() & {"D4", "D5"}, {"D5"})
+        self.stand(stirred(go=[{"when": 0}, {"when": 12, "turn": 2}])); self.assertNotIn("D5", self.codes())
+        self.stand(stirred(every=80)); ep = copy.deepcopy(self.ep); ep["shots"][2]["hold"] = "he listens and doesn't move"; write(self.folder, ep); self.assertNotIn("D5", self.codes())   # a shot that holds on purpose needs no second pose
+    def test_layer_that_moves_once_is_a_pose_change(self):
+        self.stand([{"file": "art/plates/s3-a.jpg", "go": [{"when": 0}, {"when": 12, "shift": [.02, 0]}]}, {"lamp": {"at": {"on": [.5, .5]}}}, {"dust": {}}]); self.assertNotIn("D5", self.codes())
+    def test_new_painting_needs_a_new_critic(self):
+        pic = self.painting(); pic.write_bytes(b"painted again"); self.edit("art/plates/s3-a.json", lambda n: n.update(sha256=b.sha(pic))); self.assertEqual(self.codes(), {"D6"})
+    def test_picture_drawn_between_two_poses_needs_the_critic_too(self):
+        (self.folder / "art" / "layers" / "between").mkdir(parents=True); (self.folder / "art" / "layers" / "between" / "s3-a~s3-b~500.png").write_bytes(b"between"); self.assertEqual(self.codes(), {"D6"})
+    def test_leftover_between_picture_of_another_film_changes_nothing(self):
+        (self.folder / "art" / "layers" / "between").mkdir(parents=True); (self.folder / "art" / "layers" / "between" / "old-a~old-b~500.png").write_bytes(b"left over"); self.assertEqual(self.codes(), set())
+    def test_maker_judges_own_paintings(self): self.edit("drawings-*.json", lambda c: c.update(fresh_context=False)); self.assertIn("D6", self.codes())
+    def test_hand_nobody_counted(self): self.edit("drawings-*.json", lambda c: c["hands"].pop()); self.assertIn("D6", self.codes())
+    def test_six_fingers(self): self.edit("drawings-*.json", lambda c: c["hands"][0].update(fingers=6)); self.assertIn("D6", self.codes())
+    def test_critic_has_no_exceptions(self): self.breaks("D6", lambda e: (e.update(exceptions=[{"check": "D6", "reason": "there was no time to ask anybody else"}]), next(self.folder.glob("drawings-*.json")).unlink()))
+    def test_what_moves_is_named(self):
+        self.assertEqual(b.moving({"plates": [{"file": "art/plates/gate-a.jpg"}, {"fire": {"at": [.5, .5]}}]}), ["fire", "firelight"])
+        self.assertEqual(b.moving({"plates": [{"fire": {"at": [.5, .5], "smoke": 0}}, {"lamp": {"at": [.2, .2]}}]}), ["fire", "firelight", "lamp", "lamplight"])
+        self.assertEqual(b.moving({"plates": [{"file": "art/layers/guard-a.png", "part": "guard", "until": 9}, {"file": "art/layers/crew-b.png", "breathe": {}}, {"flying": {"kind": "chips"}}, {"glow": {"at": [0, 0]}}], "dust": {"count": 9}, "glows": [{"flicker": .4}]}), ["chips", "dust", "figure: crew", "figure: guard", "glow"])
+        self.assertEqual(b.moving({"plates": [{"file": "art/plates/wall.jpg", "deep": .2, "past": {}}], "mist": [], "move": [{"when": 0, "zoom": 1.1}]}), [])
+    def test_film_lies_over_its_look_and_a_shot_over_all(self):
+        self.assertEqual(b.merge({"grade": {"ink": 1, "grain": 2}, "hand": 1}, {"grade": {"grain": 3}}), {"grade": {"ink": 1, "grain": 3}, "hand": 1})
+        self.edit("stand.json", lambda s: s.update(look="no such look", all={"dust": {"count": 5}, "hand": 2})); shot = b.painted(self.folder)["s3"]
+        self.assertEqual((shot["dust"], shot["hand"], len(shot["plates"])), ({"count": 5}, 2, 4))
+
+
 class Timing(unittest.TestCase):
     def test_onset_rounding(self):                                 # the worked example from V2
         ep = {"fps": 30, "words": [{"id": "w1", "in": 0.35, "out": 0.6}]}

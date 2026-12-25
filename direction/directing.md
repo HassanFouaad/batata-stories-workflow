@@ -12,6 +12,8 @@ Write three lines in the film's folder, in `direction.txt`, and keep to them:
 
 An invented example: a man who never enters his flat is cut in half by the frame in every shot. In the last one he's whole.
 
+Confirm the [look](looks.md) named in `treatment`. Keep one look as you move from [the whole place](museum.md) to [a hand or a face](pencil.md). Give the painter one source of amber light, one small red thing to follow, and the [paper cone](identity.md) at the end of the story.
+
 ## Each shot answers four questions
 
 - What do we learn here that we didn't know?
@@ -33,11 +35,13 @@ It's locked unless somebody decides something. Then choose one: push in when a t
 
 - Cut on a movement. Leave the first shot during it and enter the next one two frames later in the same movement.
 - Going right to left is going forward, the way we read. Keep each person on their own side until the turn.
-- Before the turn, take away: fewer things in the frame, less movement, less sound.
+- Before the turn, take away: fewer things in the frame, smaller movements, less sound. Keep [three things moving](motion.md) besides the camera, including the person when someone's there.
 - After it, hold longer than feels right.
 
-## The grey version
+## Read the board twice
 
-`studio.py rough` puts every shot against the recorded voice before anything is finished. Give it to a fresh context and ask three things: what happened, who wanted what, and where did you get bored? Write its words in `proofs.animatic`.
+At `board`, read the [shot rows](performance.md#the-board) in order. Hang the cuts on the timed words, run `frames`, then `check --to board` and `next`. A shot that needs a paragraph to explain will be cheaper to change now.
 
-Change the board until the grey version works. Changing a grey shot takes minutes. Changing a finished one takes the evening.
+At `draw`, once the paintings are in place, run `stand FOLDER board` as in [painting](painting.md). Give **all** the numbered sheets to a fresh [cold reader](../skills/cold-reader.md), without the script. There's one frame per shot, up to 21 per sheet. Check that a label hasn't given away the answer. Ask what happened, who wanted what and where the reader lost the thread.
+
+Set `animatic` to `proofs/board.jpg`. Keep the reader's own words in `proofs.animatic` and the full reply privately. If the reader saw another story, change the staging and test the new board with fresh eyes. Timing and sound get their own moving tests at `cut`.

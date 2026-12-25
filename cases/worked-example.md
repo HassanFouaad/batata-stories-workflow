@@ -23,23 +23,25 @@ It opens on a year and sounds like a bulletin. It claims to know what he felt. I
 | 9 | لحد ما جارتها فتحت العلبة | Somebody saw | |
 | 10 | قالت لها: ما أنا عارفة. ابني بيقول لي يا ماما | She knew from the first one | Relief, and it hurts |
 | 11 | فيه كدبة بتبقى أحن من الحقيقة | What the storyteller makes of it | |
-| 12 | ولو الفيديو عجبك… ما تنساش اللايك | The like line. Facebook's version ends before it | |
+| 12 | ولو الفيديو عجبك… ما تنساش اللايك | The like line. Facebook and Instagram end before this shot | |
 
 Line 6 is the trick. The first time, «يا أمّه» sounds tender. The second time, it's the mistake that gave him away.
 
 The first comment asks what people will argue about: «إنت لو مكان عم سيد… كنت هتقولها؟»
 
-## The same reel in both treatments
+## Two ways to stage the turn
 
-**Museum.** The building knows more than they do. A stairwell is cut open at dusk. He sits a step below her door and holds up a page, and the lamp shines straight through it. We move up a little: she's standing behind him, facing the back of that glowing page. She could have seen it all along. Four seasons pass on the same stairs while the tin fills up behind her kitchen wall. The neighbour lifts the lid and white rectangles come up into the light. She closes it over the neighbour's hand, with her back very straight. Before he comes the next month, she puts a cushion on his step.
+**Show the [place](../direction/museum.md).** The building knows more than they do. A stairwell is cut open at dusk. He sits a step below her door and holds up a page, and the lamp shines straight through it. We move up a little: she's standing behind him, facing the back of that glowing page. She could have seen it all along. Four seasons pass on the same stairs while the tin fills up behind her kitchen wall. The neighbour lifts the lid and white rectangles come up into the light. She closes it over the neighbour's hand, with her back very straight. Before he comes the next month, she puts a cushion on his step.
 
-**Pencil.** We watch her know. His eyes travel from right to left along lines that aren't there. She folds the page in four and presses the last fold twice. His mouth says «يا أمّه». Her eyes come up to his face, she blinks once, and they go back down. The neighbour's face goes from nosy to horrified. Then the closest shot of the film: her hand settles over the neighbour's, and the smile starts late and small. We end behind him. She's looking at the empty page too, nodding in the right places.
+**Show the [face](../direction/pencil.md).** We watch her know. His eyes travel from right to left along lines that aren't there. She folds the page in four and presses the last fold twice. His mouth says «يا أمّه». Her eyes come up to his face, she blinks once, and they go back down. The neighbour's face goes from nosy to horrified. Then the closest shot of the film: her hand settles over the neighbour's, and the smile starts late and small. We end behind him. She's looking at the empty page too, nodding in the right places.
 
-Museum gains the irony and the year. Pencil gains the look between them, which means nothing the first time and everything the second. This story turns on a look, so it's Pencil.
+The wide shot gives us the irony and the year. The close shot gives us the glance that means nothing the first time and everything the second. Choose the glance. Use one painted look, `pencil`, throughout: fine lines let us see her eyes lift while the rest of her face stays still.
+
+Plan two poses of her with the same framing. On «يا أمّه» her eyes rise. The lamp flickers and its light shifts on the page. Check the change between poses for broken fingers. At the story's end the page folds into the paper cone. Keep that beat before the separate like shot so both endings work.
 
 ## The long film it could grow into
 
-People would ask two things under that reel. What happened to the son? And why did the postman care so much? A reel can't answer either, so it has earned ten minutes.
+What happened to the son? Why did the postman care so much? These are invented questions for an exercise. A real reel has to earn a [long film](../long/plan.md) through actual audience questions, a second account, a later consequence and documents we can show. Never put imagined interest, dialogue or motives into a real record.
 
 The big question: **مين فيهم اللي كان بيكدب على التاني؟**
 

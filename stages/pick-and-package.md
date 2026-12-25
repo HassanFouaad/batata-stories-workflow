@@ -20,7 +20,7 @@ Look for one person, one decision and one thing you can draw. Good ground in Egy
 
 Look in newspapers and magazines of the time, court reports, memoirs and digitised archives. A story that only lives on social media is a lead. It isn't a source.
 
-Go from six leads to three, then to one. Write the two losers and why they lost in `pick.instead_of`. If the owner supplied the story, add an exception for P10 that says so. [scout.md](../skills/scout.md) can do this part.
+Use [scout](../skills/scout.md) to go from six leads to three, then to one. Drop leads about a harmed child, a live case or a private person who may still be alive and never spoke publicly. Drop a story whose best moment is violence. Write the two losers and why they lost in `pick.instead_of`. If the owner supplied the story, add an exception for P10 that says so. A supplied story still needs a score and a risk check.
 
 ## Score it
 
@@ -30,9 +30,9 @@ Go from six leads to three, then to one. Write the two losers and why they lost 
 | `feeling` | "Interesting" | You feel something once | You can name the feeling, and so could your mother |
 | `picture` | People talking | One strong image | The key moment is clear with the sound off |
 | `proof` | Rumour | One solid source | A primary document, or two sources that didn't copy each other |
-| `safe` | Graphic, a child harmed, a live case | Fine with careful wording | Nobody is hurt by it and an advertiser wouldn't mind |
+| `safe` | Graphic, a child harmed, a live case | Needs careful wording and owner review | No identified safety concern in the material reviewed |
 
-Seven passes, with no zero in `proof` or `safe`. Score the losers as well. If all three come out equal, you're being polite.
+Seven out of ten passes, with no zero in `proof` or `safe`. Score the losers as well. If all three come out equal, you're being polite. Put the winner in `pick.retell` in 25 words or fewer. Name the want, obstacle, cost and feeling.
 
 ## Why would anyone send it?
 
@@ -55,7 +55,7 @@ Name the person they'd send it to, and pick one reason:
 | Tags | Three to five words somebody would really search for |
 | First comment | One question about a choice somebody in the story made. Two sensible people would answer it differently |
 
-«إنت كنت هتقولها؟» is a question. «منشن صاحبك» is bait, and the checker refuses it.
+«إنت كنت هتقولها؟» is a question. «منشن صاحبك» is bait, and the checker refuses it. Keep links out of every public field, even links to our own videos. Save the comment as a draft; posting it needs permission.
 
 These titles are invented. Use the shape, never the story.
 
@@ -71,7 +71,7 @@ Write five. Show each one with the cover to a fresh context that knows nothing a
 
 `pattern` records how the film works. The checker compares it with the last films of the same format in `ledger.json`. It refuses three matches out of four with either of the last two, and a third film in a row with the same shape, opening, turn or ending.
 
-`pick.crime` says whether it's a crime story.
+Set `pick.crime` to true or false. Check the release history yourself. No third crime reel, even if its pattern passes.
 
 | `shape` | What drives it |
 |---|---|
@@ -93,8 +93,8 @@ The last three run on suspense. [story.md](story.md) has a section on writing th
 - `turn`: what carries the change. `face`, `object`, `place`, `document` or `time`
 - `ending`: what we leave on. `consequence`, `irony`, `object`, `gesture`, `silence` or `name`
 
-Then choose the treatment. Name the one shot it makes possible in `treatment_why`. If you can't, try the other one.
+Choose one [painted look](../direction/looks.md) for `treatment`. Name the shot it makes possible in `treatment_why`. Confirm the choice at the board stage and use the same key in `pictures.json` and `stand.json`.
 
 ## Mark the risks
 
-Set all five risks to true or false: a minor, a living private person, an open case, a public figure, a medical claim. One true answer needs `owner_decision` before you go on. It's the only thing at this stage that waits for a person.
+Set all five `pick.risk` flags to true or false: a minor, a living private person, an open case, a public figure, a medical claim. One true answer means stop. Record the owner's actual decision in `pick.risk.owner_decision` and follow it. A score can't clear a risk. The [four stops and HOLD](../WORKFLOW.md#the-four-stops-and-hold) apply throughout.

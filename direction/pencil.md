@@ -1,44 +1,44 @@
-# Pencil · ستايل القلم
+# Faces and paper
 
-Drawn key poses, documents, and marks that change. Use it when the turn happens on a face, in a hand or on a piece of paper.
+Read this when the turn happens on a face, in a hand or on a document. It works in every look.
 
-**Its strength:** we're close enough to see the thought before the act.
+**What it's good at:** we're close enough to see the thought before the act.
 
-**Its limit:** geography. If the viewer has to know where the exits are, use Museum.
+**What it can't do:** geography. If the viewer has to know where the exits are, step back: [places people can walk through](museum.md).
 
-## Cast the face
+## A face that thinks
 
-- One sheet per person, made by `studio.py cast`: four sides, two faces, and one detail that's only theirs. [Drawing](drawing.md) has the rest.
-- Lock age, hairline, writing hand and clothes. Hold every new drawing next to the sheet before you use it.
-- Make the eyes big enough to have a direction. The white on one side of the iris tells us where somebody is looking.
+- **Say what the person wants, not what they feel.** "He wants to stop reading but can't, because she is smiling" gives a painter more than "sad". Then say it in body words: brow, eyelids, corners of the mouth, where the eyes look.
+- **Eyes have a direction.** Write it into the request: "his eyes look down at the sheet", "she looks at his hands, not at his face". A face that looks at nothing thinks nothing.
+- **A beat needs two to four pictures**: before, the change, after. One picture with a slow zoom is a slideshow. The first picture may stay for a second, and the change comes on the word.
+- **Only what thinks moves.** Eyelids, a hand, a jaw, the paper. The shoulders stay still. When everything moves, nobody sees the thought.
+- **Don't let the face repeat the voice.** If the voice says he was afraid, let the face try to hide it.
+- No picture of a person or a thing appears in more than four shots.
 
-## Make a drawing act
+## Hands
 
-- A beat needs two to four drawings: before, the change, after. One drawing with a slow zoom is a slideshow, and YouTube's rules name slideshows among the things it won't pay for.
-- Separate what moves: eyelids, hand, jaw, paper. Leave the rest still.
-- No drawing of a person or a prop appears in more than four shots.
-- A slight wobble in the line keeps living things alive. Furniture doesn't get one.
-- Lines are thin, tinted with the colour beside them, and gone where the light hits. No black border round people.
+A hand near the face doubles what the face says. Say what the hand does and with which fingers: "holds the sheet by its two lower corners". Give hands something to hold, because empty hands go wrong most often. Count the fingers every time.
 
-## Let the pencil think
+Handing something over takes three moments: both hold it, then a shared second, then one lets go. Paint at least two of them.
 
-The line is this treatment's own voice. It can hesitate, press harder, rub something out or leave somebody unfinished. Use it to be honest: what everyone agrees on gets ink, and what's disputed stays a sketch while the narrator says so.
+## Paper
 
-## Panels and paper
+- A document does something: it's folded, hidden, torn, handed over. It keeps the same folds and stains from the first shot to the last, so name them: "folded in four, one corner missing".
+- **Painters can't write.** Ask for "a blank sheet" or for "faint rows of tiny dark strokes, too small to read". Everything a viewer can read is a `texts` row, set by us, and it comes from a claim.
+- Arabic print starts at the right, and so do calendars and lists.
+- We draw our own newsprint. We never pass a drawing off as a real document.
 
-- One panel for time passing. Two side by side for two truths, with the first on the right.
-- Don't put two things in neighbouring panels if that suggests one caused the other and nobody proved it.
-- Arabic print starts at the right, and so do calendars and lists. Headlines, stamps and dates come from claims. Everything else on the page stays texture nobody can read.
-- A document does something: it's folded, hidden, torn, handed over. It keeps the same folds and stains from start to finish.
-- Passing something takes three moments: both grips, a shared hold, a release.
+## Be honest with the line
 
-Amber belongs to [identity](identity.md). With it: ink `#111318`, petrol `#12333F`, cream `#F3EAD7`, graphite `#7C8087`, and red `#D7263D` for one change in the story.
+The way a thing is painted can say how sure we are. What everyone agrees on gets full ink and colour. What is disputed may stay a loose, unfinished sketch, while the narrator says that nobody knows.
+
+Two versions of one event can stand side by side, the first on the right. Don't put two things in neighbouring panels if that says one caused the other and nobody proved it.
 
 ## Watch out for
 
-- one drawing doing the work of five
-- a mark in the corner that looks like a watermark
-- hands with the wrong number of fingers, or a note that changes size
+- one picture doing the work of five
+- a mark in the corner that looks like a signature or a watermark
+- a sheet of paper that changes its size between two shots
 - a face that only shows what the narrator is already saying
 
 ## Practise

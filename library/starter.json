@@ -1,4 +1,18 @@
 {
+ "faces": {
+  "hunger": {"browInnerUp": 0.45, "browDownLeft": 0.18, "eyeSquintLeft": 0.25, "eyeSquintRight": 0.2, "mouthFrownLeft": 0.4, "mouthFrownRight": 0.3, "mouthLowerDownLeft": 0.14, "jawOpen": 0.05},
+  "grief": {"browInnerUp": 0.95, "browDownLeft": 0.15, "eyeSquintLeft": 0.35, "eyeSquintRight": 0.42, "mouthFrownLeft": 0.75, "mouthFrownRight": 0.6, "mouthShrugLower": 0.45, "mouthPressLeft": 0.2},
+  "plead": {"browInnerUp": 0.95, "browOuterUpLeft": 0.2, "eyeWideLeft": 0.3, "eyeWideRight": 0.24, "jawOpen": 0.16, "mouthFrownLeft": 0.38, "mouthFrownRight": 0.3, "mouthLowerDownLeft": 0.22},
+  "anger": {"browDownLeft": 1.0, "browDownRight": 0.88, "eyeSquintLeft": 0.45, "eyeSquintRight": 0.38, "noseSneerLeft": 0.55, "noseSneerRight": 0.42, "mouthPressLeft": 0.5, "mouthPressRight": 0.5, "mouthFrownLeft": 0.3, "jawForward": 0.2},
+  "shout": {"jawOpen": 0.85, "mouthStretchLeft": 0.5, "mouthStretchRight": 0.42, "mouthUpperUpLeft": 0.55, "mouthUpperUpRight": 0.48, "mouthLowerDownLeft": 0.6, "mouthLowerDownRight": 0.6, "browDownLeft": 0.8, "browDownRight": 0.7, "noseSneerLeft": 0.6, "noseSneerRight": 0.52, "eyeSquintLeft": 0.3, "eyeSquintRight": 0.3, "cheekSquintLeft": 0.4, "cheekSquintRight": 0.36},
+  "effort": {"browDownLeft": 0.6, "browDownRight": 0.52, "eyeSquintLeft": 0.5, "eyeSquintRight": 0.56, "mouthPressLeft": 0.7, "mouthPressRight": 0.62, "mouthStretchLeft": 0.2, "noseSneerLeft": 0.3, "noseSneerRight": 0.22},
+  "focus": {"browDownLeft": 0.38, "browDownRight": 0.3, "browInnerUp": 0.15, "eyeSquintLeft": 0.3, "eyeSquintRight": 0.36, "mouthPressLeft": 0.2, "mouthRollLower": 0.2},
+  "hope": {"browInnerUp": 0.5, "browOuterUpLeft": 0.38, "browOuterUpRight": 0.28, "eyeWideLeft": 0.35, "eyeWideRight": 0.35, "jawOpen": 0.07, "mouthSmileLeft": 0.16, "mouthSmileRight": 0.1},
+  "tender": {"mouthSmileLeft": 0.5, "mouthSmileRight": 0.4, "cheekSquintLeft": 0.36, "cheekSquintRight": 0.3, "eyeSquintLeft": 0.2, "eyeSquintRight": 0.2, "browInnerUp": 0.2},
+  "scorn": {"browDownLeft": 0.32, "browOuterUpRight": 0.55, "eyeSquintLeft": 0.32, "eyeSquintRight": 0.2, "mouthFrownRight": 0.42, "noseSneerRight": 0.36, "mouthPressLeft": 0.4, "mouthDimpleLeft": 0.4},
+  "doubt": {"browDownLeft": 0.42, "browOuterUpRight": 0.62, "browInnerUp": 0.2, "mouthLeft": 0.3, "mouthPressRight": 0.3, "eyeSquintLeft": 0.3},
+  "fear": {"browInnerUp": 0.85, "browOuterUpLeft": 0.6, "browOuterUpRight": 0.55, "eyeWideLeft": 0.8, "eyeWideRight": 0.8, "jawOpen": 0.2, "mouthStretchLeft": 0.42, "mouthStretchRight": 0.36}
+ },
  "looks": {
   "pencil": {
    "style": "pencil",
@@ -114,7 +128,14 @@
     "wood": 0.14,
     "clay": 0.1,
     "painted": 0.055,
-    "leaf": 0.1
+    "leaf": 0.1,
+    "skin": 0.075,
+    "face": 0.05,
+    "lips": 0.04,
+    "linen": 0.07,
+    "sash": 0.055,
+    "cloth_a": 0.055,
+    "cloth_b": 0.055
    },
    "gloss": {
     "metal": 0.8,
@@ -340,29 +361,27 @@
    "type": "hood",
    "mat": "hair",
    "belt": "hair",
-   "strands": 0.004,
-   "count": 44,
+   "locks": 54,
    "front": 0.012,
    "side": -0.06,
    "back": -0.11,
    "band": 0,
-   "ease": 0.016,
+   "ease": 0.012,
    "flare": 1.0,
-   "thick": 0.012
+   "thick": 0.004
   },
   "wig_long": {
    "type": "hood",
    "mat": "hair",
    "belt": "hair",
-   "strands": 0.005,
-   "count": 46,
+   "locks": 60,
    "front": 0.012,
    "side": -0.17,
    "back": -0.215,
    "band": 0,
-   "ease": 0.018,
+   "ease": 0.013,
    "flare": 1.6,
-   "thick": 0.014
+   "thick": 0.004
   },
   "sash_ends": {
    "type": "tails",

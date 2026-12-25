@@ -4,6 +4,7 @@
   python tools/tests.py                    the quick set: a few seconds, nothing heavy on the computer
   python tools/tests.py checker            the quick set and the checker's tests (about twenty seconds)
   python tools/tests.py checker film       ... and the long-film tests (about a minute)
+  python tools/tests.py stand              the quick set and the painted shots: stand.py and cut.py (about ten seconds)
   python tools/tests.py --full             everything, also the real figures drawn in Blender (minutes, and it uses the graphics card)
 
 Run the group of what you changed, and --full once before a push. The groups are below. A test file that no group
@@ -17,6 +18,7 @@ GROUPS = {
     "quick": ["test_jobs", "test_mend", "test_plates", "test_studio.Recipes", "test_studio.Walking", "test_studio.Body", "test_studio.Drawing"],
     "checker": ["test_batata"],                                      # batata.py, the templates and the release rules
     "film": ["test_film"],                                           # film.py: long films and their chapters
+    "stand": ["test_stand", "test_cut"],                             # stand.py and cut.py: painted shots, their poses and the pictures between them
     "figures": ["test_studio.RealFigure"],                           # rig.py and ink.py on real bodies. Starts Blender
 }
 

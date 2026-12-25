@@ -2,14 +2,16 @@
 
 ## The order of work
 
-1. **Three moving tests:** the first 30 seconds, the hardest acted moment and the last minute. Show each to a fresh context and write what it saw in the film's `proofs`.
-2. **One chapter at a time.** Render it, then run `sheets` and `review` on its folder. A chapter that passes stays passed until its own file changes.
-3. **`frames FOLDER`** writes the subtitles, the chapter list and the film's timeline.
-4. **`join FOLDER OUT.mp4`** puts the chapters together. It copies the pictures untouched and cuts each chapter's sound to its exact number of frames, so nothing drifts.
-5. **`sheets` and `review` on the joined film.** A fresh context watches all of it with [cold-reader.md](../skills/cold-reader.md).
-6. **Fix one chapter,** render only that one, join again and review the whole again.
+`FOLDER` here means the folder with `film.json`. Check the [wide stand requirement](picture.md#the-frame) first. The timeline, join and review tools work on records or existing chapter files. If the stand can't make the wide pictures, leave the missing work open.
 
-Render every chapter with the same size, frame rate, codec and colour tags, or they won't join. Record every chapter's voice in the same session with the same settings. Fade each chapter's room sound out over its last half second. The checker wants the chapters within 1.5 LU of each other.
+1. **Time the chapters.** Use `words FOLDER/c1 ALIGN.json` and the corresponding recording for each chapter. Run `frames FOLDER` for all chapter timelines, the film's timeline, `captions.srt` and `chapters.txt`. Regenerate them after timing or title changes. Check the chapter starts against the real cut.
+2. **Make three moving tests with sound** for the whole film: the first 30 seconds, the hardest acted moment and the last minute. Give each to a different fresh [cold reader](../skills/cold-reader.md). Keep what each saw and heard in `film.json` under `proofs.opening`, `proofs.hardest` and `proofs.ending`. Keep board readings with their chapters.
+3. **Review each finished chapter.** Put its numbered file in the chapter folder and set `chapter.json`'s `candidate`. Run `sheets FOLDER/c1 VIDEO` and `review FOLDER/c1 VIDEO` with the actual video path from the workspace root. A fresh reader does the [seven passes](../stages/review-and-learning.md#review-the-whole-film), with no `cold_read` on this card. Check the corresponding subtitles. Clear blockers and check the rights and contacts before joining.
+4. **`join FOLDER OUT.mp4`** takes the chapter candidates in order, copies the video and pads or trims each audio track to the chapter duration before joining the sound. Use a new numbered output path inside the film folder. Set `film.json`'s `candidate` to its filename. Verify the total frame count and the joins.
+5. **Run `sheets FOLDER VIDEO` and `review FOLDER VIDEO` on the joined film.** The sheets sample the first 30 seconds, the film at ten-second intervals, the joins and the last frames. A new reader who hasn't seen any chapter plays the whole film without stopping, then fills in the card below. Keep the original replies private.
+6. **After a repair**, repeat any affected painting reviews and tests, render and review the affected chapters, then join and review the whole again. A shared change can affect several chapters. Keep all finished versions, with their cards. Run `check FOLDER --to cut` and `next FOLDER`.
+
+Use 1920 × 1080, 24 fps, H.264, `yuv420p`, BT.709 and 48 kHz audio for every chapter. Record Charon in Egyptian Arabic in one session with the same settings. No music. Fade each chapter's room sound out over its last half second. Aim for −14 LUFS in every chapter and in the joined film (±1 LU, peak at or below −1 dBTP). Keep the loudest and quietest chapters within 1.5 LU of each other.
 
 ## What the reader answers about the whole film
 
@@ -32,17 +34,19 @@ Render every chapter with the same size, frame rate, codec and colour tags, or t
 | `claims` | Every document, date and name against its source |
 | `ending` | Does it answer the promise made by 0:30? Are the story's last words his? |
 
-## Publish
+Use a distinct observation for every field and a time or frame for every pass. Say exactly what you could play or hear. Sheets and measurements alone leave pace, sound and uninterrupted viewing open. Get those checks from someone able to make them. Record blocking issues and verify each fix on the new file.
 
-- **YouTube first.** Upload the reviewed file, set the three pairs from `package.tests` as an A/B test (it runs in Studio on a computer), and add `captions.srt` as Arabic subtitles.
-- **Paste `chapters.txt` at the end of the description.** The times jump inside our own film and lead nowhere else.
-- **Ads.** From eight minutes YouTube allows ads inside the film, once the channel earns. Put them at the end of the chapters named in `ad_breaks`, just after a question opens. Never inside a scene.
-- **Facebook** takes a film of any length as a reel. Post the version that `facebook FOLDER OUT.mp4` makes, which ends before the like line, with `captions-facebook.srt` and the AI label on.
-- **Reels around it.** In the week after, make one or two new reels from chapters that can stand on their own, each with its own ending. Say in words that the whole story is on the channel.
+## Release and HOLD
+
+- Follow [release](../stages/release.md), including **AI disclosure on every destination**, sources in words, no public links and no platform music. Run `check FOLDER --to release` and `next FOLDER`. Stop at HOLD for the owner's explicit permission for this version and destinations. The reel's approval covers none of this.
+- **YouTube first, if authorized.** Use the reviewed joined master and `captions.srt` as Arabic subtitles. Check `chapters.txt` for spoilers and timing; use plain timestamps and titles in the description. No URLs, including links to our own videos.
+- **Facebook and Instagram, when planned.** Verify that the destination accepts this format and length. Use `facebook FOLDER OUT.mp4` on the film folder to remove the last chapter's entire like shot. Check the shorter file and `captions-facebook.srt` before release.
+- **Tests and ads.** Verify the controls and eligibility on the account. A live test using `package.tests` or a change to ads needs explicit permission. Plan any `ad_breaks` only at the end of middle chapters, just after a question opens. Never inside a scene.
+- **Reels around it.** In the week after, consider one or two new reels from chapters that can stand on their own. Each needs its own record, tall paintings, ending, checks and permission. Say in words where the whole story is.
 
 ## Read the numbers
 
-Look after 7 days and again after 28.
+Log the actual release. Look after 7 days and again after 28. Leave unavailable numbers blank.
 
 | Number | Bar for the first film | If it's lower |
 |---|---|---|
@@ -50,6 +54,6 @@ Look after 7 days and again after 28.
 | Average watched | 3 minutes, or 30 percent | Find the chapter where the line falls. Shorten it, or open its question earlier |
 | Comments that ask something new | Three | The film explained itself. Leave something for them to argue about |
 
-The first two bars come from what vidIQ publishes about long videos. They're a starting point. After three films, use our own average.
+These are working targets for the first film. After three films, use our own average at the same age on the same platform.
 
 One film under the bar means change the format: shorter chapters, an earlier reversal. Two in a row means stop, and go back to reels until one of them earns another try.

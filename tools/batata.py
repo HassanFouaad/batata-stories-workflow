@@ -23,7 +23,7 @@ from pathlib import Path
 STAGES = ["pick", "story", "voice", "board", "draw", "cut", "release"]
 GUIDE = {"pick": "stages/pick-and-package.md", "story": "stages/story.md", "voice": "stages/voice-and-captions.md",
          "board": "direction/directing.md, direction/performance.md, direction/identity.md and the guide for this treatment",
-         "draw": "direction/drawing.md and direction/motion.md",
+         "draw": "direction/painting.md and direction/motion.md",
          "cut": "stages/review-and-learning.md", "release": "stages/release.md"}
 PATTERN = {"shape": "mistake strange-request knew-all-along came-back long-promise wrong-name small-thing two-versions perfect-plan closing-in deadline".split(),
            "opening": "act object line place sound".split(),
@@ -492,6 +492,71 @@ def cast_code(people, ids):
 def takes_code(ep, folder):
     return hashlib.sha256("".join(sha(path) for _, path, take in drawn(ep, folder) if take).encode()).hexdigest()
 
+MOVES = "go bob sway breathe stir".split()
+
+def merge(a, b):
+    """b laid over a, key by key."""
+    if not (isinstance(a, dict) and isinstance(b, dict)): return b
+    return {k: merge(a[k], b[k]) if k in a and k in b else b.get(k, a.get(k)) for k in {**a, **b}}
+
+def painted(folder):
+    """What the camera stand does with each shot of a painted film: stand.json laid over the look it names, and every shot laid
+    over «all». None for a film that was drawn pose by pose instead: it has takes and no painted shot."""
+    path = folder / "stand.json"; spec = load(path) if path.is_file() else {}
+    if (folder / "takes").is_dir() and not any(s.get("plates") for s in spec.get("shots", {}).values()): return None
+    looks = Path(__file__).resolve().parents[1] / "library" / "looks.json"
+    if spec.get("look") and looks.is_file(): spec = merge(load(looks).get(spec["look"], {}).get("stand", {}), spec)
+    return {n: merge(spec.get("all", {}), s) for n, s in spec.get("shots", {}).items()}
+
+def moving(q):
+    """What moves in a painted shot besides the camera, by name. A painted figure that moves by itself or changes its pose is
+    written «figure: …». Those count most: fire and dust alone don't make a person live. A fire is one thing and the light it
+    throws on the picture another, however many flames, embers and wisps of smoke it has. stand.py alive prints this list."""
+    out = set()
+    for p in q.get("plates", []):
+        if "file" in p and any(k in p for k in (*MOVES, "when", "until", "f")): out.add("figure: " + (p.get("part") or re.sub(r"-[a-z0-9]$", "", Path(p["file"]).stem)))
+        if "fire" in p: out |= {"fire", "firelight"}
+        if "lamp" in p: out |= {"lamp", "lamplight"}
+        out |= {p[k].get("kind", k) if k == "flying" else k for k in ("mist", "beam", "dust", "flying", "flame", "lit") if k in p}
+        if isinstance(p.get("glow"), dict) and p["glow"].get("flicker"): out.add("glow")
+    return sorted(out | {k for k in ("mist", "beams", "flying", "flames", "dust") if q.get(k)} | ({"glow"} if any(g.get("flicker") for g in q.get("glows", [])) else set()))
+
+def paintings(ep, folder, shots):
+    """Every picture the camera stand shows, in a fixed order: the paintings and layers of every shot, and the pictures drawn between two of their poses."""
+    used = {p["file"] for s in ep["shots"] for p in shots.get(s["id"], {}).get("plates", []) if "file" in p}; stems = {Path(f).stem for f in used}
+    return sorted(used | {f.relative_to(folder).as_posix() for f in (folder / "art" / "layers" / "between").glob("*.png") if set(f.stem.split("~")[:2]) <= stems})
+
+def paintings_code(ep, folder, shots):
+    """A fingerprint of those pictures, so a new painting needs new eyes."""
+    return hashlib.sha256("".join(f + (sha(folder / f) if (folder / f).is_file() else "") for f in paintings(ep, folder, shots)).encode()).hexdigest()
+
+def check_painted(ep, r, folder, shots):
+    """A painted film: every picture planned before it was painted, every shot with its paintings as they arrived, and something alive in each."""
+    plan, fps, f = folder / "pictures.json", ep["fps"], rules(ep); rows = load(plan).get("pictures", []) if plan.is_file() else []
+    names = [x.get("name") for x in rows]; planned = {n for x in rows for n in ([x["shot"]] if isinstance(x.get("shot"), str) else x.get("shot") or [])}
+    if not rows: r.fail("D2", "there's no picture plan yet. Write pictures.json first: every picture the film needs, before any is painted")
+    for x in rows:
+        if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", x.get("name") or "") or names.count(x.get("name")) > 1: r.fail("D2", f"picture «{x.get('name')}»: a name is small letters, digits and hyphens, and no two pictures share one")
+        if len(x.get("ask") or "") < 60: r.fail("D2", f"picture {x.get('name')}: write what the painter is asked for, in full")
+    if len(ep.get("proofs", {}).get("animatic") or "") < 20: r.fail("D2", "proofs.animatic: write what a fresh reader understood from the paintings alone, in order, before anything moved")
+    if empty(ep.get("animatic")) or not (folder / ep["animatic"]).is_file(): r.fail("D2", "there's no board of the paintings yet. Run: stand.py board")
+    for s in timeline(ep)["shots"]:
+        sid, q = s["id"], shots.get(s["id"], {}); layers = [p for p in q.get("plates", []) if "file" in p]
+        if rows and sid not in planned: r.fail("D2", f"{sid}: no picture is planned for this shot")
+        if not layers: r.fail("D3", f"{sid} has no painting yet. Paint it, bring it in with inbox.py take, and give the shot its plates in stand.json"); continue
+        for name in dict.fromkeys(p["file"] for p in layers):
+            pic = folder / name; note = pic.with_suffix(".json")
+            if not pic.is_file(): r.fail("D3", f"{sid}: {name} is missing")
+            elif name.startswith("art/plates/") and (not note.is_file() or load(note).get("sha256") != sha(pic)): r.fail("D3", f"{sid}: {name} has no note of where it came from, or was changed after it arrived. Bring a painting in with inbox.py take, and never touch it by hand")
+            elif name.startswith("art/plates/") and rows and pic.stem not in names: r.fail("D2", f"{sid}: {name} was painted without being planned. Add it to pictures.json")
+        lives, parts = moving(q), [p["part"] for p in layers if p.get("part")]
+        if len(lives) < 3: r.fail("D4", f"{sid}: {len(lives)} things move besides the camera ({', '.join(lives) or 'nothing'}). Three is the least: a still picture isn't a shot")
+        if s.get("who") and not any(x.startswith("figure: ") for x in lives): r.fail("D4", f"{sid}: {s['who']} is in it and no part of them moves. Give the figure a second pose, or stir a part of the painting")
+        acted = len(set(parts)) < len(parts) or any("go" in p or any("go" in x for x in p.get("stir", [])) for p in layers)
+        if s.get("who") and empty(s.get("hold")) and (s["to"] - s["from"]) / fps > f["pose"] and not acted:
+            r.fail("D5", f"{sid}: the board takes {s['who']} from «{s.get('pose_from')}» to «{s.get('pose_to')}», and the stand shows one pose. Paint the second pose, or move a part of the painting once (stir with go)")
+    return paintings_code(ep, folder, shots), [s["id"] for s in ep["shots"] if s.get("who")]
+
 def check_draw(ep, r, folder):
     """People who look like themselves, bodies that hold together, and somebody else's eyes on every hand."""
     if empty(ep.get("cast")): r.fail("D0", "cast is empty. Describe the people first, or say in exceptions why nobody appears"); return
@@ -502,6 +567,8 @@ def check_draw(ep, r, folder):
         if not any(not empty(x.get("ref")) for x in c.get("refs", [])): r.fail("D1", f"cast {c.get('id')} has no reference. Look at something real before you draw")
     for a, b in itertools.combinations(people, 2):
         if alike(a, b) > .7: r.fail("D1", f"{a['id']} and {b['id']} would look like brothers. Change age, weight, nose, jaw or hair")
+    shots = painted(folder)
+    if shots is not None: code, hands = check_painted(ep, r, folder, shots); return check_card(r, folder, code, hands, "stand.py card")
     if len(ep.get("proofs", {}).get("animatic") or "") < 20: r.fail("D2", "proofs.animatic: write what a fresh reader understood from the grey version, before any finished drawing")
     if empty(ep.get("animatic")) or not (folder / ep["animatic"]).is_file(): r.fail("D2", "there's no animatic yet. Run: studio.py rough")
     for s, path, take in drawn(ep, folder):
@@ -515,8 +582,12 @@ def check_draw(ep, r, folder):
         if recipe.is_file() and empty(s.get("hold")) and (s["to"] - s["from"]) / ep["fps"] > 1.2:
             for p in load(recipe).get("people", []):
                 if "walk" not in p and len(p.get("keys", [])) < 3: r.fail("D5", f"{sid}: {p['who']} has {len(p.get('keys', []))} poses. A move needs three at least: before, the change, after")
-    card = folder / f"drawings-{takes_code(ep, folder)[:12]}.json"
-    if not card.exists(): r.fail("D6", "nobody has looked at these exact drawings. Run: studio.py card, then use skills/drawing-critic.md"); return
+    check_card(r, folder, takes_code(ep, folder), [s["id"] for s, _, take in drawn(ep, folder) if take], "studio.py card")
+
+def check_card(r, folder, code, hands, opened_by):
+    """The critic's card for these exact drawings: every pass written, every hand counted, nothing left open."""
+    card = folder / f"drawings-{code[:12]}.json"
+    if not card.exists(): r.fail("D6", f"nobody has looked at these exact drawings. Run: {opened_by}, then use skills/drawing-critic.md"); return
     rev, seen = load(card), {}
     if empty(rev.get("reviewer")) or rev.get("fresh_context") is not True: r.fail("D6", "name the reviewer, and use one who didn't make the drawings")
     for key in DRAWN:
@@ -525,8 +596,8 @@ def check_draw(ep, r, folder):
         elif norm(note) in seen: r.fail("D6", f"drawing review {key} repeats {seen[norm(note)]} word for word")
         seen.setdefault(norm(note), key)
     counted = {str(h.get("shot")) for h in rev.get("hands", []) if h.get("fingers") in range(6) and not empty(h.get("reads"))}
-    for s, _, take in drawn(ep, folder):
-        if take and s["id"] not in counted: r.fail("D6", f"{s['id']}: nobody counted the fingers and said what the hands are doing")
+    for sid in hands:
+        if sid not in counted: r.fail("D6", f"{sid}: nobody counted the fingers and said what the hands are doing")
     for issue in rev.get("issues", []):
         if issue.get("severity") == "block" and empty(issue.get("fixed_in")): r.fail("D6", f"open problem at {issue.get('at')}: {issue.get('problem')}")
 

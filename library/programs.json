@@ -22,5 +22,57 @@
   "sha256": {"win32": "abc02804e17982a3be33675e4d471e91ea374e65b70167abc09e31acb412802d"},
   "most_mb": 300,
   "program": "realesrgan-ncnn-vulkan"
+ },
+ "sdcpp": {
+  "what": "Runs free picture models on this computer's own graphics card, for easel.py. stable-diffusion.cpp with CUDA. MIT licence.",
+  "from": "https://github.com/leejet/stable-diffusion.cpp",
+  "github": {
+   "repo": "leejet/stable-diffusion.cpp",
+   "tag": "master-1307-0a45f1e",
+   "win32": ["bin-win-cuda12-x64\\.zip$", "^cudart-sd-bin-win-cu12-x64\\.zip$"],
+   "linux": ["bin-Linux-Ubuntu-[0-9.]+-x86_64-vulkan\\.zip$"],
+   "darwin": ["bin-Darwin-macOS-[0-9.]+-arm64\\.zip$"]
+  },
+  "most_mb": 1500,
+  "program": "sd-cli"
+ },
+ "klein": {
+  "what": "The painter itself, for easel.py: FLUX.2 Klein 4B, the same model as at Cloudflare, made small enough for a 6 GB graphics card, with the model that reads its words and the one that decodes its pictures. All Apache 2.0.",
+  "from": "https://huggingface.co/unsloth/FLUX.2-klein-4B-GGUF",
+  "files": [
+   {"url": "https://huggingface.co/unsloth/FLUX.2-klein-4B-GGUF/resolve/main/flux-2-klein-4b-Q5_K_M.gguf"},
+   {"url": "https://huggingface.co/unsloth/Qwen3-4B-GGUF/resolve/main/Qwen3-4B-Q4_K_M.gguf"},
+   {"url": "https://huggingface.co/Comfy-Org/vae-text-encorder-for-flux-klein-4b/resolve/main/split_files/vae/flux2-vae.safetensors"}
+  ],
+  "most_mb": 3600,
+  "needs_mb": 9000,
+  "program": "flux-2-klein-4b-Q5_K_M.gguf"
+ },
+ "face_units": {
+  "what": "Fifty-odd small face movements for the human generator, in the style of ARKit: each brow, lid, cheek and corner of the mouth by itself. For acting. In the CC0 section of the MakeHuman community's list.",
+  "from": "https://static.makehumancommunity.org/assets/assetpacks/faceunits01.html",
+  "url": "https://files.makehumancommunity.org/functional/faceunits01.zip",
+  "sha256": {"any": "d113107bd7eb59f3af4df6fc0ec29bfcc593f496d0b336aec14f086a80ce7146"},
+  "most_mb": 5,
+  "into": "mpfb",
+  "program": "packs/faceunits01.json"
+ },
+ "hands": {
+  "what": "Better hands for the human generator: knuckles and the two muscles of the palm. CC0.",
+  "from": "https://static.makehumancommunity.org/assets/assetpacks/hands01.html",
+  "url": "https://files.makehumancommunity.org/asset_packs/hands01/hands01_cc0.zip",
+  "sha256": {"any": "b874210dc3a9a179b73a3dd04976bc27521f47f985d106ce46fb45a480ee1701"},
+  "most_mb": 5,
+  "into": "mpfb",
+  "program": "packs/hands01.json"
+ },
+ "skins_men": {
+  "what": "Photographed men's skins for the human generator. The painter takes only the small things from them: pores, veins, creases. CC0.",
+  "from": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html",
+  "url": "https://files.makehumancommunity.org/asset_packs/skins02/skins02_cc0.zip",
+  "sha256": {"any": "1613f1ef3afca53094511d26620ed7cf1d2dedc29ed3d384d60bdebe250698ae"},
+  "most_mb": 120,
+  "into": "mpfb",
+  "program": "skins/mindfront_skin_male_african_middleage"
  }
 }

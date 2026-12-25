@@ -1,0 +1,180 @@
+{
+ "dark-novel": {
+  "name": "Dark graphic novel",
+  "use": "The main look. Crime stories and ancient Egypt, and any story told at night.",
+  "paint": "a dark graphic-novel painting: semi-realistic figures with strong anatomy and real, intelligent faces; rough dry-brush texture; bold black ink brushwork in the deepest shadows; a hard cold rim of moonlight on heads and shoulders; hot amber light from one fire or lamp on faces and chests; a cold, desaturated blue-grey palette where only the fire and one small accent are in strong colour. Every body has a clear lit side, a dark side and a shadow on the ground. Skin shows sweat, dust and lines, hair shows strands, hands are correct with five fingers",
+  "frame": "Vertical 9:16. All four edges and corners of the picture fall away into solid black ink with rough black brush marks: black, never white paper. Fills the whole frame, unsigned, no lettering",
+  "example": "gate-a",
+  "stand": {
+   "captions": {"band": {"dark": 0.62}},
+   "all": {
+    "behind": "#030408", "hand": 1.0, "parallax": 0.9,
+    "grade": {"ink": 1.0, "saturation": 0.98, "contrast": 1.08, "vignette": 0.36, "grain": 2.6, "lift": "#04060C"},
+    "dust": {"count": 60, "power": 0.34, "colour": "#FFD9A0"}
+   }
+  }
+ },
+ "science-page": {
+  "name": "Science page",
+  "use": "«Did you know» and «what happens if» stories: the body, food, sleep, dirt, any question a round close-up answers better than a face does.",
+  "paint": "a page from a modern illustrated science book: bold clean ink outlines of uneven width, flat warm colours with soft halftone dots in the shadows, on a warm cream page. One real person with true proportions, a readable, slightly exaggerated face and correct hands with five fingers stands large on the page. Beside his head and above his shoulders, all in the upper half of the picture, two or three round inset circles with a double outline show the same thing very close: skin, hair, a germ, a drop. Thin curved lines and small arrows lead from the body to each circle. One amber lamp lights him from one side, so he still has a lit side, a dark side and a shadow on the page. Amber, cream, ink black and one red accent",
+  "frame": "Vertical 9:16. The cream page fills the picture to all four edges: no torn paper, no border, no frame. No words, no letters, no numbers and no labels anywhere. Unsigned",
+  "example": "look-science",
+  "stand": {
+   "captions": {"band": {"dark": 0.92, "from": 0.51, "soft": 0.03, "rough": 0.04}},
+   "all": {
+    "behind": "#E9DCC3", "hand": 0.7, "parallax": 0.9,
+    "grade": {"ink": 0, "bloom": 0.05, "bloom_at": 240, "saturation": 1.0, "contrast": 1.03, "vignette": 0.12, "grain": 1.4, "lift": "#0B0A0C"}
+   }
+  }
+ },
+ "ink-comic": {
+  "name": "Inked comic",
+  "use": "Clever plans, thefts, escapes, tricks and arguments: stories that run on what people do, with a smile in them.",
+  "paint": "a classic inked adventure comic: confident black brush outlines that swell and taper, solid black shadows, flat colour with halftone dots, clear staging you understand in half a second. Real anatomy, lively readable faces, correct hands with five fingers. The night is flat teal and navy, the ground and every lit side is warm amber from one fire or lamp, one small red accent. Every figure has a black shadow side and throws a shadow on the ground",
+  "frame": "Vertical 9:16. The drawing fills the whole picture to all four edges, with no margin, no panel border and no white paper. No speech balloons, no lettering, unsigned",
+  "example": "look-ink",
+  "stand": {
+   "captions": {"band": {"dark": 0.62}},
+   "all": {
+    "behind": "#0A1418", "hand": 0.8, "parallax": 0.9,
+    "grade": {"ink": 1.0, "bloom": 0.12, "bloom_at": 220, "saturation": 1.0, "contrast": 1.04, "vignette": 0.24, "grain": 1.6, "lift": "#05080C"},
+    "dust": {"count": 40, "power": 0.3, "colour": "#FFD9A0"}
+   }
+  }
+ },
+ "engraving": {
+  "name": "Old engraving",
+  "use": "True events of the last three centuries that a newspaper or a travel book of the time would have shown: trials, shipwrecks, inventions, epidemics, great frauds.",
+  "paint": "a nineteenth-century steel engraving from an illustrated newspaper: every tone built from fine curved cross-hatched lines that follow the form of the body, crisp faces with character, correct anatomy and hands with five fingers, deep hatched shadows on one side of every figure and on the ground. Sepia-grey ink on warm tan paper. Only two things have colour, laid on by hand in thin washes: the amber of the fire or lamp with its glow on the nearest faces, and one small red accent",
+  "frame": "Vertical 9:16. The engraving fills the picture to all four edges, the hatching getting darker towards the borders. No white margin, no caption, no lettering, unsigned",
+  "example": "look-engraving",
+  "stand": {
+   "captions": {"band": {"dark": 0.62}},
+   "all": {
+    "behind": "#2A231A", "hand": 0.8, "parallax": 0.9,
+    "grade": {"ink": 0.9, "bloom": 0.1, "bloom_at": 215, "saturation": 1.0, "contrast": 1.05, "vignette": 0.3, "grain": 1.8, "lift": "#0A0806"},
+    "dust": {"count": 40, "power": 0.26, "colour": "#FFD9A0"}
+   }
+  }
+ },
+ "noir": {
+  "name": "Black and white noir",
+  "use": "Interrogations, betrayals, a detective closing in, a liar about to be caught: stories where what is hidden matters most.",
+  "paint": "a black-and-white film-noir ink illustration: pure black brush ink and white with a few grey washes, extreme light and dark, hard-edged shadows that swallow half of every figure, faces lit from one side only with real, intelligent expressions, long shadows across the ground, a thin white rim of light on heads and shoulders. Correct anatomy, hands with five fingers. The only colour in the whole picture is the amber of the lamp or fire with its glow on the nearest faces, and one small red accent. Tense, silent, cinematic",
+  "frame": "Vertical 9:16. The edges and corners of the picture fall away into solid black ink: black, never white paper. Fills the whole frame, unsigned, no lettering",
+  "example": "look-noir",
+  "stand": {
+   "captions": {"band": {"dark": 0.62}},
+   "all": {
+    "behind": "#040404", "hand": 1.0, "parallax": 0.9,
+    "grade": {"ink": 1.0, "bloom": 0.22, "bloom_at": 190, "saturation": 1.0, "contrast": 1.08, "vignette": 0.36, "grain": 3.4, "lift": "#060607"},
+    "dust": {"count": 50, "power": 0.3, "colour": "#E8E4DC"}
+   }
+  }
+ },
+ "woodcut": {
+  "name": "Woodcut",
+  "use": "Folk tales that turned out to be true, legends, curses, village stories and old punishments: anything that wants to feel carved and told a thousand times.",
+  "paint": "a hand-cut woodblock print: bold carved black lines of uneven width, parallel gouge marks for shading, large flat areas of solid black, visible wood grain in the printed areas, slightly off-register colour blocks in only three inks: deep indigo for the night, warm amber for the firelight and one red accent. Strong, simple, graphic shapes, true proportions, faces cut in a few sure lines, correct hands with five fingers",
+  "frame": "Vertical 9:16. The print fills the picture to all four edges and the edges are solid black ink: no paper margin, no white corners. No lettering, unsigned",
+  "example": "look-woodcut",
+  "stand": {
+   "captions": {"band": {"dark": 0.62}},
+   "all": {
+    "behind": "#07060A", "hand": 0.8, "parallax": 0.9,
+    "grade": {"ink": 0.8, "bloom": 0.14, "bloom_at": 205, "saturation": 1.0, "contrast": 1.05, "vignette": 0.3, "grain": 2.0, "lift": "#060509"},
+    "dust": {"count": 40, "power": 0.28, "colour": "#FFD9A0"}
+   }
+  }
+ },
+ "pencil": {
+  "name": "Pencil on paper",
+  "use": "Quiet, tender or funny stories about one or two people, and childhood and memory: when a face matters more than the place.",
+  "paint": "a finished graphite pencil drawing on pale paper: soft hatching that follows the form, dark confident pencil in the deepest shadows, faces with real feeling, hair in strands, correct hands with five fingers. A thin blue-grey wash for the sky or the far wall. Warm amber watercolour only where the lamp or the fire reaches, on the nearest faces and hands, and one small red accent. Every figure has a lit side, a hatched dark side and a shadow on the ground",
+  "frame": "Vertical 9:16. The pale paper fills the picture to all four edges, with no torn corners, no desk, no pencil and no frame round it. No lettering, unsigned",
+  "example": "look-pencil",
+  "stand": {
+   "captions": {"band": {"dark": 0.92, "from": 0.51, "soft": 0.03, "rough": 0.04}},
+   "all": {
+    "behind": "#D8CFBE", "hand": 0.7, "parallax": 0.9,
+    "grade": {"ink": 0, "bloom": 0.05, "bloom_at": 235, "saturation": 1.02, "contrast": 1.04, "vignette": 0.16, "grain": 1.6, "lift": "#0B0B0E"}
+   }
+  }
+ },
+ "oil": {
+  "name": "Dark oil painting",
+  "use": "Kings, tombs, religion, war, love and grief: big, slow stories that want weight.",
+  "paint": "a dark oil painting in the manner of the old masters: thick visible brushstrokes, one warm light out of deep brown darkness, faces and hands modelled in soft gold, everything else sinking into shadow. Real, intelligent faces with lines and pores, strong anatomy, correct hands with five fingers, cloth with weight and folds. The dark is brown and black with a little deep blue where the night comes in. One small red accent",
+  "frame": "Vertical 9:16. The painting fills the picture to all four edges and every edge sinks into near-black shadow: no frame, no bare canvas, no white corners. Unsigned, no lettering",
+  "example": "look-oil",
+  "stand": {
+   "captions": {"band": {"dark": 0.62}},
+   "all": {
+    "behind": "#070504", "hand": 0.9, "parallax": 0.9,
+    "grade": {"ink": 0.8, "bloom": 0.28, "bloom_at": 172, "saturation": 1.0, "contrast": 1.06, "vignette": 0.36, "grain": 1.8, "lift": "#080605"},
+    "dust": {"count": 60, "power": 0.34, "colour": "#FFD9A0"}
+   }
+  }
+ },
+ "flat-poster": {
+  "name": "Flat poster",
+  "use": "Big simple ideas, money, travel, city stories and quick lists of facts: when one shape has to be read in half a second.",
+  "paint": "a flat graphic poster: large simple shapes with no outlines, hard-edged shadows, a few flat colours only, teal and deep navy for the night against warm amber for the firelight, one small red accent. Figures simplified but with true proportions, a clear gesture, faces with eyes, brows and a mouth that show what each one feels, and correct hands with five fingers. One light from the side cuts every body into a lit half and a dark half, and throws a long hard shadow on the ground",
+  "frame": "Vertical 9:16. The flat colour fills the picture to all four edges, with no border and no paper. No lettering, unsigned",
+  "example": "look-flat",
+  "stand": {
+   "captions": {"band": {"dark": 0.62}},
+   "all": {
+    "behind": "#081018", "hand": 0.6, "parallax": 1.0,
+    "grade": {"ink": 0, "bloom": 0.16, "bloom_at": 200, "saturation": 1.0, "contrast": 1.03, "vignette": 0.24, "grain": 1.2, "lift": "#050A12"},
+    "dust": {"count": 40, "power": 0.3, "colour": "#FFD9A0"}
+   }
+  }
+ },
+ "paper-shadow": {
+  "name": "Paper shadow theatre",
+  "use": "Mysteries, disappearances, stories about somebody nobody can describe, and children in danger: a shape is enough, and nobody's face has to be shown.",
+  "paint": "a paper shadow theatre: figures and buildings as black cut-paper silhouettes in profile, with thin lit lines cut through them for the eye, the folds and the fingers. Behind them layers of torn, coloured paper from pale near the light to deep blue far away, each layer throwing a soft shadow on the next. One warm amber light glows from behind through the paper and through every cut-out. Clear outlines, true proportions, every gesture readable from the shape alone, five separate fingers on every open hand. One small red accent",
+  "frame": "Vertical 9:16. The paper layers fill the picture to all four edges and the outermost layer is near-black: no white corners, no stage frame. No lettering, unsigned",
+  "example": "look-shadow",
+  "stand": {
+   "captions": {"band": {"dark": 0.62}},
+   "all": {
+    "behind": "#050508", "hand": 0.7, "parallax": 1.1,
+    "grade": {"ink": 0.6, "bloom": 0.3, "bloom_at": 175, "saturation": 1.0, "contrast": 1.05, "vignette": 0.34, "grain": 2.0, "lift": "#050609"},
+    "dust": {"count": 50, "power": 0.34, "colour": "#FFD9A0"}
+   }
+  }
+ },
+ "tomb-wall": {
+  "name": "Egyptian tomb wall",
+  "use": "A myth, a dream or a list inside an ancient Egyptian story, and short «did you know» films about ancient Egypt. For a whole film about real people use dark-novel: figures in profile can't act with their faces.",
+  "paint": "an ancient Egyptian tomb painting on ochre plaster: flat mineral colours, red-brown skin, white linen, deep blue, black outlines, figures in strict profile with the shoulders to the front, a clear order of sizes, fine cracks and worn patches in the plaster, small five-pointed stars on the night sky, a striped coloured border along the sides. Correct hands with five fingers. The warm amber light of one oil lamp falls across the wall from one side and leaves the far side in shadow",
+  "frame": "Vertical 9:16. The plaster wall fills the picture to all four edges and the corners sink into shadow. No rows of picture signs, no lettering, unsigned",
+  "example": "look-tomb",
+  "stand": {
+   "captions": {"band": {"dark": 0.62}},
+   "all": {
+    "behind": "#241A10", "hand": 0.8, "parallax": 0.9,
+    "grade": {"ink": 0.5, "bloom": 0.08, "bloom_at": 220, "saturation": 1.0, "contrast": 1.05, "vignette": 0.36, "grain": 2.0, "lift": "#0B0805"},
+    "dust": {"count": 50, "power": 0.3, "colour": "#FFD9A0"}
+   }
+  }
+ },
+ "manuscript": {
+  "name": "Illuminated manuscript",
+  "use": "Stories of the medieval Arab and Islamic world: sultans, judges, travellers, markets and clever answers.",
+  "paint": "a medieval illuminated manuscript miniature in the Arabic and Persian tradition: flat opaque gouache colours, fine dark outlines, figures arranged in a tilted space without true perspective, a deep lapis-blue night sky with small gold stars, burnished gold leaf for the fire and its glow, delicate pattern on stones, cloth and carpets, one vermilion red accent, small flowers in the ground, aged burnished paper showing through the paint. Expressive hands with five fingers and faces that look at one another. Rich, jewel-like and precise",
+  "frame": "Vertical 9:16. The painted scene fills the picture to all four edges, with no page margin and no text panel. No lettering, unsigned",
+  "example": "look-manuscript",
+  "stand": {
+   "captions": {"band": {"dark": 0.62}},
+   "all": {
+    "behind": "#1A1410", "hand": 0.7, "parallax": 0.9,
+    "grade": {"ink": 0.4, "bloom": 0.12, "bloom_at": 215, "saturation": 1.0, "contrast": 1.03, "vignette": 0.26, "grain": 1.6, "lift": "#080709"},
+    "dust": {"count": 40, "power": 0.3, "colour": "#FFE2A8"}
+   }
+  }
+ }
+}

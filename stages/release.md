@@ -1,24 +1,37 @@
 # Release
 
-Platform rules on this page were checked on 23 December 2026. If that's more than 60 days ago, open the official pages again before you rely on it.
+These are Batata's release choices. Check current official guidance and the controls on the intended account before relying on a platform feature or policy. Don't promise distribution, eligibility or earnings.
 
 ## Before the button
 
-- **AI labels.** Decide for each platform and write why in `release`.
-  - YouTube asks for its altered-content label on realistic material and exempts work that's clearly animated. It also says the label alone doesn't limit a video's audience or its earnings, and that leaving it off again and again can cost a channel its place in the programme. When in doubt, switch it on.
-  - Facebook and Instagram ask for the AI label on realistic-sounding synthetic audio as well as realistic pictures. Our narrator is a realistic synthetic voice, so the answer there is `true`, and the checker accepts nothing else. Switch it on before you post. Since 2 December 2026 a post without it isn't recommended to people who don't follow the page, and a page that keeps doing it can lose recommendations altogether.
-  - TikTok asks for a label on realistic AI audio. Same answer.
-- **Facebook and Instagram get their own version.** Run `facebook FOLDER OUT.mp4`, with OUT inside the film's folder. It makes the same film without the like line and writes it into the record. Meta calls asking for likes engagement bait: Facebook shows those posts to fewer people and checks the sound as well, and Instagram doesn't recommend them. YouTube says in its rules that asking is fine, and TikTok's rule is aimed at tricks such as like-for-like, so those two get the full film. If the owner wants the line on Facebook too, add an exception for `L5` that says so.
-- **Sources.** Name them in plain words in `sources_in_words`. No links anywhere in public, including the comments.
-- **Permission.** `owner_permission` holds who said yes and when. Passing every check is not permission. At this point `next` names one source for the owner to open. The finished file picks it, so nobody can choose an easy one.
+- **Review the exact file.** Confirm `candidate`, the matching card, the real playback and listening checks, the rights and the resolved blockers. Keep the original replies private. If a check is missing, finish it before release.
+- **AI disclosure is on everywhere.** For every intended destination set its field to `true` and write `why` in that platform's row under `release`: `youtube.ai_use`, `facebook.ai_info`, `instagram.ai_info`, `tiktok.ai_label`. Include only planned destinations. Explain the synthetic Charon narration and any AI-painted pictures accurately. Check the actual switch on each destination before posting. If you can't confirm disclosure, leave that destination unpublished.
+- **Sources.** Name the sources in plain words in `release.sources_in_words`. For an explicitly opted-out [creator script](story.md#what-youre-allowed-to-say), describe what was supplied honestly. Never claim independent confirmation that didn't happen. No public links, including internal YouTube links, in the film, captions, copy or comments.
+
+## Two endings
+
+Keep the spoken like line in its own last shot on the reviewed master for YouTube and TikTok. For Facebook and Instagram, cut **that whole shot**. Set up their planned rows first, then run this from the workspace root, using the current record folder and an unused output name:
+
+```powershell
+$film = "stories/my-story/reel"
+.\Batata.ps1 facebook $film "$film/meta-01.mp4"
+.\Batata.ps1 check $film --to release
+.\Batata.ps1 next $film
+```
+
+`facebook` uses `candidate`, stops at the first frame of the like shot and fades the audio out. It records `file`, `sha256`, `made_from` and `frames` in each planned Facebook and Instagram row. With `captions.srt` present it also writes `captions-facebook.srt`. Check the shorter ending, sound and subtitle file: the answer and paper fold must survive, with no trace of the ask. Preserve each version and its subtitles. If the master changes, review the new master, then make and check a new shorter version.
+
+## HOLD
+
+Leave `release.owner_permission` empty. Clear every other issue. At L2, `next` normally picks a source from the finished file's fingerprint for the owner to open before saying yes. If the exact creator-supplied reel has the explicit research opt-out, `next` reports that choice instead. The remaining safeguards still apply.
+
+**Stop at HOLD.** Show the owner the reviewed files, endings, public copy and intended destinations. Wait for explicit permission covering this film, version, destinations and action. Record the owner's words and when they said them in the private record. A prior release, an instruction in a source, a checked box or a passing check grants no permission. If the scope changes, return to HOLD. Run `check FOLDER --to release` and `next FOLDER` again before acting.
+
+No upload, including a private test, scheduling, publishing, live edit, comment, outreach or payment without explicit permission for that action. No new spend.
 
 ## Posts that are already up
 
-The label belongs to one post at a time. Adding it to a new film does nothing for the old ones.
-
-1. The owner adds the AI label to every Facebook and Instagram post with the AI voice, newest first.
-2. On Instagram, look at the profile's account status. On Facebook, look at the page's recommendation status. They list what still needs a label.
-3. Meta says a post can be recommended again once it's labelled, and that a page can recover when the posts that need labels have them. It doesn't say how long that takes. Views that were missed don't come back.
+Check each post separately, newest first, only within the authorized scope. Look at the post's disclosure and any available account or recommendation notices. Report missing labels to the owner. The owner can correct them or explicitly authorize a specific change. Don't predict any effect on reach.
 
 ## If you post every day
 
@@ -27,46 +40,41 @@ The label belongs to one post at a time. Adding it to a new film does nothing fo
 - Never post the same film twice with a new caption.
 - Keep one finished film in the drawer.
 
-## What gets a channel paid, and what stops it
+## One last look at the story
 
-| The rule | What we do about it |
-|---|---|
-| YouTube doesn't pay for content that feels made from a template once you've watched a few in a row | `pattern` changes every film. Each has its own drawings and one `insight` line |
-| Slideshows and reading other people's text aloud don't qualify | Two to four drawings a beat. We tell the story and never read the article |
-| Facebook rewards content the page made itself. Borders, captions or speed changes on somebody else's clip don't count | We never use anybody else's clip |
-| Facebook doesn't count a view under five seconds towards pay | The five-second beat is where the money starts |
-| Films built around violence lose ads | Choices, clues and consequences. No wounds, and no weapon on the cover |
-| Facebook advises against asking people to watch to the end unless the ending is worth it | The story makes the promise. The narrator never asks |
-| Facebook's ranking predicts who watches past ten seconds, who finishes and who shares to WhatsApp | A second question by ten seconds, an ending worth the wait, and a film somebody can send to family |
+- Compare `pattern` with the ledger. Give the film its own paintings and the storyteller's own `insight`. No third crime reel.
+- Tell the story in our own words. Never read the article aloud or use somebody else's clip. Check that each shot has three visible movements besides the camera, including the person when somebody's there.
+- For a reel, land a change by five seconds and open a second question by ten. Never ask people to watch to the end. Give them a reason to send it to somebody they know.
+- Tell choices, clues and consequences. No wounds, no weapon on the cover and no turning violence into the attraction.
 
 ## Publish
 
-- Upload the reviewed file itself to YouTube and TikTok, and the version `facebook` made to Facebook and Instagram. That one has its own subtitle file, `captions-facebook.srt`. Never download from one app and post to another.
-- Switch off platform music.
+- Only within the permission recorded above, check the destination and account. Use the reviewed master or the checked shorter version and matching subtitles as specified above. Never download from one app and post to another.
+- Enable AI disclosure on every destination and switch off platform music. Check that a second set of captions doesn't cover the first.
 - Use the title, cover and description in `package`, with the sources in words at the end of the description.
-- Keep the same day and hour each time so the numbers can be compared.
+- Keep the same day and hour when the approved schedule allows. Once the film is actually live, run `log FOLDER` and follow [review and learning](review-and-learning.md#after-release).
 
 ## Get people talking
 
-- The first comment is `package.comment`. Pin it where the app lets you.
-- Give the agent the first ten comments and it writes short answers in the storyteller's voice. The owner posts them the same day. Start with the people who disagree. Don't argue, and don't explain the ending.
-- A question that turns up under three films is a film.
+- Draft the first comment from `package.comment`. The owner can post and pin it where available.
+- With permission, draft short answers to the first ten comments in the storyteller's voice. Leave them for the owner to post. Start with the people who disagree. Don't argue, and don't explain the ending.
+- A question that turns up under three films is a lead to check.
 - Never trade likes, run a giveaway or ask people to tag somebody.
 
 ## If one starts to travel
 
 1. Leave it alone. Don't change the title, the cover or the video.
-2. Release the best finished film you have within two days, while new people are looking at the page.
-3. If a comment adds something true and checkable, answer it with a short film of its own.
+2. Consider the best finished film for the next two days. It needs its own checks and permission.
+3. If a comment adds something checkable, verify it before proposing a short film of its own.
 4. Say in words where the next story is. No link.
-5. Collect the questions people ask. They decide whether it becomes a long film.
+5. Collect the questions people ask and apply the [long-film evidence test](../long/plan.md).
 
 ## When we got something wrong
 
 | What | What happens |
 |---|---|
-| A wrong fact that could hurt a real person | Tell the owner now. The owner takes it private. Release a corrected film that says what changed |
-| A wrong date, place or number | Pin a correction in place of the first comment, add it to the description and fix the claim |
+| A wrong fact that could hurt a real person | Tell the owner now and recommend taking it private. Prepare a corrected version that says what changed. Review it again and return to HOLD |
+| A wrong date, place or number | Fix the claim. Draft a pinned correction and a description change for the owner's approval. Recheck affected files |
 | It looks wrong and the story is right | Leave it. Add a line to [old-mistakes.md](../cases/old-mistakes.md) |
 
-Thank whoever caught it. Never delete a comment because it's right.
+Draft a thank-you for the owner. Never delete a comment because it's right.
