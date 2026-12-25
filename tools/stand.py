@@ -581,8 +581,9 @@ class Film:
         if q.get("dust"): dust(page, q["dust"], f, 7)
         page = self.lab(page, f, q); band = q.get("band", self.words.get("band"))
         if band and words and self.tl["burn_captions"]: page *= self.veil(band)
-        for t in self.tl["texts"]:
-            if t["from"] <= said < t["to"]: label(page, t, said, self.lettering())
+        if words:
+            for t in self.tl["texts"]:
+                if t["from"] <= said < t["to"]: label(page, t, said, self.lettering())
         if words and self.tl["burn_captions"]:
             for c in self.tl["captions"]:
                 if c["from"] <= said < c["to"]: caption(page, c, self.tl["caption_box"], said, self.lettering())

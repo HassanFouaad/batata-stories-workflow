@@ -352,6 +352,14 @@ class Commands(Stage):
             lookup.assert_not_called()
             with self.assertRaisesRegex(SystemExit, "missing font"): film.frame(30)
 
+    def test_a_written_label_belongs_to_the_words_and_stays_off_the_board(self):
+        ep = b.load(self.reel / "episode.json"); ep["texts"] = [{"id": "x", "text": "هنا", "from": "24", "to": "72", "box": [20, 60, 220, 40], "fontSize": 24}]; b.save(self.reel / "episode.json", ep)
+        with unittest.mock.patch.object(stand, "house_font", side_effect=SystemExit("missing font")) as lookup:
+            film = self.film([BASE]); film.frame(30, words=False)
+            lookup.assert_not_called()
+            with self.assertRaisesRegex(SystemExit, "missing font"): film.frame(30)
+        self.assertTrue(lookup.called)
+
     def test_chapter_board_and_reel_keep_their_own_proportions(self):
         folder = self.chapter(); reel = self.film([BASE]); chapter = stand.Film(folder)
         self.assertEqual(chapter.frame(0).shape, (270, 480, 3))
