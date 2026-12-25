@@ -20,13 +20,21 @@ Record the whole script in one go, three times, and keep the take that sounds li
 
 **You can't hear which take is good.** So do what you can. The job's result says how fast each one is (`words_a_second`): around 2.3 is a calm storyteller. Time all three, and drop one that skips a word. Take the calmest of the rest and go on. Give the owner the three files, ask which one sounds right, and ask them to listen to names, numbers and foreign words. Until somebody has listened, write «ما سمعتش» beside it.
 
-Plan at least one real silence and say why it's there. The checker flags any gap over 1.2 seconds that has no reason.
-
-Leave at least half a second before the like line, because Facebook's version of the film ends there. If the voice runs straight into it, add the quiet to the file before you time the words.
+Plan at least one real silence and say why it's there.
 
 ```json
 {"pauses": [{"after": "w88", "why": "he hears the key turn"}]}
 ```
+
+### Keep the narration moving
+
+Before timing the board, check the gaps in the narration on its own. Look for repeated stops, especially in the opening, and quiet left after the last syllable. Background sounds can hide a long break in the voice. For reels, start around 0.45 to 0.70 seconds between sentences. Give a question or reveal a little more room if it helps. Keep natural breaths and the speaker's pace.
+
+Run `check --to voice`. On a reel, V5 warns about an unexplained gap over 1 second and stops the film over 1.2 seconds. Check the waveform around the words it names. Trim unused quiet. If the pause earns its place, record the preceding word and why in `pauses`.
+
+Keep **at least half a second** between the story and the like line. The last shot starts after that half second, before the like line is heard. Facebook and Instagram end at that cut. Leave at least half a second after the last syllable on the full version too.
+
+Keep the original take, word times and record. Edit a new numbered WAV. Cut inside the quiet, well clear of both words, and save the exact cuts in the private story history. Re-align the edit and run `words`. For silence-only edits, compare against the original times shifted by the exact samples removed. Check that the audio of each word stayed intact. Rebuild `frames`, review the captions, shot lengths and sound cues, then remix. Have a person listen to the joins before release. Mark any unheard edit «ما سمعتش».
 
 ## Time the words
 

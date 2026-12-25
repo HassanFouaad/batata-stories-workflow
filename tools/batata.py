@@ -383,10 +383,12 @@ def check_voice(ep, r, folder):
         if mine: ends.add(mine[-1]["id"])
     reasons, asks = {p.get("after") for p in ep.get("pauses", []) if not empty(p.get("why"))}, {l["id"] for l in lines if l.get("kind") == "ask"}
     for a, b in zip(words, words[1:]):
-        gap = b["in"] - a["out"]
+        gap = round(b["in"] - a["out"], 6)
         if gap < -0.02: r.fail("V1", f"{b['id']} starts before {a['id']} ends")
         if gap < 0.5 and b["line"] in asks and a["line"] not in asks: r.fail("V5", f"only {gap:.2f} s before the like line. Let the story end: half a second at least")
         if gap > f["gap"] and a["id"] not in reasons: r.fail("V5", f"{gap:.2f} s of silence after {a['id']} has no reason. Declare it in pauses or close it")
+        elif ep.get("format", "reel") == "reel" and a["id"] not in reasons and gap > 1:
+            r.warn("V5", f"{gap:.3f} s between {a['id']} and {b['id']}. Check the voice, trim unused quiet or explain the pause in pauses")
     if any(w["out"] <= w["in"] for w in words): r.fail("V1", "a word ends before it starts")
     for g in groups(words):
         text = " ".join(w["t"] for w in g)

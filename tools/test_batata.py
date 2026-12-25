@@ -296,6 +296,26 @@ class Gates(unittest.TestCase):
         def gap(e):
             for w in e["words"][20:]: w["in"] += 1.33; w["out"] += 1.33
         self.breaks("V5", gap)
+    def test_reel_pause_warning_before_the_hard_limit(self):
+        def pauses(seconds, reason='', kind='reel'):
+            ep = copy.deepcopy(self.ep)
+            left, right = ep['words'][19:21]
+            shift = left['out'] + seconds - right['in']
+            for w in ep['words'][20:]:
+                w['in'] += shift
+                w['out'] += shift
+            ep.update(format=kind, pauses=[{'after': left['id'], 'why': reason}])
+            report = b.Report()
+            b.check_voice(ep, report, self.folder)
+            return [row for row in report if row[1] == 'V5']
+        self.assertEqual(pauses(1.0), [])
+        warning, = pauses(1.05)
+        self.assertEqual(warning[0], 'WARN')
+        self.assertIn('w20 and w21', warning[2])
+        self.assertEqual(pauses(1.05, 'wait for the lid to open'), [])
+        self.assertEqual(pauses(1.05, kind='chapter'), [])
+        self.assertEqual([r[0] for r in pauses(1.2)], ['WARN'])
+        self.assertEqual([r[0] for r in pauses(1.25)], ['FAIL'])
     def test_guessed_word_times(self): self.breaks("V6", lambda e: e["words"][4].update(guess=True))
 
     # board
