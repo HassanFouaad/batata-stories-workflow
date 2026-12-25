@@ -6,6 +6,8 @@
                                        a small film of single shots. --frames shows one longer than the film gives it, to
                                        judge its movement: the words and the sound simply run on. --as names the proof and
                                        --sound lays the film's sound under it
+  proofs FOLDER NAME FROM TO [...]     one or more new tests in proofs/, with sound, across cuts. TO is exclusive. Use $end
+                                       for the end of the timeline. Give each range a fresh name, without .mp4
   film   FOLDER [OUT.mp4]              everything, in a new file (the next master-NN.mp4 by default)
   mix    FOLDER                        the sound alone
   keys   FOLDER SHOT...                the clean key frames of a shot, ready to be painted over (art/keys)
@@ -683,6 +685,32 @@ def render(folder, frames, out, audio=None, quality=14, words=True, only=None, l
     if status: sys.exit("FFmpeg stopped")
     print("wrote", out, f"{len(frames)} frames")
 
+def proofs(folder, ranges):
+    """Test complete beats on the master clock. Check the whole request before mixing once."""
+    if not ranges or len(ranges) % 3:
+        sys.exit('proofs needs NAME FROM TO for each test')
+    film = Film(folder)
+    jobs = {}
+    for name, first, last in zip(ranges[::3], ranges[1::3], ranges[2::3]):
+        if not re.fullmatch(r'[a-z0-9][a-z0-9_-]*', name):
+            sys.exit(f'Use a short lowercase proof name without a path or extension: {name}')
+        out = folder / 'proofs' / (name + '.mp4')
+        if out in jobs or out.exists():
+            sys.exit(f'{out.name} already used. Choose a new proof name')
+        try:
+            start = batata.at(film.ep, first)
+            stop = film.tl['total'] if last == '$end' else batata.at(film.ep, last)
+        except ValueError as err:
+            sys.exit(str(err))
+        if not 0 <= start < stop <= film.tl['total']:
+            sys.exit(f'{name}: empty or out of range: {start} to {stop}')
+        jobs[out] = range(start, stop)
+    (folder / 'proofs').mkdir(exist_ok=True)
+    audio = mix(folder)
+    for out, frames in jobs.items():
+        render(folder, frames, out, audio, start=frames.start)
+    return 0
+
 def anchors(folder):
     """Where every measured point ends up in the film, for the checker. A shot drawn pose by pose gives the points of its bodies.
     A painted shot gives, for every layer that has a 'part', the spot it stands on ('about') as SHOT.PART, and where the painting
@@ -728,7 +756,11 @@ def card(folder):
     batata.save(path, {"code": code, "pictures": batata.paintings(ep, folder, shots), "reviewer": "", "fresh_context": False, "passes": dict.fromkeys(batata.DRAWN, ""), "hands": [{"shot": s["id"], "who": s["who"], "fingers": None, "reads": ""} for s in ep["shots"] if s.get("who")], "issues": []}); print(f"Opened {path}"); return 0
 
 def main():
-    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument("command", choices="still shot film mix anchors keys alive between board card".split()); p.add_argument("folder"); p.add_argument("rest", nargs="*"); p.add_argument("--out"); p.add_argument("--plain", action="store_true", help="no captions"); p.add_argument("--frames", type=int, help="shot: show the shot this many frames long"); p.add_argument("--as", dest="name", help="shot: the name of the proof"); p.add_argument("--sound", action="store_true", help="shot: with the film's sound under it"); p.add_argument("--again", action="store_true", help="between: draw them all again"); a = p.parse_args(); folder = Path(a.folder).resolve()
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument("command", choices="still shot proofs film mix anchors keys alive between board card".split()); p.add_argument("folder"); p.add_argument("rest", nargs="*"); p.add_argument("--out"); p.add_argument("--plain", action="store_true", help="no captions"); p.add_argument("--frames", type=int, help="shot: show the shot this many frames long"); p.add_argument("--as", dest="name", help="shot: the name of the proof"); p.add_argument("--sound", action="store_true", help="shot: with the film's sound under it"); p.add_argument("--again", action="store_true", help="between: draw them all again"); a = p.parse_args(); folder = Path(a.folder).resolve()
+    if a.command == 'proofs':
+        if a.out or a.plain or a.frames is not None or a.name or a.sound or a.again:
+            p.error('proofs takes only NAME FROM TO groups; sound and normal captions are included')
+        return proofs(folder, a.rest)
     if a.command == "still":
         film = Film(folder); out = Path(a.out or folder / "stills"); out.mkdir(parents=True, exist_ok=True)
         for x in a.rest: f = batata.at(film.ep, x); cv2.imencode(".jpg", film.frame(f, not a.plain), [1, 93])[1].tofile(str(out / f"{f:05d}.jpg")); print(out / f"{f:05d}.jpg")

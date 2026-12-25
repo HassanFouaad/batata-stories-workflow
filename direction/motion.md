@@ -163,6 +163,30 @@ One move a shot. Slow, `soft`, over the whole length of the shot. The numbers ar
 
 ## Look at the movement
 
+### Find the expensive mistakes early
+
+1. Before adding effects, put the first pose, the contact and the last pose side by side. Add the previous shot's last frame. At phone size, point to the first thing your eye finds in each. If the gaze, hand, light or direction of travel changes sides for no reason, fix the staging now. For a chapter, repeat at each return to a place.
+2. Look at the two poses on a grid. If the wall, horizon or prop moves between them, cut on the action or ask for a matching pose. A cut-out gets a second look against grey: check the spaces between fingers, between a person and a spear, and under the feet. Then check the composed shot. Skin, cloth and a moving light can hide a bad edge on grey.
+3. Pull the first, middle and last drawn pictures of each transition. If a hand disappears in the middle, take out the interpolation, keep a complete gesture, and run `between` again. Check the frame of impact against the sound cue. A contact check measures the declared point only.
+4. Give the cold reader the wordless board. Ask what changed hands and what the last image proves. If a comparison looks like a sequence of events, show the comparison as an insert. If a food or paper motif suggests a false outcome, separate it in place or time. Keep the answer clear before the like shot.
+
+For example, this checks the end of one shot and the reach in the next in a single pass. Replace the frame numbers with yours:
+
+```powershell
+.\Batata.ps1 stand $film still 119 120 126 132 --out proofs/reach-01
+.\Batata.ps1 look $film sheet proofs/reach-01.jpg proofs/reach-01/00119.jpg proofs/reach-01/00120.jpg proofs/reach-01/00126.jpg proofs/reach-01/00132.jpg --high 560 --across 4
+```
+
+After the drawing review, test several complete beats with one fresh mix. `proofs` follows cuts, captions and effects on the same timeline as the master. Use a new name for each test, then a start and an exclusive end. Quote `'$end'` in PowerShell. Review the three tests separately. If you change only one shot, repeat the affected beat and its joins before making the new master. A new master always needs a fresh full review.
+
+```powershell
+.\Batata.ps1 stand $film proofs opening-01 0 5s reach-01 w32-4 w37 ending-01 w94 '$end'
+```
+
+Further reading: Blender Studio's *Animation*, section “Blocking pass”, and Toon Boom Learn's *Pre-production*, section “Animatic”. Both techniques work with the camera stand.
+
+### Inspect a single shot
+
 You can't watch a film play. You can put its frames side by side:
 
 ```powershell

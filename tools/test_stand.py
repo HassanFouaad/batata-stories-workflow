@@ -345,6 +345,22 @@ class Between(Stage):
 
 class Commands(Stage):
     """The other commands, as an agent starts them."""
+    def test_multiple_proofs_share_one_mix_and_preserve_absolute_frame_numbers(self):
+        self.film([BASE])
+        with unittest.mock.patch.object(stand, 'mix', return_value='sound') as mix, unittest.mock.patch.object(stand, 'render') as render:
+            self.assertEqual(self.start('proofs', self.reel, 'open-1', '0', '1s', 'cut', 'turn-14', 'turn+1', 'last', 'turn', '$end')[0], 0)
+            mix.assert_called_once_with(self.reel)
+            self.assertEqual(render.call_count, 3)
+            for call, (name, a, z) in zip(render.call_args_list, [('open-1', 0, 24), ('cut', 22, 37), ('last', 36, 72)]):
+                self.assertEqual(call.args, (self.reel, range(a, z), self.reel / 'proofs' / (name + '.mp4'), 'sound'))
+                self.assertEqual(call.kwargs, {'start': a})
+    def test_proof_batch_fails_before_mixing_or_writing_if_any_range_is_bad(self):
+        self.film([BASE]); old = self.reel / 'proofs/old.mp4'; old.parent.mkdir(); old.write_bytes(b'keep')
+        with unittest.mock.patch.object(stand, 'mix') as mix, unittest.mock.patch.object(stand, 'render') as render:
+            for bad in ('old 0 1', '../oops 0 1', 'a 1 2', 'b 3 3', 'b 0 73', 'b 0-1 6', 'b missing 4', 'b 1'):
+                with self.assertRaises(SystemExit): self.start('proofs', self.reel, 'a', '0', '1', *bad.split())
+            mix.assert_not_called(); render.assert_not_called()
+        self.assertEqual(old.read_bytes(), b'keep')
     def test_a_font_is_only_needed_when_text_is_drawn(self):
         b.save(self.reel / "words.json", [{"id": "w1", "line": "l1", "t": "هنا", "in": 1, "out": 2, "g": 1}])
         with unittest.mock.patch.object(stand, "house_font", side_effect=SystemExit("missing font")) as lookup:

@@ -19,6 +19,7 @@ Work on the owner's computer. Keep records, sources, media and raw replies in `s
 | the drawings between two poses | `stand between` |
 | planted points for the checker | `stand anchors` |
 | a moving test with sound | `stand FOLDER shot SHOT --as NAME --sound` |
+| several tests across cuts with one mix | `stand FOLDER proofs opening-01 0 5s ending-01 w94 '$end'` using your own cues |
 | the next numbered reel master | `stand FOLDER film` |
 | a sound | the [sound catalogue](library/sounds.json); on the owner's computer the files are in `library/sounds` |
 | a map, a sign, a pattern | the painter for the paper, `texts` for the words, `vector.py` for exact lines |
@@ -60,7 +61,8 @@ After `stand`, `look`, `cut` or `inbox`, paths following `FOLDER` are relative t
 | `stand FOLDER alive` | Lists planned movement besides the camera | Check for three per shot, including the person when present. Inspect the acting too | Counting movements alone can't prove they show |
 | `stand FOLDER board`, `card` | Numbered board sheets for a fresh reader, `drawings-….json` for a separate critic of these exact paintings and layers | After `between`, before the cut | A new painting needs a new card |
 | `stand FOLDER anchors` | Writes `SHOT.PART` and `SHOT.PART.ground` positions in `anchors.json` | Checking [planted layers](direction/performance.md#say-what-touches-what) | Counting fingers, following a grip or measuring a wheel's rotation |
-| `stand FOLDER mix`, `film` | `mix` writes `mix.wav`. `film` also writes the next numbered reel master and `anchors.json` | Check the mix early. Make the master after the critic and moving tests. Set `candidate` | The current stand renders 1080 × 1920. Wide chapters need 1920 × 1080 |
+| `stand FOLDER proofs NAME FROM TO ...` | Tests one or more ranges with the same fresh mix. Includes the first frame and stops before the last. Use a new name for each file in `proofs/` | [Check the opening, hardest action and ending](direction/motion.md#find-the-expensive-mistakes-early) across shot boundaries | A test covers only its range. Review the exact master separately |
+| `stand FOLDER mix`, `film` | `mix` writes `mix.wav`. `film` also writes the next numbered master and `anchors.json` using the timeline size: 1080 × 1920 for a reel, 1920 × 1080 for a chapter | Check the mix early. Make the master after the critic and moving tests. Set `candidate` | Joining chapters: use the film folder for `join` |
 | The [sound catalogue](library/sounds.json) | 81 free sounds for places, touches and turns, with their rights and evidence notes. [Sound effects](skills/sound-effects.md) | Check here first. On the owner's computer, copy the selected sound and evidence from `library/sounds` into the film | Assuming a listing proves it was heard or suits the scene. The sound files and evidence are local and ignored by Git |
 | FFmpeg | Reads and writes every film and sound. Our tools start it | A question no tool answers: what is inside this file? | To cut or change a finished film. Then it no longer fits its review |
 | Kdenlive, by hand | A person cuts video | The owner wants to try something | A film for release, for the same reason |

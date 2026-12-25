@@ -108,6 +108,7 @@ Write `"claims": "../claims.json"` in both records to share the research. The pe
 - **Say what every picture is**: a test, a painting, or a frame of the finished film.
 - **Write short updates in plain words, with honest times.** "The 34 paintings are in. The film itself takes five minutes to make." Give a time only when you know it from a measurement.
 - **Say plainly when something isn't good enough**, and don't promise a quality the owner hasn't seen yet.
+- **Keep a private checklist** in `stories/TODO.md`. Record the goal, current stage, decisions, open issues, and what evidence would close each one. Check it against `next` and the current files whenever you resume. Say what you just did, what you are doing now and what remains in each progress update. Never copy a previous permission into the checklist as permission to act.
 - **Ask before you install or download anything.** Say what it's for, how big it is and how long it takes. Then add it to the list of installed programs in [TOOLS-AND-SKILLS.md](TOOLS-AND-SKILLS.md).
 
 ## Changing something late
