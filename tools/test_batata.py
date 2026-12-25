@@ -149,14 +149,12 @@ class Gates(unittest.TestCase):
     def test_bait_in_description(self):
         for text in ("اعمل منشن لصاحبك", "تابعونا", "شير يا جماعة"): self.breaks("P8", lambda e: e["package"].update(description=text))
     def test_living_person_needs_the_owner(self): self.breaks("P7", lambda e: e["pick"]["risk"].update(living_private_person=True))
-    def test_third_crime_film_in_a_row(self):
+    def test_third_crime_film_in_a_row_is_allowed(self):
         rows = [{"id": n, "shape": s, "crime": True} for n, s in (("heist", "perfect-plan"), ("manhunt", "closing-in"))]
         b.save(self.folder.parent / "ledger.json", rows)
-        self.breaks("P11", lambda e: (e["pick"].update(crime=True), e["pattern"].update(shape="deadline")))
-        self.breaks("P11", lambda e: e["pick"].update(crime=None))
-        b.save(self.folder.parent / "ledger.json", [rows[0], {"id": "letters", "crime": False}])
         write(self.folder, dict(self.ep, pick=dict(self.ep["pick"], crime=True)))
-        self.assertNotIn("P11", self.codes())
+        self.assertEqual(self.codes(), set())
+        self.breaks("P11", lambda e: e["pick"].update(crime=None))                  # it still has to say whether it's a crime story
     def test_long_films_are_compared_with_long_films(self):
         b.save(self.folder.parent / "ledger.json", [dict(self.ep["pattern"], id="older", format="film")])
         write(self.folder, self.ep)

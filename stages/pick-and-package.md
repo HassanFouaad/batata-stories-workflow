@@ -20,7 +20,7 @@ Look for one person, one decision and one thing you can draw. Good ground in Egy
 
 Look in newspapers and magazines of the time, court reports, memoirs and digitised archives. A story that only lives on social media is a lead. It isn't a source.
 
-Go from six leads to three, then to one. Write the two losers and why they lost in `pick.instead_of`. If the owner supplied the story, add an exception for P10 that says so (or for P11, if the owner wants a third crime film). [scout.md](../skills/scout.md) can do this part.
+Go from six leads to three, then to one. Write the two losers and why they lost in `pick.instead_of`. If the owner supplied the story, add an exception for P10 that says so. [scout.md](../skills/scout.md) can do this part.
 
 ## Score it
 
@@ -71,7 +71,7 @@ Write five. Show each one with the cover to a fresh context that knows nothing a
 
 `pattern` records how the film works. The checker compares it with the last films of the same format in `ledger.json`. It refuses three matches out of four with either of the last two, and a third film in a row with the same shape, opening, turn or ending.
 
-`pick.crime` says whether it's a crime story. A third crime film in a row is refused too. They're easy to tell and they'd quietly become the whole channel, so alternate them with warm ones.
+`pick.crime` says whether it's a crime story.
 
 | `shape` | What drives it |
 |---|---|

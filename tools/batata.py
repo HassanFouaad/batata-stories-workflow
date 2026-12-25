@@ -289,7 +289,6 @@ def check_pick(ep, r, folder):
         if len(past) > 1 and pattern.get(key) and all(e.get(key) == pattern[key] for e in past[-2:]): r.fail("P6", f"third film in a row with {key} «{pattern[key]}»")
     if len(past) > 2 and kind == "reel" and all(e.get("treatment") == ep.get("treatment") for e in past): r.warn("P6", f"fourth {ep.get('treatment')} film in a row")
     if pick.get("crime") not in (True, False): r.fail("P11", "pick.crime must be true or false")
-    elif pick["crime"] and len(past) > 1 and all(e.get("crime") for e in past[-2:]): r.fail("P11", f"third crime {kind} in a row. Tell a warm story first")
     if empty(ep.get("treatment")) or empty(ep.get("treatment_why")): r.fail("P9", "treatment_why: name the shot this treatment makes possible")
     risks = pick.get("risk", {})
     for key in RISKS:
