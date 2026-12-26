@@ -173,4 +173,4 @@ Which pictures are in, which were refused and why, and what's left. Say what eac
 
 ## Painted movement check
 
-Before sending the first request, use the acting plan in direction/motion.md. Check the Witcher 3 painted recap and a matching real movement. Reserve a clear path for each gesture. Describe one instant, the named grips, weight, light and continuous painted ground. Ask for a matching clean background when a moving layer will uncover it. Prove the hardest gesture with actual captions before the batch.
+Before sending the first request, read the chosen motion profile in library/looks.json and use the acting plan in direction/motion.md. Translate its staging into an asset list. Do not apply dark paint, atmospheric effects or perspective travel to every look. Check the Witcher 3 painted recap and a matching real movement. Reserve a clear path for each gesture. Describe one instant, the named grips, weight, light and continuous painted ground. Ask for a matching clean background when a moving layer will uncover it. Prove the hardest gesture with actual captions before the batch.

@@ -1,5 +1,6 @@
 {
  "dark-novel": {
+  "motion": {"parallax": 0.78, "goal": "Reveal a decision", "move": "Pass a foreground guard, settle on the workers, cut to the raised fist.", "light": "Keep the moon rim stable. Firelight falls off with distance. Release embers on the cut."},
   "name": "Dark graphic novel",
   "use": "The main look. Crime stories and ancient Egypt, and any story told at night.",
   "paint": "a dark graphic-novel painting: semi-realistic figures with strong anatomy and real, intelligent faces; rough dry-brush texture; bold black ink brushwork in the deepest shadows; a hard cold rim of moonlight on heads and shoulders; hot amber light from one fire or lamp on faces and chests; a cold, desaturated blue-grey palette where only the fire and one small accent are in strong colour. Every body has a clear lit side, a dark side and a shadow on the ground. Skin shows sweat, dust and lines, hair shows strands, hands are correct with five fingers",
@@ -15,6 +16,7 @@
   }
  },
  "science-page": {
+  "motion": {"parallax": 0, "goal": "Show a mechanism", "move": "Lock the diagram. Reveal the cross section, then advance one measured change at a time.", "light": "Keep the paper white. Use a single amber highlight to follow the cause. No sparks or haze."},
   "name": "Science page",
   "use": "«Did you know» and «what happens if» stories: the body, food, sleep, dirt, any question a round close-up answers better than a face does.",
   "paint": "a page from a modern illustrated science book: bold clean ink outlines of uneven width, flat warm colours with soft halftone dots in the shadows, on a warm cream page. One real person with true proportions, a readable, slightly exaggerated face and correct hands with five fingers stands large on the page. Beside his head and above his shoulders, all in the upper half of the picture, two or three round inset circles with a double outline show the same thing very close: skin, hair, a germ, a drop. Thin curved lines and small arrows lead from the body to each circle. One amber lamp lights him from one side, so he still has a lit side, a dark side and a shadow on the page. Amber, cream, ink black and one red accent",
@@ -29,6 +31,7 @@
   }
  },
  "ink-comic": {
+  "motion": {"parallax": 0.24, "goal": "Land a surprise", "move": "Hold a suspicious glance. Snap to a drawn hand pose, then cut to the reaction.", "light": "Use a dark ink wedge and one brief impact mark. Keep speech and faces clear."},
   "name": "Inked comic",
   "use": "Clever plans, thefts, escapes, tricks and arguments: stories that run on what people do, with a smile in them.",
   "paint": "a classic inked adventure comic: confident black brush outlines that swell and taper, solid black shadows, flat colour with halftone dots, clear staging you understand in half a second. Real anatomy, lively readable faces, correct hands with five fingers. The night is flat teal and navy, the ground and every lit side is warm amber from one fire or lamp, one small red accent. Every figure has a black shadow side and throws a shadow on the ground",
@@ -44,6 +47,7 @@
   }
  },
  "engraving": {
+  "motion": {"parallax": 0.12, "goal": "Discover evidence", "move": "Track along a ruled line and cut to a larger, separately drawn detail. Keep hatching registered.", "light": "Use paper value and pooled ink. Avoid glows, flicker and fine line shimmer."},
   "name": "Old engraving",
   "use": "True events of the last three centuries that a newspaper or a travel book of the time would have shown: trials, shipwrecks, inventions, epidemics, great frauds.",
   "paint": "a nineteenth-century steel engraving from an illustrated newspaper: every tone built from fine curved cross-hatched lines that follow the form of the body, crisp faces with character, correct anatomy and hands with five fingers, deep hatched shadows on one side of every figure and on the ground. Sepia-grey ink on warm tan paper. Only two things have colour, laid on by hand in thin washes: the amber of the fire or lamp with its glow on the nearest faces, and one small red accent",
@@ -59,6 +63,7 @@
   }
  },
  "noir": {
+  "motion": {"parallax": 0.65, "goal": "Expose a lie", "move": "A door opens and its moving shadow reveals the eyes. Hold the face as the witness looks away.", "light": "One hard source, crisp cast shadow and deep negative space. End inside the shadow."},
   "name": "Black and white noir",
   "use": "Interrogations, betrayals, a detective closing in, a liar about to be caught: stories where what is hidden matters most.",
   "paint": "a black-and-white film-noir ink illustration: pure black brush ink and white with a few grey washes, extreme light and dark, hard-edged shadows that swallow half of every figure, faces lit from one side only with real, intelligent expressions, long shadows across the ground, a thin white rim of light on heads and shoulders. Correct anatomy, hands with five fingers. The only colour in the whole picture is the amber of the lamp or fire with its glow on the nearest faces, and one small red accent. Tense, silent, cinematic",
@@ -74,6 +79,7 @@
   }
  },
  "woodcut": {
+  "motion": {"parallax": 0, "goal": "Repeat a folk motif", "move": "Use strong profile poses in measured cuts. Repeat a shape at a different scale to change its meaning.", "light": "Keep ink edges sharp. Swap a light and dark block at the turn. Avoid smooth gradients."},
   "name": "Woodcut",
   "use": "Folk tales that turned out to be true, legends, curses, village stories and old punishments: anything that wants to feel carved and told a thousand times.",
   "paint": "a hand-cut woodblock print: bold carved black lines of uneven width, parallel gouge marks for shading, large flat areas of solid black, visible wood grain in the printed areas, slightly off-register colour blocks in only three inks: deep indigo for the night, warm amber for the firelight and one red accent. Strong, simple, graphic shapes, true proportions, faces cut in a few sure lines, correct hands with five fingers",
@@ -89,6 +95,7 @@
   }
  },
  "pencil": {
+  "motion": {"parallax": 0.08, "goal": "Catch a small reaction", "move": "Keep the paper still. Draw the glance, a hesitant pause, then the hand letting go.", "light": "One soft contact shadow under the hand. Preserve graphite texture and avoid camera shake."},
   "name": "Pencil on paper",
   "use": "Quiet, tender or funny stories about one or two people, and childhood and memory: when a face matters more than the place.",
   "paint": "a finished graphite pencil drawing on pale paper: soft hatching that follows the form, dark confident pencil in the deepest shadows, faces with real feeling, hair in strands, correct hands with five fingers. A thin blue-grey wash for the sky or the far wall. Warm amber watercolour only where the lamp or the fire reaches, on the nearest faces and hands, and one small red accent. Every figure has a lit side, a hatched dark side and a shadow on the ground",
@@ -103,6 +110,7 @@
   }
  },
  "oil": {
+  "motion": {"parallax": 0.32, "goal": "Let emotion settle", "move": "Hold a composed group. Move slowly past a sleeve toward one face, then let the gaze change.", "light": "Use broad reflected light and soft shadow edges. Retain brush texture in the highlights."},
   "name": "Dark oil painting",
   "use": "Kings, tombs, religion, war, love and grief: big, slow stories that want weight.",
   "paint": "a dark oil painting in the manner of the old masters: thick visible brushstrokes, one warm light out of deep brown darkness, faces and hands modelled in soft gold, everything else sinking into shadow. Real, intelligent faces with lines and pores, strong anatomy, correct hands with five fingers, cloth with weight and folds. The dark is brown and black with a little deep blue where the night comes in. One small red accent",
@@ -118,6 +126,7 @@
   }
  },
  "flat-poster": {
+  "motion": {"parallax": 0, "goal": "Show a change of scale", "move": "Move discrete symbols on a grid. Align them, pause, then cut to the comparison.", "light": "Keep fills flat and borders crisp. Use a single color change to identify the exception."},
   "name": "Flat poster",
   "use": "Big simple ideas, money, travel, city stories and quick lists of facts: when one shape has to be read in half a second.",
   "paint": "a flat graphic poster: large simple shapes with no outlines, hard-edged shadows, a few flat colours only, teal and deep navy for the night against warm amber for the firelight, one small red accent. Figures simplified but with true proportions, a clear gesture, faces with eyes, brows and a mouth that show what each one feels, and correct hands with five fingers. One light from the side cuts every body into a lit half and a dark half, and throws a long hard shadow on the ground",
@@ -133,6 +142,7 @@
   }
  },
  "paper-shadow": {
+  "motion": {"parallax": 0.95, "goal": "Reveal an absence", "move": "Slide a near cutout past the middle plane. Reveal the same road without the figure. Hold the empty space.", "light": "Backlight the paper edges. Attach cast shadows to their cutouts and keep the distant glow steady."},
   "name": "Paper shadow theatre",
   "use": "Mysteries, disappearances, stories about somebody nobody can describe, and children in danger: a shape is enough, and nobody's face has to be shown.",
   "paint": "a paper shadow theatre: figures and buildings as black cut-paper silhouettes in profile, with thin lit lines cut through them for the eye, the folds and the fingers. Behind them layers of torn, coloured paper from pale near the light to deep blue far away, each layer throwing a soft shadow on the next. One warm amber light glows from behind through the paper and through every cut-out. Clear outlines, true proportions, every gesture readable from the shape alone, five separate fingers on every open hand. One small red accent",
@@ -148,6 +158,7 @@
   }
  },
  "tomb-wall": {
+  "motion": {"parallax": 0, "goal": "Read a sequence", "move": "Keep all figures in profile. Move along a register, then switch to the next drawn gesture.", "light": "A grazing strip of light may reveal the wall texture. Keep the painted wall flat."},
   "name": "Egyptian tomb wall",
   "use": "A myth, a dream or a list inside an ancient Egyptian story, and short «did you know» films about ancient Egypt. For a whole film about real people use dark-novel: figures in profile can't act with their faces.",
   "paint": "an ancient Egyptian tomb painting on ochre plaster: flat mineral colours, red-brown skin, white linen, deep blue, black outlines, figures in strict profile with the shoulders to the front, a clear order of sizes, fine cracks and worn patches in the plaster, small five-pointed stars on the night sky, a striped coloured border along the sides. Correct hands with five fingers. The warm amber light of one oil lamp falls across the wall from one side and leaves the far side in shadow",
@@ -163,6 +174,7 @@
   }
  },
  "manuscript": {
+  "motion": {"parallax": 0, "goal": "Follow the page", "move": "Reveal the border, then the court and finally the messenger. Cut between drawn poses within the page.", "light": "Let gold catch one passing highlight. Preserve the tilted architecture and avoid perspective travel."},
   "name": "Illuminated manuscript",
   "use": "Stories of the medieval Arab and Islamic world: sultans, judges, travellers, markets and clever answers.",
   "paint": "a medieval illuminated manuscript miniature in the Arabic and Persian tradition: flat opaque gouache colours, fine dark outlines, figures arranged in a tilted space without true perspective, a deep lapis-blue night sky with small gold stars, burnished gold leaf for the fire and its glow, delicate pattern on stones, cloth and carpets, one vermilion red accent, small flowers in the ground, aged burnished paper showing through the paint. Expressive hands with five fingers and faces that look at one another. Rich, jewel-like and precise",

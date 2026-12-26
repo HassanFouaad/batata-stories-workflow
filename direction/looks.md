@@ -17,7 +17,26 @@ A look is how a film is painted. Choose one at the board stage and keep it from 
 | `tomb-wall` | a myth or a dream inside an Egyptian story, short films about ancient Egypt |
 | `manuscript` | the medieval Arab and Islamic world |
 
-**Not sure? Take `dark-novel`.** It's the only one used for a whole film so far. The other eleven have one test picture each. For `noir`, `woodcut` and `manuscript` the library holds the very words that made the picture. For the rest the words were written down afterwards, so they may need one correction. Before you plan a film in one of the eleven, paint one test picture of your own hero, lay it under the stand, and show the owner. That costs ten minutes and can save an evening. When you find better words, write them back into the library.
+Choose the look that makes the decisive event easiest to read. Test a short action or reveal before ordering a batch. A painted reference can teach staging across all themes without dictating their color or lighting.
+
+## Motion by theme
+
+Read the selected `motion` entry in `library/looks.json` before planning assets. Record the action and the reason for each lighting change. The renderer uses the depth coefficient on separate layers with `deep`. It cannot create layers, performance or lighting from this text. New stands start without automatic dust or handheld drift. Set effects on individual shots where motivated. Existing stands without `preserve_shapes` keep their prior defaults.
+
+| Look | Depth | Action | Light and effects |
+| --- | ---: | --- | --- |
+| `dark-novel` | 0.78 | Pass a foreground guard, settle on the workers, cut to the raised fist. | Keep the moon rim stable. Firelight falls off with distance. Release embers on the cut. |
+| `science-page` | 0 | Lock the diagram. Reveal the cross section, then advance one measured change at a time. | Keep the paper white. Use a single amber highlight to follow the cause. No sparks or haze. |
+| `ink-comic` | 0.24 | Hold a suspicious glance. Snap to a drawn hand pose, then cut to the reaction. | Use a dark ink wedge and one brief impact mark. Keep speech and faces clear. |
+| `engraving` | 0.12 | Track along a ruled line and cut to a larger, separately drawn detail. Keep hatching registered. | Use paper value and pooled ink. Avoid glows, flicker and fine line shimmer. |
+| `noir` | 0.65 | A door opens and its moving shadow reveals the eyes. Hold the face as the witness looks away. | One hard source, crisp cast shadow and deep negative space. End inside the shadow. |
+| `woodcut` | 0 | Use strong profile poses in measured cuts. Repeat a shape at a different scale to change its meaning. | Keep ink edges sharp. Swap a light and dark block at the turn. Avoid smooth gradients. |
+| `pencil` | 0.08 | Keep the paper still. Draw the glance, a hesitant pause, then the hand letting go. | One soft contact shadow under the hand. Preserve graphite texture and avoid camera shake. |
+| `oil` | 0.32 | Hold a composed group. Move slowly past a sleeve toward one face, then let the gaze change. | Use broad reflected light and soft shadow edges. Retain brush texture in the highlights. |
+| `flat-poster` | 0 | Move discrete symbols on a grid. Align them, pause, then cut to the comparison. | Keep fills flat and borders crisp. Use a single color change to identify the exception. |
+| `paper-shadow` | 0.95 | Slide a near cutout past the middle plane. Reveal the same road without the figure. Hold the empty space. | Backlight the paper edges. Attach cast shadows to their cutouts and keep the distant glow steady. |
+| `tomb-wall` | 0 | Keep all figures in profile. Move along a register, then switch to the next drawn gesture. | A grazing strip of light may reveal the wall texture. Keep the painted wall flat. |
+| `manuscript` | 0 | Reveal the border, then the court and finally the messenger. Cut between drawn poses within the page. | Let gold catch one passing highlight. Preserve the tilted architecture and avoid perspective travel. |
 
 ## How to use one
 
@@ -30,7 +49,7 @@ A look is how a film is painted. Choose one at the board stage and keep it from 
 
 A viewer should know our film before the name appears. So the look may change, and these never do:
 
-- **One amber light.** One fire, one lamp or one window is warm, and everything else is colder. It falls on a face from one side, so each body has a lit side, a dark side and a shadow on the ground.
+- **A clear focal point.** In a painted room, light can direct the eye. On a diagram, let contrast do the same work.
 - **One red thing.** Every look's words ask for one small red accent. Decide which thing it is, for example the thread on the mother's headscarf, name it in every request, and let nothing else be red. The eye goes to it, so it's your pointer.
 - **Real people.** True proportions, faces that think, five fingers. Also in the poster and in the woodcut.
 - The same captions, the same voice, the same rules for movement ([motion](motion.md)), and the paper cone at the end ([identity](identity.md)).

@@ -65,7 +65,7 @@ def dressed(spec):
     if not spec.get("look"): return spec
     looks = load(path) if path.is_file() else {}
     if spec["look"] not in looks: sys.exit(f"stand.json asks for the look «{spec['look']}». library/looks.json has: {', '.join(looks) or 'none'}")
-    return merge(looks[spec["look"]].get("stand", {}), spec)
+    return batata.apply_look(looks[spec["look"]], spec)
 
 def keyed(rows, f, name, default):
     """The value of one thing at a frame. rows: [{'f': frame, name: value, 'ease': how it arrives}]"""

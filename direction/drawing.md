@@ -8,7 +8,7 @@ Go through them with every painting, before anybody else sees it. The owner made
 
 | | Check | How to look | When the answer is no |
 |---|---|---|---|
-| 1 | **Would it hold up beside a frame of the painted recap film of The Witcher 3?** That's the owner's measure | Lay it on one sheet beside the look's example picture — the `example` plate named in `library/looks.json`, if it is on this computer — or beside a frame of that film. Would a stranger say one hand painted both? | Say more about light and less about things. Ask again |
+| 1 | **Does the frame belong to the selected look?** | Compare it with the matching example in the library. Study the recap for timing, depth and readable silhouettes. Check texture and color against the chosen theme. | Revise the focal point, light or edge treatment. |
 | 2 | **Are bodies, hands and sizes right?** | Count the fingers of every hand. Compare head and body: a grown person is seven to eight heads tall, and a hand is as long as a face | Name the fault: "the same picture, but his left hand has five fingers and holds the bag by its handle" |
 | 3 | **Is the light on the bodies strong, with real shadows?** | Find on each body the lit side, the dark side, the thin cold rim, and the shadow on the ground | Add the light sentence below |
 | 4 | **Do faces and poses tell the story without sound?** | Cover the text and say what each person wants. Then ask somebody who doesn't know the story | Rewrite the verb and the face, not the scenery |

@@ -509,13 +509,21 @@ def merge(a, b):
     if not (isinstance(a, dict) and isinstance(b, dict)): return b
     return {k: merge(a[k], b[k]) if k in a and k in b else b.get(k, a.get(k)) for k in {**a, **b}}
 
+def apply_look(look, spec):
+    """New projects start with a steady camera and opt in to motivated particles."""
+    base = look.get("stand", {})
+    motion = look.get("motion")
+    if motion and spec.get("all", {}).get("preserve_shapes"):
+        base = merge(base, {"all": {"dust": False, "hand": 0, "parallax": motion["parallax"]}})
+    return merge(base, spec)
+
 def painted(folder):
     """What the camera stand does with each shot of a painted film: stand.json laid over the look it names, and every shot laid
     over «all». None for a film that was drawn pose by pose instead: it has takes and no painted shot."""
     path = folder / "stand.json"; spec = load(path) if path.is_file() else {}
     if (folder / "takes").is_dir() and not any(s.get("plates") for s in spec.get("shots", {}).values()): return None
     looks = Path(__file__).resolve().parents[1] / "library" / "looks.json"
-    if spec.get("look") and looks.is_file(): spec = merge(load(looks).get(spec["look"], {}).get("stand", {}), spec)
+    if spec.get("look") and looks.is_file(): spec = apply_look(load(looks).get(spec["look"], {}), spec)
     return {n: merge(spec.get("all", {}), s) for n, s in spec.get("shots", {}).items()}
 
 def shape_issues(q):

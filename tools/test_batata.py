@@ -516,6 +516,20 @@ class Painted(unittest.TestCase):
     def test_layer_cut_from_a_painting_needs_no_note(self):
         (self.folder / "art" / "layers").mkdir(); (self.folder / "art" / "layers" / "s3-man.png").write_bytes(b"cut out")
         self.edit("stand.json", lambda s: s["shots"]["s3"]["plates"].append({"file": "art/layers/s3-man.png", "bob": {}})); [p.unlink() for p in self.folder.glob("drawings-*.json")]; card(self.folder); self.assertEqual(self.codes(), set())
+    def test_motion_profiles(self):
+        looks = b.load(ROOT / "library" / "looks.json")
+        for key, look in looks.items():
+            with self.subTest(key=key):
+                self.assertEqual(b.apply_look(look, {}), look["stand"])
+                spec = {"all": {"preserve_shapes": True}}
+                plan = b.apply_look(look, spec)["all"]
+                self.assertFalse(plan["dust"])
+                self.assertEqual(plan["hand"], 0)
+                self.assertEqual(plan["parallax"], look["motion"]["parallax"])
+                spec["all"].update(dust={"count": 5}, parallax=.37)
+                self.assertEqual(b.apply_look(look, spec)["all"]["dust"], {"count": 5})
+                self.assertEqual(b.apply_look(look, spec)["all"]["parallax"], .37)
+
     def test_preserve_shapes(self):
         spec = b.load(ROOT / "templates" / "stand.json")
         shot = b.merge(spec["all"], spec["shots"]["reads"])
