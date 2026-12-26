@@ -582,24 +582,25 @@ class Film:
         for l in q.get("glows", []): x, y = where(l["at"]); add(page, x, y, l["size"], bgr(l.get("colour", "#FFC46B")) * keyed(l.get("keys", []), f, "power", l.get("power", .3)) * (1 + l.get("flicker", 0) * hand(f, 5, .25)))
         if q.get("dust"): dust(page, q["dust"], f, 7)
         page = self.lab(page, f, q); band = q.get("band", self.words.get("band"))
-        if band and words and self.tl["burn_captions"]: page *= self.veil(band)
+        box = s.get("caption_box", self.tl["caption_box"])
+        if band and words and self.tl["burn_captions"]: page *= self.veil(band, box)
         if words:
             for t in self.tl["texts"]:
                 if t["from"] <= said < t["to"]: label(page, t, said, self.lettering())
         if words and self.tl["burn_captions"]:
             for c in self.tl["captions"]:
-                if c["from"] <= said < c["to"]: caption(page, c, self.tl["caption_box"], said, self.lettering())
+                if c["from"] <= said < c["to"]: caption(page, c, box, said, self.lettering())
         return np.clip(page + .5, 0, 255).astype("u1")
 
-    def veil(self, band):
+    def veil(self, band, box=None):
         """The dark band the captions stand on, as what the picture is multiplied by. It comes in softly a little above the words,
-        with an uneven upper edge. Below them the picture stays that dark down to the bottom of the frame, where the apps put their
-        own buttons anyway: 'below' under 1 lets it come back."""
+        with an uneven upper edge. The image returns below the text unless a shot explicitly requests a longer fade."""
         W, H = self.size
-        band = band if isinstance(band, dict) else {}; key = "band" + json.dumps(band, sort_keys=True)
+        box = box or self.tl["caption_box"]
+        band = band if isinstance(band, dict) else {}; key = "band" + json.dumps([band, box], sort_keys=True)
         if key not in self.kept:
-            box = self.tl["caption_box"]; top, soft = band.get("from", (box[1] - 100) / H), band.get("soft", .07); low = band.get("to", (box[1] + box[3] + 70) / H); yy, xx = np.mgrid[0:H, 0:W].astype("f4"); rough = sample(clouds(1024, 71, 4, 5), xx * .7, yy * 2.4) * band.get("rough", .012)
-            a = step(yy / H + rough, top, top + soft) * band.get("dark", .6); self.kept[key] = (1 - a * (1 - (1 - band.get("below", 1.0)) * step(yy / H, low, low + soft * 2)))[..., None].astype("f4")
+            top, soft = band.get("from", (box[1] - 100) / H), band.get("soft", .07); low = band.get("to", (box[1] + box[3] + 30) / H); yy, xx = np.mgrid[0:H, 0:W].astype("f4"); rough = sample(clouds(1024, 71, 4, 5), xx * .7, yy * 2.4) * band.get("rough", .012)
+            a = step(yy / H + rough, top, top + soft) * band.get("dark", .6); self.kept[key] = (1 - a * (1 - (1 - band.get("below", 0.0)) * step(yy / H, low, low + soft * 2)))[..., None].astype("f4")
         return self.kept[key]
 
     def lab(self, page, f, q):

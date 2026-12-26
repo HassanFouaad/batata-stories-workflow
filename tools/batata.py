@@ -412,7 +412,7 @@ def check_board(ep, r, folder):
     if not shots: r.fail("T1", "there are no shots"); return
     tl, cursor, light = timeline(ep), 0, {}
     SAFE, box, start = f["safe"], ep.get("caption_box") or [0, 0, 9999, 9999], tl["reveal"]["from"]
-    def inside(b): return SAFE[0] <= b[0] and SAFE[1] <= b[1] and b[0] + b[2] <= SAFE[2] and b[1] + b[3] <= SAFE[3]
+    def inside(b): return isinstance(b, (list, tuple)) and len(b) == 4 and all(type(v) in (float, int) and math.isfinite(v) for v in b) and min(b[2:]) > 0 and SAFE[0] <= b[0] and SAFE[1] <= b[1] and b[0] + b[2] <= SAFE[2] and b[1] + b[3] <= SAFE[3]
     def overlap(a, b): return a[0] < b[0] + b[2] and b[0] < a[0] + a[2] and a[1] < b[1] + b[3] and b[1] < a[1] + a[3]
     if not inside(box): r.fail("T4", f"caption_box must sit inside x {SAFE[0]}-{SAFE[2]}, y {SAFE[1]}-{SAFE[3]}")
     for n, s in enumerate(tl["shots"]):
@@ -434,7 +434,11 @@ def check_board(ep, r, folder):
             r.fail("T10", f"{sid}: {s['who']} keeps one pose for {seconds:.1f} s. Change it, or declare a hold with a reason")
         if seconds > f["shot"] and not hold: r.warn("T11", f"{sid} runs {seconds:.1f} s without a declared hold")
         focus = s.get("focus")
-        if focus and overlap(focus, box): r.fail("T4", f"{sid}: the thing to look at sits under the captions")
+        shot_box = s.get("caption_box", box)
+        if "caption_box" in s and (not inside(shot_box) or shot_box[2:] != box[2:]):
+            r.fail("T4", f"{sid}: keep the caption box inside the safe area and preserve its size")
+            shot_box = box
+        if focus and overlap(focus, shot_box): r.fail("T4", f"{sid}: the thing to look at sits under the captions")
         elif focus and not inside(focus): r.warn("T4", f"{sid}: the thing to look at may sit under the phone's own buttons")
         elif not focus and (n == 0 or s["from"] <= start < s["to"]): r.fail("T4", f"{sid}: mark where the eye should land (focus)")
         last = tl["shots"][n - 1] if n else {}

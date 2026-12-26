@@ -228,12 +228,23 @@ class Shots(Stage):
         for planted in (True, False):
             film = self.film([BASE, dict(A, deep=.8, about=[.2, .7], planted=planted)], move=CLOSER); shot, he = film.shots["wall"], self.plates(film)[1]; pairs = [(film.placed(shot, he, f, 270, 480), film.moved(shot, f, 270, 480, 0.0, True)) for f in (24, 48, 71)]
             slid = max(float(np.abs(m @ spot - ground @ spot).max()) for m, ground in pairs); self.assertEqual(slid > .01, not planted, slid); self.assertGreater(pairs[-1][0][0, 0], pairs[-1][1][0, 0] + .05)
-    def test_the_band_is_dark_from_the_captions_down(self):
-        film = self.film([BASE]); dark = film.veil({"from": .5, "to": .7, "soft": .05, "dark": .6})[..., 0]; back = film.veil({"from": .5, "to": .7, "soft": .05, "dark": .6, "below": 0})[..., 0]
+    def test_base_coverage_and_lower_image(self):
+        import framing
+        self.assertEqual(list(framing.bounds(self.film([BASE]))), [])
+        bad = self.film([BASE], move=[{"when": 0, "at": [.5, .7], "zoom": 1}])
+        self.assertEqual([f for sid, f, margin in framing.bounds(bad)], list(range(24, 72)))
+        pixels = np.full((100, 50, 3), 150, np.uint8)
+        pixels[70:, :] = 12
+        self.assertEqual(framing.levels(pixels), (12.0, 1.0))
+        pixels[70:, :25] = 14
+        self.assertEqual(framing.levels(pixels), (13.0, .5))
+
+    def test_the_picture_returns_below_the_words_by_default(self):
+        film = self.film([BASE]); dark = film.veil({"from": .5, "to": .7, "soft": .05, "dark": .6,"below":1})[..., 0]; back = film.veil({"from": .5, "to": .7, "soft": .05, "dark": .6})[..., 0]
         self.assertEqual(float(dark[:228].min()), 1); self.assertTrue(np.allclose(dark[276:], .4)); rows = dark.mean(1); self.assertTrue((np.diff(rows) <= 1e-6).all())
         self.assertTrue(np.allclose(back[276:330], .4)); self.assertTrue(np.allclose(back[-60:], 1))      # below: 0 brings the picture back under the words
     def test_the_band_comes_only_with_the_words(self):
-        film = self.film([BASE], top={"captions": {"band": {"from": .5, "to": .7, "dark": .6}}}); self.assertEqual([[int(film.frame(30, words)[y, 135, 0]) for y in (100, 470)] for words in (True, False)], [[90, 36], [90, 90]])
+        film = self.film([BASE], top={"captions": {"band": {"from": .5, "to": .7, "dark": .6}}}); self.assertEqual([[int(film.frame(30, words)[y, 135, 0]) for y in (100, 300, 470)] for words in (True, False)], [[90, 36, 90], [90, 90, 90]])
         off = self.film([BASE], top={"captions": {"band": {"from": .5, "to": .7, "dark": .6}}}, band=None); self.assertEqual(int(off.frame(30)[470, 135, 0]), 90)      # one shot can do without
 
     # ---- what is laid in one painted frame
@@ -297,7 +308,13 @@ class RealSize(Stage):
         page = film.frame(37, words=False); self.assertEqual((page.shape, page.dtype), ((1920, 1080, 3), np.uint8)); fire, wall, left, right = (page[y - 9:y + 9, x - 9:x + 9].reshape(-1, 3).mean(0) for y, x in ((1110, 540), (300, 540), (1000, 240), (1000, 800)))
         self.assertTrue(fire[2] > 180 and fire[2] > fire[0] + 60, fire); self.assertTrue(left[2] > right[2] + 15 > wall[2] + 15, (left, right, wall)); self.assertLess(page[:4].max(), 40)      # a warm fire, the old pose solid with the new one half there, and black ink at the edge
     def test_the_band_stands_on_the_caption_box(self):
-        dark = self.film([BASE]).veil({"dark": .5})[..., 0]; self.assertEqual(float(dark[:900].min()), 1); self.assertTrue(np.allclose(dark[1110:], .5))      # the box begins at 1040, and the picture stays dark down to the phone's own buttons
+        film = self.film([BASE]); dark = film.veil({"dark": .5})[..., 0]
+        self.assertEqual(float(dark[:900].min()), 1)
+        self.assertTrue(np.allclose(dark[1150:1248], .5))
+        self.assertTrue(np.allclose(dark[1580:], 1))
+        high = film.veil({"dark": .5}, [192, 288, 696, 208])[...,0]
+        self.assertTrue(np.allclose(high[410:490], .5))
+        self.assertTrue(np.allclose(high[1100:], 1))
 
 
 class Between(Stage):

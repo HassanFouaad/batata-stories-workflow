@@ -327,6 +327,12 @@ class Gates(unittest.TestCase):
         self.breaks("T3", lambda e: e["opening"].pop("question"))
     def test_captions_under_the_phone_buttons(self): self.breaks("T4", lambda e: e.update(caption_box=[0, 1388, 1080, 107]))
     def test_captions_over_the_action(self): self.breaks("T4", lambda e: e["shots"][4].update(focus=[400, 900, 300, 300]))
+    def test_invalid_shot_caption_box_is_rejected(self):
+        for invalid in [None, [], [192, 288, 696], [192, 288, 695, 208], [192, 288, 696, -1]]:
+            self.breaks("T4", lambda e: e["shots"][4].update(caption_box=invalid))
+    def test_relocated_caption_must_clear_action_and_phone_controls(self):
+        self.breaks("T4", lambda e: e["shots"][4].update(caption_box=[192, 288, 696, 208], focus=[300, 310, 200, 160]))
+        self.breaks("T4", lambda e: e["shots"][4].update(caption_box=[192, 1460, 696, 208]))
     def test_opening_without_a_focus(self): self.breaks("T4", lambda e: e["shots"][0].pop("focus"))
     def test_one_drawing_in_five_shots(self):
         def reuse(e):
