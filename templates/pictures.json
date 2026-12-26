@@ -1,5 +1,5 @@
 {
-  "about": "Every picture the film needs, planned before the first one is painted. One row is one picture. 'name' is what inbox take is given, so reads-a becomes art/plates/reads-a.jpg: small letters, digits and hyphens. 'shot' is the shot's id on the board, or a list of ids when one picture serves several shots. 'ask' is the whole request in the words that are sent to the painter. Two moments of one shot are two pictures, NAME-a and NAME-b. 'look' names the look in library/looks.json and 'tail' closes every request. Replace both example rows. direction/painting.md, step 3, says how many pictures a film needs.",
+  "about": "Every picture the film needs, planned before the first one is painted. One row is one picture. 'name' is what inbox take is given, so reads-a becomes art/plates/reads-a.jpg: small letters, digits and hyphens. 'shot' is the shot's id on the board, or a list of ids when one picture serves several shots. 'ask' is the whole request in the words that are sent to the painter. Two moments of one shot are two pictures, NAME-a and NAME-b. 'look' names the look in library/looks.json and 'tail' closes every request. Replace the example rows. Plan the uncovered background, moving parts and drawn extremes before ordering any pictures. direction/painting.md, step 3, says how many pictures a film needs.",
   "look": "dark-novel",
   "tail": "Vertical 9:16. Paint right to all four edges. Carry worn stone steps, reflected light and cast shadows through the lower third. Keep a quiet patch of textured stone behind the captions. No matte, empty band, text, signature or border.",
   "pictures": [
@@ -7,6 +7,11 @@
       "name": "reads-a",
       "shot": "reads",
       "ask": "A close shot at eye level on the stone stairs of an old Cairo house at night, 1962. A postman of about fifty, broad, with a thick grey moustache and a worn blue uniform jacket with one button missing, sits on a step and holds a blank sheet of paper in both hands, close to a small brass oil lamp that stands on the step at the right. His lips are parted as if he speaks the words aloud, his eyes follow lines that are not there, his brow is worried. The lamp lights his face, both hands and the paper from the right in hot amber, the left half of his face sinks into blue-black shadow, and his shadow falls on the wall behind him. His face is in the upper third of the picture, the paper and the hands just under it. His hips rest on the step, elbows clear of the knees. Each thumb pins an upper corner, fingers behind the page. The steps continue to the lower edge."
+    },
+    {
+      "name": "reads-glance",
+      "shot": "reads",
+      "ask": "Use the accepted reading pose and exact crop. Draw the gaze lifting past the paper toward the doorway. Keep eyelids anatomically consistent, preserve the jaw, paper corners, two thumb contacts, seated weight, lamp and masonry. Only the eyes and brows change."
     },
     {
       "name": "reads-b",
@@ -24,7 +29,16 @@
       "action": "The reader notices someone beyond the page. Eyes lead; the forearms lower the page and settle. Hips stay on the step.",
       "continuity": "Keep paper width, both grips, camera side, lamp and shadow. Leave clean wall behind the page.",
       "crop": "Check both extremes and every intermediate against the real words. Keep the stone visible below.",
-      "test": "Record inspected hardest proof and frames before ordering the remaining pictures."
+      "test": "Record inspected hardest proof and frames before ordering the remaining pictures.",
+      "beat": "Decision. The reader realizes someone is watching.",
+      "planes": [
+        "Rear wall and stairs, with uninterrupted texture behind the person",
+        "Seated reader with the paper and hands together in each pose",
+        "Lamp on the right, with a fixed wick and light falloff"
+      ],
+      "timing": "Example at 24 fps. Hold the lowered gaze through frame 23. Draw the eyes lifting at 24. Cut to the lowered page at 30. Hold the result to 48. Adjust to the voice.",
+      "visible_change": "The eyes clear the page first. The paper drops below the chin. Keep the seated hips and lamp base fixed.",
+      "effects": "One wick flicker in the lit area. Leave the decision readable with the light frozen."
     }
   }
 }

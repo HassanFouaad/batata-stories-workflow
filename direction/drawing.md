@@ -13,7 +13,7 @@ Go through them with every painting, before anybody else sees it. The owner made
 | 3 | **Is the light on the bodies strong, with real shadows?** | Find on each body the lit side, the dark side, the thin cold rim, and the shadow on the ground | Add the light sentence below |
 | 4 | **Do faces and poses tell the story without sound?** | Cover the text and say what each person wants. Then ask somebody who doesn't know the story | Rewrite the verb and the face, not the scenery |
 | 5 | **Do hair, skin and cloth have detail?** | Zoom in: `--crop` round one face and one shoulder. Look for strands, lines, sweat, dust, folds. On the body too, not only on the face | Add the skin sentence below |
-| 6 | **Do at least three things move besides the camera?** | `stand alive` names them | [Motion](motion.md) |
+| 6 | **What changes for the viewer?** | Freeze the camera and hide effects to check a gesture. For a reveal, compare what the foreground hides at the start and uncovers at the end. Check the face and straight edges for distortion. | [Motion](motion.md) |
 | 7 | **Are place and people the same as in the shot before?** | Lay both pictures side by side. Same hair, same clothes, same door, same side for the lamp and the moon? | Point back: "the same stairs as in your picture of …" |
 | 8 | **Do the Arabic captions read correctly?** | Zoom in on one finished frame. The letters must be joined and run from right to left. Once they came out apart and backwards | Set text with `stand` on this computer, never with another tool |
 

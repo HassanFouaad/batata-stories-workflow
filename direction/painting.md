@@ -130,7 +130,8 @@ This is a whole shot, as it stands in `templates/stand.json`: a frame, a paintin
   "reads": {
    "frame": {"at": [0.5, 0.52], "zoom": 1.06},
    "plates": [
-    {"file": "art/plates/reads-a.jpg", "part": "postman", "until": 30},
+    {"file": "art/plates/reads-a.jpg", "part": "postman", "until": 24},
+    {"file": "art/plates/reads-glance.jpg", "part": "postman", "when": 24, "until": 30},
     {"file": "art/plates/reads-b.jpg", "part": "postman", "when": 30},
     {"lamp": {"at": {"on": [0.72, 0.38]}, "size": 34}}
    ],
@@ -139,7 +140,7 @@ This is a whole shot, as it stands in `templates/stand.json`: a frame, a paintin
  }}
 ```
 
-Hold the reading pose for 30 frames and cut to the lifted gaze. Keep the lamp attached to its wick.
+Hold the reading pose for 24 frames. Let the eyes lead for six frames before the page lowers. Keep the lamp attached to its wick.
 
 Do the hardest shot first. If that one works, the others will.
 

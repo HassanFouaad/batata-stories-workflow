@@ -42,7 +42,7 @@ The checker needs Python 3.9 or later and nothing else. FFmpeg adds the checks o
 
 ## What the tool can't tell you
 
-It can prove that a source was recorded, that a caption fits, that three things move in a shot and that a review belongs to this exact video. It can't tell whether a source is honest, a painting is good, a joke is funny or anybody will care. The skills and the reviewer are there for that, and the audience has the last word.
+The checker can confirm that a source is recorded, that captions fit, that a review matches the file and that the new template avoids image warping. It cannot judge whether the viewer understands the action. Watch the shot and record what actually changed.
 
 ## Working from text only
 

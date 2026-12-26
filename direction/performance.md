@@ -25,9 +25,9 @@ In any other order it reads as a puppet. Break the order only for a shock.
 
 Put the biggest feeling in the smallest movement. Show the person hearing the news as well as the one saying it.
 
-A hold needs a reason in `hold`. Even in a hold, three things move besides the camera. When a person is present, one must be that person. A lifted chest, a lamp flame and its wavering light can keep a quiet shot alive. Check `stand FOLDER alive`, then look at the picture: the viewer must see the movements.
+Name the reason for stillness in `hold`. A listener can stay absolutely still while someone passes in front of them. Let one change carry the beat. Keep faces and clothes at their drawn proportions.
 
-If someone stays on screen longer than 1.2 seconds in a reel or 3 seconds in a chapter, show the change from `pose_from` to `pose_to` unless there's a reason to hold. Paint two poses of the same `part`, or give a layer or a `stir` a single `go` timed to the decision. Breathing alone won't play it. [Motion](motion.md) shows how.
+For an action, draw the preparation, contact and result. Use separate rigid pieces for movement that preserves the silhouette. If the grip, foreshortening or expression changes, supply another drawing. [Motion](motion.md) shows how.
 
 A joke needs a straight face. Wait 10 or 12 frames after the line before anybody reacts.
 

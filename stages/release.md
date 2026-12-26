@@ -21,6 +21,8 @@ $film = "stories/my-story/reel"
 
 `facebook` uses `candidate`, stops at the first frame of the like shot and fades the audio out. It records `file`, `sha256`, `made_from` and `frames` in each planned Facebook and Instagram row. With `captions.srt` present it also writes `captions-facebook.srt`. Check the shorter ending, sound and subtitle file: the answer and paper fold must survive, with no trace of the ask. Preserve each version and its subtitles. If the master changes, review the new master, then make and check a new shorter version.
 
+For Facebook uploads, keep the working subtitle file intact. Copy the matching short Arabic track beside meta.mp4 as **meta.ar_AR.srt**. Facebook expects filename.locale.srt. The en_US example is for English. Also save meta-transcript.txt as plain paragraphs from the short track, with no cue numbers or times. Check the final cue against the shorter cut and confirm acceptance in the uploader. [Meta caption documentation](https://developers.facebook.com/docs/graph-api/reference/video/captions/)
+
 ## HOLD
 
 Leave `release.owner_permission` empty. Clear every other issue. At L2, `next` normally picks a source from the finished file's fingerprint for the owner to open before saying yes. If the exact creator-supplied reel has the explicit research opt-out, `next` reports that choice instead. The remaining safeguards still apply.

@@ -35,7 +35,7 @@ It's locked unless somebody decides something. Then choose one: push in when a t
 
 - Cut on a movement. Leave the first shot during it and enter the next one two frames later in the same movement.
 - Going right to left is going forward, the way we read. Keep each person on their own side until the turn.
-- Before the turn, take away: fewer things in the frame, smaller movements, less sound. Keep [three things moving](motion.md) besides the camera, including the person when someone's there.
+- Before the turn, simplify the frame and quiet the sound. Leave the important silhouette readable. Choose a [hold, action or reveal](motion.md).
 - After it, hold longer than feels right.
 
 ## Read the board twice

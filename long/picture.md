@@ -26,7 +26,7 @@ Use the film's [look](../direction/looks.md) in every chapter's `pictures.json` 
 
 Avoid three shots in a row of the same kind, including across joins. Count the share by **frames** over the whole film: at least 12 percent `acted`, no kind over 45 percent. These are our pacing rules.
 
-Spend the acting where people decide something: the opening, the reversal and the answer. In every kind, three things move besides the camera. One is the person when somebody's there. For a person in a shot longer than three seconds, show a change of pose or a deliberate move with `go`, or give a real reason in `hold`. A hold still needs motion.
+Spend the acting where people decide something. Plan distinct poses at the opening, reversal and answer. State the reason for each hold and what the viewer discovers during it. Keep a separate background behind anything that moves.
 
 ```json
 {"shots": [{"id": "s1", "from": "0", "to": "w9-2", "kind": "place", "place": "stairwell", "size": "wide", "angle": "front", "focus": [820, 300, 280, 360],

@@ -49,7 +49,7 @@ The film doesn't have to look like paper. Never mix two looks to be interesting.
 
 **Ask for:** one real person, large, with a face that shows how it feels, and round close-ups with a double outline: skin, a hair, a germ. Ask for all of them in the upper half, beside and above the head. Carry painted detail below the captions.
 **The stand adds:** a clean cream page and a strip of dark ink under the captions. No dust, because light can't shine on a pale page.
-**Watch out:** dust, beams, embers and sparks don't show here. `puff`, `chips`, `smoke`, a `lamp` painted against something dark, and `stir` do. Bring the round close-ups in one at a time, when the voice names them. The recipe is below. Keep the page's top edge out of the frame. Past the painting the stand shows its own cream, and the join is visible.
+**Watch out:** bright particles disappear on pale paper. Bring one detail into view when the voice names it. Keep the page edges outside the crop.
 
 ### Inked comic, `ink-comic`
 
@@ -61,7 +61,7 @@ The film doesn't have to look like paper. Never mix two looks to be interesting.
 
 **Ask for:** every tone built from fine curved lines, sepia ink on tan paper, colour only in the fire and in the red thing.
 **The stand adds:** a brown page, dark edges, very little glow.
-**Watch out:** fine lines shimmer when they move. Keep the camera slow and the zoom under 1.1, and let `stir` be small, 0.006. It isn't a real picture from the time, so never call it one and never put a date on it as if it were.
+**Watch out:** fine lines shimmer during a move. Keep the camera slow and the zoom under 1.1. Label the drawing as an illustration if its date might be mistaken for evidence.
 
 ### Black and white noir, `noir`
 
@@ -109,7 +109,7 @@ The film doesn't have to look like paper. Never mix two looks to be interesting.
 
 **Ask for:** flat opaque colours, fine dark outlines, a deep blue night with small gold stars, gold leaf for the fire.
 **The stand adds:** a dark page, light edges, a small glow.
-**Watch out:** the space is tilted, so nothing stands straight behind anything else. Use one painting with `stir` or two poses, and don't cut it into layers. Never ask for a holy person or for verses.
+**Watch out:** the tilted perspective makes depth hard to match. Use a deliberate hold or two separately drawn poses. Never ask for a holy person or verses.
 
 ## A page that thinks
 
@@ -156,8 +156,8 @@ It's laid twice. The first one is black and blurred, a little lower: that's its 
 ```json
 {"shots": {"skin": {
   "plates": [
-   {"file": "art/plates/page-empty.jpg", "part": "man", "stir": [{"at": [0.5, 0.56], "reach": 0.22, "size": 0.01, "every": 66}]},
-   {"file": "art/layers/skin.png", "part": "circle", "about": [0.22, 0.26], "when": "w14", "breathe": {"size": 0.01, "every": 40},
+   {"file": "art/plates/page-empty.jpg", "part": "man"},
+   {"file": "art/layers/skin.png", "part": "circle", "about": [0.22, 0.26], "when": "w14",
     "go": [{"when": "w14", "size": 0.1}, {"when": "w14+8", "size": 1.0, "ease": "over"}]}
   ]}}}
 ```

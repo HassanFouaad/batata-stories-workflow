@@ -121,7 +121,7 @@ Write `"claims": "../claims.json"` in both records to share the research. The pe
 | A spoken line, or the recording | Word times, captions, every cue, the review | Record, time the words, `words`, `frames`, `stand film`, `review` |
 | A person or the look | Their paintings, the critic's card, the review | New words in `cast.json` and `pictures.json`, paint again under new names, then the next row |
 | One painting | The critic's card, the review | `inbox take` under a new name. Give it a row in `pictures.json` and in `assets`, and put the name in `stand.json`. Then `stand between`, `stand card`, the critic, `stand film`, `review` |
-| A line in `stand.json`: a move, a lamp, a `stir` | The review | `stand still`, `stand shot`, `stand film`, `review`. After a change to `over`, `on` or `ease`, also `stand between` and a new card |
+| A change to a pose, light, depth plane or camera move in `stand.json` | The review | Inspect the changed shot and both joins. Update the drawing card if its inputs changed. Render and review the new film. |
 | The start or end of a shot | The review | `frames`. Look at every `when` in that shot, because they count from its start. Then `stand film`, `review` |
 | Only the sound | The review | `stand mix`, `stand film`, review voice and loudness |
 | Title, cover or description | Nothing in the film | `check --to pick` |
