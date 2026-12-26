@@ -577,6 +577,16 @@ class Timing(unittest.TestCase):
     def test_subtitle_file(self):
         ep = {"fps": 24, "words": [{"id": "w1", "t": "راح", "in": 0.5, "out": 0.9, "g": 1}, {"id": "w2", "t": "البيت", "in": 1.0, "out": 1.5, "g": 1}]}
         self.assertEqual(b.srt(b.captions(ep), 24), "1\n00:00:00,500 --> 00:00:01,792\nراح البيت\n")
+    def test_insert_trims_only_the_caption_tail(self):
+        shot = {"from": "w1.out", "clear_caption": True}
+        ep = {"fps": 24, "words": [{"id": "w1", "t": "البيت", "in": .5, "out": 1.5, "g": 1}], "shots": [shot]}
+        self.assertEqual(b.captions(ep)[0]["to"], 36)
+        shot["from"] = "w1.out-1"
+        self.assertEqual(b.captions(ep)[0]["to"], 43)
+        shot["from"] = "w1.out+3"
+        self.assertEqual(b.captions(ep)[0]["to"], 39)
+        shot.pop("clear_caption")
+        self.assertEqual(b.captions(ep)[0]["to"], 43)
 
 
 class Guides(unittest.TestCase):

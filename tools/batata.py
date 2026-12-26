@@ -222,8 +222,12 @@ def groups(words):
 def captions(ep):
     """Every caption carries all its words from the start. The renderer hides each one until 'at'."""
     out, all_groups, fps = [], groups(ep.get("words", [])), ep["fps"]
+    cuts = sorted(at(ep, s["from"]) for s in ep.get("shots", []) if s.get("clear_caption") is True)
     for n, g in enumerate(all_groups):
-        stop = first_frame(g[-1]["out"], fps) + round(0.3 * fps)
+        spoken_end = first_frame(g[-1]["out"], fps)
+        stop = spoken_end + round(0.3 * fps)
+        # A silent insert can trim the reading tail, never the word itself.
+        stop = next((cut for cut in cuts if spoken_end <= cut < stop), stop)
         if n + 1 < len(all_groups): stop = min(stop, first_frame(all_groups[n + 1][0]["in"], fps))
         out.append({"from": first_frame(g[0]["in"], fps), "to": stop,
                     "words": [{"t": w["t"], "at": first_frame(w["in"], fps), "key": bool(w.get("key"))} for w in g]})
