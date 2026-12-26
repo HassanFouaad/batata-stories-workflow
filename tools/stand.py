@@ -406,6 +406,9 @@ class Film:
         for s in self.tl["shots"]:
             if long and s["id"] in long: s = dict(s, to=s["from"] + long[s["id"]], real_to=s["to"])      # one shot shown longer than the film gives it
             spec = merge(self.spec.get("all", {}), self.spec.get("shots", {}).get(s["id"], {}))
+            issues = batata.shape_issues(spec)
+            if issues:
+                raise SystemExit(f"{s['id']}: preserve painted shapes. " + ", ".join(issues))
             if spec.get("plates"): spec = dict(spec, plates=[x for p in spec["plates"] for x in ready(p, self.size[1])])
             d = self.dir / "drawn" / s["id"]; take = load(d / "take.json") if not spec.get("plates") and all((d / f"{n}.json").exists() for n in ("take", "report", "anchors")) else None; self.shots[s["id"]] = dict(s, dir=d, take=take, report=load(d / "report.json") if take else {}, cams=load(d / "camera.json") if (d / "camera.json").exists() else {}, points=load(d / "anchors.json") if take else {}, spec=self.timed(spec, s["from"], s["to"]))
             plates = self.shots[s["id"]]["spec"].get("plates", []); poses = [p for p in plates if "file" in p and p.get("part")]

@@ -516,6 +516,19 @@ class Painted(unittest.TestCase):
     def test_layer_cut_from_a_painting_needs_no_note(self):
         (self.folder / "art" / "layers").mkdir(); (self.folder / "art" / "layers" / "s3-man.png").write_bytes(b"cut out")
         self.edit("stand.json", lambda s: s["shots"]["s3"]["plates"].append({"file": "art/layers/s3-man.png", "bob": {}})); [p.unlink() for p in self.folder.glob("drawings-*.json")]; card(self.folder); self.assertEqual(self.codes(), set())
+    def test_preserve_shapes(self):
+        spec = b.load(ROOT / "templates" / "stand.json")
+        shot = b.merge(spec["all"], spec["shots"]["reads"])
+        self.assertTrue(shot["preserve_shapes"])
+        self.assertFalse(b.shape_issues(shot))
+        for key in ("stir", "over", "breathe"):
+            p = {"file": "art/plates/s3-a.jpg", key: 1}
+            self.assertTrue(b.shape_issues(dict(shot, plates=[p])))
+            self.assertFalse(b.shape_issues({"plates": [p]}))
+        self.edit("stand.json", lambda s: s["shots"]["s3"].update(preserve_shapes=True))
+        self.stand([{"file": "art/plates/s3-a.jpg", "stir": [{"size": .01}]}])
+        self.assertIn("D4", self.codes())
+
     def test_still_picture_is_not_a_shot(self): self.stand([{"file": "art/plates/s3-a.jpg"}]); self.assertIn("D4", self.codes())
     def test_fire_and_dust_do_not_make_a_person_live(self): self.stand([{"file": "art/plates/s3-a.jpg"}, {"fire": {"at": {"on": [.5, .5]}}}, {"dust": {}}]); self.assertIn("D4", self.codes())
     def test_one_pose_where_the_board_wants_two(self):

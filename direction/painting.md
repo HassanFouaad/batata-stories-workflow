@@ -47,7 +47,7 @@ Keep the order. Each step costs less than the one after it, so a mistake found e
 | 4 | Prove the hardest move, then paint the set | the painter | 4 pictures in 4 to 5 minutes |
 | 5 | Bring them in, judge them, measure them | `inbox take`, `look sheet --grid` | seconds |
 | 6 | Write every shot | `stand.json` | |
-| 7 | Draw the pictures between two poses, count what moves | `stand between`, `stand alive` | about 2 seconds a picture |
+| 7 | Check how the pose or reveal changes the shot | `stand alive` and a short proof | during layout |
 | 8 | Look, fix, look again | `stand still`, `stand shot` | 2 seconds a frame, 20 for a shot of 4 seconds |
 | 9 | Read all wordless pages yourself | `stand board` | half a minute |
 | 10 | Count visible fingers yourself | `stand card` | |
@@ -125,14 +125,13 @@ This is a whole shot, as it stands in `templates/stand.json`: a frame, a paintin
 
 ```json
 {"look": "dark-novel",
+ "all": {"preserve_shapes": true},
  "shots": {
   "reads": {
    "frame": {"at": [0.5, 0.52], "zoom": 1.06},
    "plates": [
-    {"file": "art/plates/reads-a.jpg", "part": "postman", "until": 30,
-     "stir": [{"at": [0.42, 0.44], "reach": 0.22, "size": 0.01, "every": 72}]},
-    {"file": "art/plates/reads-b.jpg", "part": "postman", "when": 30, "over": 10, "ease": "slow_in",
-     "stir": [{"at": [0.42, 0.44], "reach": 0.22, "size": 0.01, "every": 72}]},
+    {"file": "art/plates/reads-a.jpg", "part": "postman", "until": 30},
+    {"file": "art/plates/reads-b.jpg", "part": "postman", "when": 30},
     {"lamp": {"at": {"on": [0.72, 0.38]}, "size": 34}}
    ],
    "move": [{"when": 0.0, "at": [0.5, 0.5], "zoom": 1.0}, {"when": 1.0, "at": [0.48, 0.5], "zoom": 1.08}]
@@ -140,18 +139,18 @@ This is a whole shot, as it stands in `templates/stand.json`: a frame, a paintin
  }}
 ```
 
-Read it aloud: the postman reads for 30 frames and his chest rises and falls. Then he looks up, and that takes 10 frames. The lamp on the painted wick flickers and lights him. The camera comes closer the whole time. The dust and the dark edges come from the look, so they aren't written here.
+Hold the reading pose for 30 frames and cut to the lifted gaze. Keep the lamp attached to its wick.
 
 Do the hardest shot first. If that one works, the others will.
 
-### 7. Draw the pictures between the poses, and count
+### 7. Check what changes in the shot
 
 ```powershell
-.\Batata.ps1 stand $film between
+
 .\Batata.ps1 stand $film alive
 ```
 
-`between` draws the pictures that carry a figure from one pose to the next, wherever a later pose has an `over`. Run it again after you change `over`, `on`, `ease` or a painting. It only draws what's missing, and when it runs for the whole film it moves pictures nobody asks for any more to `art/layers/between/unused`. `alive` names what moves in each shot besides the camera. Fewer than three is a still picture, and a still picture isn't a shot.
+`alive` lists moving elements. Verify that the action reads, or that the reveal changes what we know. New projects keep `preserve_shapes` enabled. The legacy `between` command is for reproducing old projects only.
 
 ### 8. Look, fix, look again
 
@@ -200,9 +199,9 @@ Run `runtime/studio/Scripts/python.exe -B workflow/tools/framing.py stories/my-s
 
 Use one of them in every shot with a person. Fire and dust don't make a person live.
 
-**Two poses.** Two paintings of the same shot are two plates with the same `part`. The later one's `when` is the earlier one's `until`, exactly the same number. With `over` on the later one, `stand between` draws the pictures from one to the other. A small move, a head that lifts or two steps closer, comes out as real drawing. A hand that travels far smears. Give a far move only 6 to 8 frames, so it reads as speed, or paint the moment in the middle as a third pose. Without `over` the pose changes in one clean cut.
+**Two poses.** Paint matching poses with the same `part`. End the first with `until` where the next starts with `when`. Draw intermediate poses when needed, or make a clear cut to a closer view.
 
-**One painting and `stir`.** Soft round spots of one painting move by themselves: a chest that breathes, a head that sinks, cloth in the wind. With `every` the spot swings to and fro. With `go` it moves once, and that counts as acting. [Motion](motion.md) has the amounts that hold.
+**Held painting.** Explain the hold. Preserve the contours and reveal new information with a separate foreground plane.
 
 **When a figure has to move apart from the place**, for example a guard in the foreground that the camera slides past, cut it out. Ask the painter for the same picture with nobody in it ([painter](../skills/painter.md)), bring it in as `gate-empty`, then:
 
@@ -218,7 +217,7 @@ Whatever differs between the two becomes `art/layers/guard-a.png`, with the shad
    "plates": [
     {"file": "art/plates/gate-empty.jpg"},
     {"fire": {"at": {"on": [0.63, 0.54]}, "size": 100, "wide": 1.5}},
-    {"file": "art/layers/crew-a.png", "part": "crew", "deep": 0.3, "about": [0.38, 0.76], "breathe": {"size": 0.004}},
+    {"file": "art/layers/crew-a.png", "part": "crew", "deep": 0.3, "about": [0.38, 0.76], "planted": true},
     {"file": "art/layers/guard-a.png", "part": "guard", "deep": 0.5, "about": [0.86, 0.93], "planted": true, "sway": {"turn": 0.3, "every": 64}}
    ],
    "move": [{"when": 0.0, "at": [0.5, 0.5], "zoom": 1.0}, {"when": 1.0, "at": [0.5, 0.49], "zoom": 1.06}]
@@ -290,16 +289,16 @@ The first picture in the list is the ground of the shot. All the others are fitt
 | `part` | | the figure's name. Two plates with one `part` are two poses of one person |
 | `when`, `until` | the whole shot | the first frame it's there, and the first frame it's gone |
 | `fade` | 1 | in how many frames it comes and goes. 1 is a clean cut |
-| `over` | none | on a later pose: in how many frames the figure gets there through drawn pictures. It's whole that many frames after its `when`, so leave room for that |
+| `over` | none | legacy pose interpolation only |
 | `on` | 2 | with `over`: how many frames each drawn picture stays. Two is how drawn films do it |
 | `ease` | `soft` | with `over`: how the change runs. `line` for a walk |
 | `lift` | 8 | with `over`, for cut-out layers only: how different a spot must be to belong to the figure. Lower it when parts are missing, raise it when wall comes along |
 | `past` | no | `{"sides": "b", "soft": 0.07}`: the picture runs out into the page at these sides, `l r t b`. `true` is all four |
-| `stir` | none | a list of soft spots that move, see below |
+| `stir` | none | legacy local deformation only |
 | `go` | none | the whole layer moves once: rows of `when`, `shift` `[across, down]` in parts of the picture, `size` (1 is as painted), `turn`, `ease` |
 | `bob` | none | the rise and fall of a walk: `{"high": 0.004, "every": 24}`. `every` is two steps |
 | `sway` | none | a slow turn to and fro: `{"turn": 0.4, "shift": 0, "every": 80}` |
-| `breathe` | none | a slow swell of the whole layer: `{"size": 0.006, "every": 84}` |
+| `breathe` | none | legacy scaling only |
 | `about` | `[0.5, 1]` | the spot a layer turns and grows about, and stands on. For a figure: between the feet |
 | `deep` | 0 | how near a layer is. 0 is the far wall, 1 is right in front of the camera |
 | `planted` | no | `true` keeps the `about` spot on its place on the ground while the camera moves |
@@ -308,9 +307,9 @@ The first picture in the list is the ground of the shot. All the others are fitt
 | `gain` | 1 | brighter, darker or warmer (`[1.1, 1, 0.9]`), so paintings made apart belong together |
 | `haze` | none | `{"colour": "#0A1222", "much": 0.25}`: night air in front of a far layer |
 
-`bob`, `sway` and `breathe` also take `seed`, any number. Give two people different ones, or they breathe together like a choir.
+A moving layer needs a reason to move. Keep the background separate and check the exposed edges.
 
-### A spot in `stir`
+### Legacy records only — a spot in `stir`
 
 | Key | Left out | What it does |
 |---|---|---|
@@ -370,8 +369,8 @@ The plates in their order. Then mist, beams, flying things, flames, glows and du
 | D1 | each person has `who`, `only_his` and one real reference, and no two are alike | Change age, weight, height or hair. Twins confuse a viewer at once |
 | D2 | the plan: every shot has a planned picture, every painting in use is in the plan, every `ask` is written in full, `proofs.animatic` and `animatic` are filled | Pictures asked for one at a time don't match. A plan is how a film gets one place and one light |
 | D3 | every shot has a painting, every file is there, and every painting is exactly as it arrived | Bring it in with `inbox take`. A painting that was changed by hand has lost its proof of where it came from |
-| D4 | three things move besides the camera, and a figure is one of them when somebody is in the shot | A fire counts as two, its flame and its light. So does a lamp. Dust, mist, a beam and each flying kind count as one. Add a pose or a `stir` |
-| D5 | somebody who is on screen longer than 1.2 seconds, with no `hold`, really does something | Paint the second pose, or give a `stir` or the layer a `go`. Breathing alone isn't acting |
+| D4 | New stands preserve shapes | Remove stir, breathe and over from paintings. Use a motivated reveal or cut. |
+| D5 | A person acts or holds for a reason | Draw a distinct pose, move a separate layer or explain the hold. |
 | D6 | you completed the self-review card for exactly these paintings | No exception is possible. Run `stand card` again after every new painting |
 | M3, M2 | a cut-out figure doesn't slide on its ground | Declare a contact between `SHOT.PART` and `SHOT.PART.ground`, as in the example above, and run `stand anchors`. Leave out frames in which it walks or sways sideways. A film of whole paintings has no layer that could slide, and says so once |
 | M1, A1, A2 | three moving tests reviewed by you, and rights for every file | [Review and learning](../stages/review-and-learning.md) |
@@ -388,11 +387,11 @@ The exception for a film of whole paintings, in the record:
 |---|---|---|
 | Two flames, one over the other | The painter painted a flame, and the stand's flame lies beside it or is smaller | Read the wick off the grid, put `on` exactly there, and make `size` as high as the painted flame. A flame that takes 0.03 of the painting's height is 0.03 × 1920 = 58 |
 | A flame that floats on a wall | The spot was guessed, or `on` was left out, so it doesn't move with the painting | Fire only where a lamp, a torch or a fire basket is painted |
-| A smear between two poses | A hand or a head travels too far in one change | `over` 6 to 8, or paint the moment in the middle |
-| Two half-transparent people at once | The poses fade into each other | Run `stand between`. Without `over`, leave `fade` out: a clean cut is better than a ghost |
+| A smear between two poses | Automated interpolation | Cut or paint a breakdown pose. |
+| Two half-transparent people at once | Overlapping fades | End one pose on the frame the next begins. |
 | Feet that slide on the ground | A near layer moves more than the wall behind it | `"planted": true` with `about` between the feet |
-| A face that swims like rubber | A `stir` spot that's too strong, or lies on the face | Middle of the spot on the chest, `size` 0.01, `reach` 0.2 |
-| The whole crowd breathes together | One rhythm for all | Different `every` and `seed` for each |
+| A face that swims like rubber | Local deformation | Remove deformation and draw the changed expression. |
+| The whole crowd breathes together | Artificial scale cycles | Hold the crowd and isolate one reaction. |
 | A caption on a face or on hands | The painting stands in the middle of the frame | Do the framing arithmetic, for the start and for the end of the move |
 | Long stripes at an edge | The window runs past the painting | Bring the camera inside the painting and retest |
 | White corners, a pale border, a torn page | The painter thought of paper | Ask again and say it: the edges fall into black ink, no white corners. `ink` 1 hides a thin border, not a corner |

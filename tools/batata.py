@@ -518,6 +518,13 @@ def painted(folder):
     if spec.get("look") and looks.is_file(): spec = merge(load(looks).get(spec["look"], {}).get("stand", {}), spec)
     return {n: merge(spec.get("all", {}), s) for n, s in spec.get("shots", {}).items()}
 
+def shape_issues(q):
+    """The new stand template opts in. Keep historical records reproducible."""
+    if not q.get("preserve_shapes"):
+        return []
+    return [f"{p['file']} uses {k}" for p in q.get("plates", []) if "file" in p
+            for k in ("stir", "breathe", "over") if p.get(k)]
+
 def moving(q):
     """What moves in a painted shot besides the camera, by name. A painted figure that moves by itself or changes its pose is
     written «figure: …». Those count most: fire and dust alone don't make a person live. A fire is one thing and the light it
@@ -560,6 +567,16 @@ def check_painted(ep, r, folder, shots):
             elif name.startswith("art/plates/") and (not note.is_file() or load(note).get("sha256") != sha(pic)): r.fail("D3", f"{sid}: {name} has no note of where it came from, or was changed after it arrived. Bring a painting in with inbox.py take, and never touch it by hand")
             elif name.startswith("art/plates/") and rows and pic.stem not in names: r.fail("D2", f"{sid}: {name} was painted without being planned. Add it to pictures.json")
         lives, parts = moving(q), [p["part"] for p in layers if p.get("part")]
+        if q.get("preserve_shapes"):
+            for problem in shape_issues(q):
+                r.fail("D4", f"{sid}: {problem}. Draw a pose, move a separate rigid part or cut.")
+            poses = any(len({p["file"] for p in layers if p.get("part") == part}) > 1 for part in parts)
+            travel = any(len(p.get("go") or []) > 1 for p in layers)
+            if s.get("who") and empty(s.get("hold")) and not (poses or travel):
+                r.fail("D5", f"{sid}: show a pose change or an independent movement, or explain the held pose.")
+            if not (poses or travel or lives or len(q.get("move") or []) > 1 or not empty(s.get("hold"))):
+                r.fail("D4", f"{sid}: give the still composition a purpose or plan a reveal.")
+            continue
         if len(lives) < 3: r.fail("D4", f"{sid}: {len(lives)} things move besides the camera ({', '.join(lives) or 'nothing'}). Three is the least: a still picture isn't a shot")
         if s.get("who") and not any(x.startswith("figure: ") for x in lives): r.fail("D4", f"{sid}: {s['who']} is in it and no part of them moves. Give the figure a second pose, or stir a part of the painting")
         acted = len(set(parts)) < len(parts) or any("go" in p or any("go" in x for x in p.get("stir", [])) for p in layers)

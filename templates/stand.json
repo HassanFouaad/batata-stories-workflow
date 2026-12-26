@@ -1,16 +1,14 @@
 {
  "about": "What the camera stand does with every shot. direction/painting.md explains each key and lists all the others. 'look' names a look in library/looks.json: it brings the colours, the edges and dust; retain painted detail below captions. 'all' lies under every shot. Each shot is written under its id from the board, and its 'plates' are laid in this order: the painting first, then whatever is in front of it. Places such as 'at' and 'on' are parts of the painting from 0 to 1, across and then down: read them off look sheet with --grid. A whole number in 'when' counts frames from the start of the shot (24 a second), 0.0 to 1.0 is a part of the shot, and a text is a cue such as w12+4. Replace the example shot: a man reads by a lamp, stops at frame 30 and looks up.",
  "look": "dark-novel",
- "all": {},
+ "all": {"preserve_shapes": true},
   "captions": {"band": null, "thick": 7},
  "shots": {
   "reads": {
    "frame": {"at": [0.5, 0.52], "zoom": 1.06},
    "plates": [
-    {"file": "art/plates/reads-a.jpg", "part": "postman", "until": 30,
-     "stir": [{"at": [0.42, 0.44], "reach": 0.22, "size": 0.01, "every": 72}]},
-    {"file": "art/plates/reads-b.jpg", "part": "postman", "when": 30, "over": 10, "ease": "slow_in",
-     "stir": [{"at": [0.42, 0.44], "reach": 0.22, "size": 0.01, "every": 72}]},
+    {"file": "art/plates/reads-a.jpg", "part": "postman", "until": 30},
+    {"file": "art/plates/reads-b.jpg", "part": "postman", "when": 30},
     {"lamp": {"at": {"on": [0.72, 0.38]}, "size": 34}}
    ],
    "move": [{"when": 0.0, "at": [0.5, 0.5], "zoom": 1.0}, {"when": 1.0, "at": [0.48, 0.5], "zoom": 1.08}]

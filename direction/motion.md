@@ -2,7 +2,24 @@
 
 A painting is still. A film isn't. This page turns one into the other.
 
-**One painting with a slow zoom is a slideshow.** Viewers swipe it away, and YouTube's rules name slideshows among the things it won't pay for. So in every shot at least three things move besides the camera, and when somebody is in the picture, one of the three is that person.
+Use limited animation with separate depth planes. Choose what changes and what stays perfectly still. New stands inherit `preserve_shapes` from `all`. Retain it when replacing the sample shot. No local stretching, pulsing scale or automatic pose morphing. A deliberate held pose can carry a reaction. Give the reason in `hold`.
+
+## What the reference actually shows
+
+I sampled [Xbox’s painted recap](https://www.youtube.com/watch?v=4kuS4wLX06Q) in the player. Times are approximate. These are visible results and staging suggestions. The source software and actual layer count are unknown.
+
+| Time | Visible change | Direction for an original vertical shot |
+| --- | --- | --- |
+| 0:27–0:29 | A blurred staff crosses the sharper crowd. Faces stay recognizable. | Put a near obstruction on its own plane. Reveal one expression as it passes. |
+| 0:40–0:45 | The hood and staff give way to a listener in sharp focus against softer heads. | Cut to the person hearing the news. Keep the crowd quiet. |
+| 1:01–1:06 | A tilted circular instrument fills the view. Bright points trace different positions while its rings change perspective. | Use rigid parts with a shared pivot or real geometry for a changing viewpoint. |
+| 1:21–1:23 | Green light picks out hands and face before a dark foreground shape covers them. | Let an object close the shot. Time the cut inside the occlusion. |
+| 1:40–1:42 | A sharply outlined figure holds against red with dark fragments around it. | Reserve a palette break and directional debris for one impact. |
+| 2:01–2:03 | A column travels across the picture faster than the figures and uncovers a second group. | Paint the background behind the column. Slide it across without bending the scene. |
+| 2:26–2:29 | Riders emerge from blue haze against a pale disc. A raised foreleg holds its shape across stepped frames. | Stage a powerful silhouette. Reveal it through atmosphere. Draw separate contacts for an actual stride. |
+| 2:40–2:43 and 3:00–3:02 | Red eyes give way to darkness and a low figure. Later amber eyes fill the frame. | Use a close detail as punctuation. Control the next reveal with value and framing. |
+
+For every beat specify the focal point, foreground edge, moving layer, trigger, held shape and exit. If a gesture changes a silhouette, draw the key poses and needed breakdowns. A hand and its gripped prop travel together until release. Test the action with the camera and effects disabled. For a reveal, check that the moving foreground actually uncovers new information. A count of effects cannot judge either.
 
 ## Plan the acting before sending a prompt
 
@@ -10,11 +27,11 @@ Use two references for each difficult move. Inspect the Witcher 3 painted recap 
 
 Before painting, write an acting plan beside the requests in `pictures.json`. Give each beat a word cue, discovery, first pose, preparation, contact or turn, settling pose and next cut. Specify screen direction, which hand holds each prop, which foot or seat supports the weight, which edges stay fixed and what appears behind a moving arm. Plan a clean background or matching intermediate pose when needed. Include camera limits, light direction and caption position. Describe one instant per request. Repeat the cast sentence exactly. Supply the accepted original for matching poses. Name the only joints that change and everything that stays put. Check both adjoining shots and returns to this place.
 
-Prove the hardest action with its actual crop, lettering and cue before ordering the rest. Lay out the previous exit, preparation, contact, rebound and next entrance at phone size. Hide captions and effects and freeze the camera. Can you still identify who did what? Put the words back. Check fingers against the prop, ground against feet and shadow, light against wick, and every intermediate. A planted point can match numerically while the painted tool misses. Adjust the pose or cut and repeat the small test when needed. Preserve earlier versions and name the accepted proof. Three moving elements are only a technical minimum.
+Prove the hardest action with its actual crop, lettering and cue before ordering the rest. Lay out the previous exit, preparation, contact, rebound and next entrance at phone size. Hide captions and effects and freeze the camera. Can you still identify who did what? Put the words back. Check fingers against the prop, ground against feet and shadow, light against wick, and every intermediate. A planted point can match numerically while the painted tool misses. Adjust the pose or cut and repeat the small test when needed. Preserve earlier versions and name the accepted proof. Keep only motion that explains the beat.
 
 ## Build a shot in this order
 
-1. **The person.** What do they do in this shot, in one verb? She counts. He hides the sheet. Give it two poses, or a `stir` with `go`.
+1. **The person.** What do they do in this shot, in one verb? She counts. He hides the sheet. Give it distinct poses or animate a separate rigid part with `go`.
 2. **The light.** Which fire, lamp or window lights them? It flickers on their skin. That's two living things in one line.
 3. **The air.** Dust, mist, smoke, embers. Whichever belongs in this place.
 4. **What the action throws off.** Chips from a blow, dust from a footstep, steam from food, grain that falls.
@@ -24,11 +41,11 @@ Then read the answer of `stand alive`. A figure, a lamp and dust make four: the 
 
 ## Before, change, after
 
-Move somebody when they decide something. Hold them still before and after, and let them breathe.
+Move somebody when they decide something. Hold the silhouette before and after the decision.
 
-1. **Before.** The body gets ready by going a little the other way: up before down, back before forward. 4 to 8 frames, a small `stir` with `go`.
-2. **The change.** The shortest part. Nobody should have time to admire it. That's the second pose, with `over`.
-3. **After.** The body settles. The chest breathes again, the head sinks one more degree.
+1. **Before.** The body gets ready by going a little the other way: up before down, back before forward. Try a drawn anticipation of 4 to 8 frames.
+2. **The change.** The shortest part. Nobody should have time to admire it. Cut to the second pose or draw a breakdown.
+3. **After.** The body settles. Hold the result or draw a smaller recovery.
 
 Put the change on the word that causes it: `"when": "w18"`. Never on a random frame.
 
@@ -48,15 +65,7 @@ At 24 frames a second.
 | A blow with a tool | 8 to 12 up, 3 to 5 down, 2 or 3 of bounce |
 | Folding a letter | 14 for each fold |
 
-Use these as estimates and check them against the reference. `over` has a limit of its own, because the tool has to invent the pictures in between:
-
-| How far the figure travels between the two paintings | `over` |
-|---|---|
-| Little: a head lifts, eyes open, two steps closer | 8 to 12. It looks drawn |
-| Some: an arm goes down, a body leans back | 6 to 8. It reads as speed |
-| Far: he sat and now he stands | Don't. A ghost appears half way. Paint the moment in the middle, or cut to another shot and come back |
-
-People change on twos: every drawn picture stays for two frames. That's `"on": 2`, it's the default, and it's how drawn films look. Use `"on": 1` only for something very fast.
+Use these as estimates. Draw the intermediate poses or cut directly. Never interpolate an entire painting.
 
 ## Speed is in the ease
 
@@ -68,27 +77,6 @@ People change on twos: every drawn picture stays for two frames. That's `"on": 2
 | `over` | too far and back | a photo that lands, a quick turn of the head, a door that swings |
 | `line` | a machine, or a walk | people walking, a turning wheel |
 | `hold` | a jump | a shock. Once a film |
-
-## Moves you can copy
-
-The amounts come from finished shots. `at` is the middle of the thing that moves. Read it off the grid.
-
-| Move | `reach` | What to write |
-|---|---|---|
-| A chest breathes, close | `[0.2, 0.12]` | `"size": 0.008, "every": 66` |
-| People far away breathe | 0.06 each | `"size": 0.01`, and for each person another `every` (56, 64, 74) and another `seed` |
-| Out of breath, afraid | the same | `"size": 0.012, "every": 36` |
-| A head sinks | a little more than the head: 0.04 far, 0.07 close | `go`: turn 0 to 3 and shift `[0, 0.005]`, in 20 to 28 frames |
-| A head lifts | the same | `go`: turn 0 to −4 and shift `[0, -0.005]`, in 20 frames |
-| A hand talks, a hand claps | 0.05 | `"shift": [0, -0.005], "every": 14` |
-| A fist shakes, an arm calls people | 0.15 | `go`: shift `[0, 0.014]` turn 2, nine frames later `[0, -0.016]` turn −3 with `over`, then half way back and up again |
-| Three knocks on a door | 0.08 | `go`: 3 frames forward by `[0.016, 0]` with `slow_out`, 4 frames back, three times |
-| A hand writes or ticks a list | 0.07 | `go`: `[-0.012, 0.004]` and `[0.004, -0.002]` in turn, every 5 to 8 frames |
-| A rope, a sleeve, a hanging lamp | the loose end, 0.07 | `"turn": 3, "every": 48` |
-
-What holds: `size` up to 0.015, more looks like a balloon. On a body a `turn` of up to 2 when it swings with `every`, more looks drunk. A rope or a sleeve may take 4. With `go` a hand may turn by 8, if it's over in six frames. A `shift` over 0.02 bends what's beside it, so it has to be fast. And a `stir` moves a thing only a little way. It never carries a hand to another place. For a blow that lands, or a cup that reaches the mouth, paint the second pose.
-
-Keep spots off faces unless the face is what moves. A swelling cheek looks like rubber.
 
 ## A blow with a tool
 
@@ -127,7 +115,7 @@ An effect has a source. If the viewer can't say where it comes from, it looks li
 
 There's no ready-made rain or snow. Ask the painter to paint it, and let thin `mist` drift in front.
 
-On a pale page (`science-page`, `pencil`) light can't shine, so dust, beams, embers and sparks don't show. Use `puff`, `chips`, `smoke`, a round close-up that pops up ([looks](looks.md)) and more `stir`.
+On a pale page (`science-page`, `pencil`) light can't shine, so dust, beams, embers and sparks don't show. Use `puff`, `chips`, `smoke`, a round close-up that pops up ([looks](looks.md)) and clean pose cuts.
 
 ## The camera means something
 
@@ -183,7 +171,7 @@ You can't watch a film play. You can put its frames side by side:
 Go through the sheet three times: once for hands and feet, once for the face, once for the light. Ask:
 
 - Do two neighbours look the same? Then nothing lives there, or the pose holds too long.
-- Is there a frame with two faces or a hand like smoke? The change is too far, or `between` hasn't run.
+- Is there a frame with two faces or a hand like smoke? Check the outgoing and incoming pose boundaries.
 - Does the thing that hits arrive on the same frame as chips, jolt and sound?
 - Can you see the face, contact and shadow throughout with text on?
 
