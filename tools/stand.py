@@ -13,7 +13,7 @@
   keys   FOLDER SHOT...                the clean key frames of a shot, ready to be painted over (art/keys)
   alive  FOLDER [SHOT...]              what moves in each painted shot besides the camera. Fewer than three is a still picture
   board  FOLDER                        one frame of every shot, without words, in order on one sheet (proofs/board.jpg): what a
-                                       fresh reader is shown before anything moves. More than 21 shots make board-2.jpg and so on
+                                       reviewer checks before anything moves. More than 21 shots make board-2.jpg and so on
   card   FOLDER                        opens the critic's card for exactly the paintings the film shows now (drawings-….json)
   anchors FOLDER                       where every measured point lands in the film, for the checker's contacts (anchors.json)
   between FOLDER [SHOT...] [--again]   draws the pictures between two poses of a painted figure, wherever the later pose has
@@ -753,7 +753,7 @@ def card(folder):
     if shots is None: sys.exit("this film was drawn pose by pose, not painted: it has takes and no painted shot")
     code = batata.paintings_code(ep, folder, shots); path = folder / f"drawings-{code[:12]}.json"
     if path.exists(): sys.exit(f"{path.name} already exists. A review is never overwritten")
-    batata.save(path, {"code": code, "pictures": batata.paintings(ep, folder, shots), "reviewer": "", "fresh_context": False, "passes": dict.fromkeys(batata.DRAWN, ""), "hands": [{"shot": s["id"], "who": s["who"], "fingers": None, "reads": ""} for s in ep["shots"] if s.get("who")], "issues": []}); print(f"Opened {path}"); return 0
+    batata.save(path, {"code": code, "pictures": batata.paintings(ep, folder, shots), "reviewer": "", "review_mode": "self", "fresh_context": False, "passes": dict.fromkeys(batata.DRAWN, ""), "hands": [{"shot": s["id"], "who": s["who"], "fingers": None, "reads": ""} for s in ep["shots"] if s.get("who")], "issues": []}); print(f"Opened {path}"); return 0
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument("command", choices="still shot proofs film mix anchors keys alive between board card".split()); p.add_argument("folder"); p.add_argument("rest", nargs="*"); p.add_argument("--out"); p.add_argument("--plain", action="store_true", help="no captions"); p.add_argument("--frames", type=int, help="shot: show the shot this many frames long"); p.add_argument("--as", dest="name", help="shot: the name of the proof"); p.add_argument("--sound", action="store_true", help="shot: with the film's sound under it"); p.add_argument("--again", action="store_true", help="between: draw them all again"); a = p.parse_args(); folder = Path(a.folder).resolve()

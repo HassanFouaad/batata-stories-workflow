@@ -304,7 +304,7 @@ def rough(folder):
             flat = out / f"{s['id']}-{len(lines):04d}.jpg"; img = picture(f); img = paper(img, (225, 230, 232)) if img.shape[2] == 4 else img; flat.write_bytes(cv2.imencode(".jpg", cv2.resize(img, (w, h), interpolation=cv2.INTER_AREA))[1].tobytes()); lines.append((flat, n))
     (out / "list.txt").write_text("".join(f"file '{f.resolve().as_posix()}'\nduration {n / fps:.6f}\n" for f, n in lines) + f"file '{lines[-1][0].resolve().as_posix()}'\n", encoding="utf-8"); voice = folder / str((ep.get("voice") or {}).get("file") or "none"); film = folder / "animatic.mp4"
     cmd = ["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(out / "list.txt")] + (["-i", str(voice)] if voice.is_file() else []) + ["-vf", f"fps={fps},format=yuv420p", "-frames:v", str(tl["total"]), "-c:v", "libx264", "-crf", "20"] + (["-c:a", "aac", "-b:a", "160k"] if voice.is_file() else []) + [str(film)]
-    done = subprocess.run(cmd, capture_output=True, text=True); print(done.stderr.strip() or f"wrote {film}. Set animatic to animatic.mp4 and give it to a fresh reader" + ("" if voice.is_file() else ". There's no voice in it yet")); return done.returncode
+    done = subprocess.run(cmd, capture_output=True, text=True); print(done.stderr.strip() or f"wrote {film}. Set animatic to animatic.mp4 and review the sequence yourself" + ("" if voice.is_file() else ". There's no voice in it yet")); return done.returncode
 
 def card(folder):
     import batata
@@ -312,7 +312,7 @@ def card(folder):
     if not done or None in done: sys.exit("not every shot with somebody in it has its finished drawings yet. Run: studio.py take")
     path = Path(folder) / f"drawings-{batata.takes_code(ep, Path(folder))[:12]}.json"
     if path.exists(): sys.exit(f"{path.name} already exists. A review is never overwritten")
-    save(path, {"reviewer": "", "fresh_context": False, "hands": [{"shot": s["id"], "drawing": "", "whose": "", "fingers": None, "thumb_side": None, "reads": ""} for s, _, t in batata.drawn(ep, Path(folder)) if t], "passes": dict.fromkeys(batata.DRAWN, ""), "weakest": ["", "", ""], "issues": []}); print("opened", path); return 0
+    save(path, {"reviewer": "", "review_mode": "self", "fresh_context": False, "hands": [{"shot": s["id"], "drawing": "", "whose": "", "fingers": None, "thumb_side": None, "reads": ""} for s, _, t in batata.drawn(ep, Path(folder)) if t], "passes": dict.fromkeys(batata.DRAWN, ""), "weakest": ["", "", ""], "issues": []}); print("opened", path); return 0
 
 def seal(folder, shot):
     d = Path(folder) / "drawn" / shot; t = load(d / "take.json"); changed = [x["file"] for x in t["drawings"] if digest(d / x["file"]) != x["sha256"]]

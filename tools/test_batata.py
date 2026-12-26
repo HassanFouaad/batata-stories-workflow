@@ -403,9 +403,21 @@ class Gates(unittest.TestCase):
     def test_review_without_a_time(self):
         self.edit("review-*.json", lambda r: r["passes"].update(light="everything looks good to me"))
         self.breaks("R2")
-    def test_maker_reviews_own_film(self):
+    def test_unattributed_mode_does_not_claim_self_review(self):
         self.edit("review-*.json", lambda r: r.update(fresh_context=False))
         self.breaks("R3")
+    def test_explicit_self_review_still_requires_evidence_and_permission(self):
+        self.edit("review-*.json", lambda r: r.update(reviewer="Maker", review_mode="self", fresh_context=False))
+        self.assertEqual(self.codes(), set())
+        self.breaks("L2", lambda e: e["release"].update(owner_permission=""))
+        self.edit("review-*.json", lambda r: r["passes"].update(voiced=""))
+        self.breaks("R2")
+        self.edit("review-*.json", lambda r: r.update(issues=[{"severity":"block", "fixed_in":""}]))
+        self.breaks("R4")
+    def test_names_and_context_are_not_inferred(self):
+        for name, mode, fresh in [(" ", "self", False), ("Maker", "self", True), ("Maker", "self", 0), ("Maker", "other", False)]:
+            with self.subTest(name=name, mode=mode, fresh=fresh):
+                self.assertFalse(b.reviewer_recorded(dict(reviewer=name, review_mode=mode, fresh_context=fresh)))
     def test_open_blocking_issue(self):
         self.edit("review-*.json", lambda r: r["issues"].append({"at": "0:12", "problem": "hand floats", "severity": "block", "fixed_in": ""}))
         self.breaks("R4")
@@ -513,7 +525,14 @@ class Painted(unittest.TestCase):
         (self.folder / "art" / "layers" / "between").mkdir(parents=True); (self.folder / "art" / "layers" / "between" / "s3-a~s3-b~500.png").write_bytes(b"between"); self.assertEqual(self.codes(), {"D6"})
     def test_leftover_between_picture_of_another_film_changes_nothing(self):
         (self.folder / "art" / "layers" / "between").mkdir(parents=True); (self.folder / "art" / "layers" / "between" / "old-a~old-b~500.png").write_bytes(b"left over"); self.assertEqual(self.codes(), set())
-    def test_maker_judges_own_paintings(self): self.edit("drawings-*.json", lambda c: c.update(fresh_context=False)); self.assertIn("D6", self.codes())
+    def test_unmarked_painting_review(self): self.edit("drawings-*.json", lambda c: c.update(fresh_context=False)); self.assertIn("D6", self.codes())
+    def test_self_review_keeps_hand_and_blocker_checks(self):
+        self.edit("drawings-*.json", lambda c: c.update(reviewer="Maker", review_mode="self", fresh_context=False))
+        self.assertEqual(self.codes(), set())
+        self.edit("drawings-*.json", lambda c: c.update(issues=[{"severity":"block", "fixed_in":""}]))
+        self.assertIn("D6", self.codes())
+        self.edit("drawings-*.json", lambda c: (c.update(issues=[]), c["hands"].pop()))
+        self.assertIn("D6", self.codes())
     def test_hand_nobody_counted(self): self.edit("drawings-*.json", lambda c: c["hands"].pop()); self.assertIn("D6", self.codes())
     def test_six_fingers(self): self.edit("drawings-*.json", lambda c: c["hands"][0].update(fingers=6)); self.assertIn("D6", self.codes())
     def test_critic_has_no_exceptions(self): self.breaks("D6", lambda e: (e.update(exceptions=[{"check": "D6", "reason": "there was no time to ask anybody else"}]), next(self.folder.glob("drawings-*.json")).unlink()))

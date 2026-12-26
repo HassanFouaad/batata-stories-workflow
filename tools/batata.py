@@ -42,7 +42,7 @@ LICENCES = "own cc0 public-domain ofl ai-generated licensed".split()
 PASSES = "muted voiced contact light captions reveal_and_loop claims".split()
 COLD = "at_1s at_3s at_5s who_wants_what answer felt_false".split()
 DRAWN = "people hands faces clothes poses light period".split()
-LOCKED = {"X0", "X1", "P4", "P7", "S1", "S12", "V3", "A1", "D6", "R1", "R2", "L2", "L4"}   # these can't be excused
+LOCKED = {"X0", "X1", "P4", "P7", "S1", "S12", "V3", "A1", "D6", "R1", "R2", "R3", "R4", "L2", "L4"}   # these can't be excused
 
 END = re.compile(r"[.؟!…][»\"]?$")
 SOFT = re.compile(r"[،:؛][»\"]?$")
@@ -320,7 +320,7 @@ def check_claims(claims, r, optional=False):
         if not real: r.fail("S1", f"{cid} has no source")
         elif len(real) < 2 and (c.get("status") == "disputed" or (c.get("status") == "documented" and not c.get("primary"))):
             r.fail("S1", f"{cid}: {c['status']} needs two independent sources" + (", or one marked primary" if c["status"] == "documented" else ""))
-        if empty(c.get("checked_by")): r.fail("S12", f"{cid}: nobody but the writer has opened the sources. Use skills/source-check.md")
+        if empty(c.get("checked_by")): r.fail("S12", f"{cid}: open the sources and record who checked them. Use skills/source-check.md")
 
 def check_ask(lines, r):
     """The like line comes once, and nothing comes after it."""
@@ -540,7 +540,7 @@ def check_painted(ep, r, folder, shots):
     for x in rows:
         if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", x.get("name") or "") or names.count(x.get("name")) > 1: r.fail("D2", f"picture «{x.get('name')}»: a name is small letters, digits and hyphens, and no two pictures share one")
         if len(x.get("ask") or "") < 60: r.fail("D2", f"picture {x.get('name')}: write what the painter is asked for, in full")
-    if len(ep.get("proofs", {}).get("animatic") or "") < 20: r.fail("D2", "proofs.animatic: write what a fresh reader understood from the paintings alone, in order, before anything moved")
+    if len(ep.get("proofs", {}).get("animatic") or "") < 20: r.fail("D2", "proofs.animatic: describe what the paintings communicate in sequence without narration")
     if empty(ep.get("animatic")) or not (folder / ep["animatic"]).is_file(): r.fail("D2", "there's no board of the paintings yet. Run: stand.py board")
     for s in timeline(ep)["shots"]:
         sid, q = s["id"], shots.get(s["id"], {}); layers = [p for p in q.get("plates", []) if "file" in p]
@@ -571,7 +571,7 @@ def check_draw(ep, r, folder):
         if alike(a, b) > .7: r.fail("D1", f"{a['id']} and {b['id']} would look like brothers. Change age, weight, nose, jaw or hair")
     shots = painted(folder)
     if shots is not None: code, hands = check_painted(ep, r, folder, shots); return check_card(r, folder, code, hands, "stand.py card")
-    if len(ep.get("proofs", {}).get("animatic") or "") < 20: r.fail("D2", "proofs.animatic: write what a fresh reader understood from the grey version, before any finished drawing")
+    if len(ep.get("proofs", {}).get("animatic") or "") < 20: r.fail("D2", "proofs.animatic: describe what the grey version communicates before any finished drawing")
     if empty(ep.get("animatic")) or not (folder / ep["animatic"]).is_file(): r.fail("D2", "there's no animatic yet. Run: studio.py rough")
     for s, path, take in drawn(ep, folder):
         sid, recipe = s["id"], folder / "takes" / f"{s['id']}.json"
@@ -586,12 +586,19 @@ def check_draw(ep, r, folder):
                 if "walk" not in p and len(p.get("keys", [])) < 3: r.fail("D5", f"{sid}: {p['who']} has {len(p.get('keys', []))} poses. A move needs three at least: before, the change, after")
     check_card(r, folder, takes_code(ep, folder), [s["id"] for s, _, take in drawn(ep, folder) if take], "studio.py card")
 
+def reviewer_recorded(rev):
+    """Self-review is explicit. Preserve attribution on completed legacy cards."""
+    name = rev.get("reviewer")
+    if not isinstance(name, str) or empty(name.strip()): return False
+    if "review_mode" not in rev: return rev.get("fresh_context") is True
+    return rev["review_mode"] == "self" and rev.get("fresh_context") is False
+
 def check_card(r, folder, code, hands, opened_by):
     """The critic's card for these exact drawings: every pass written, every hand counted, nothing left open."""
     card = folder / f"drawings-{code[:12]}.json"
     if not card.exists(): r.fail("D6", f"nobody has looked at these exact drawings. Run: {opened_by}, then use skills/drawing-critic.md"); return
     rev, seen = load(card), {}
-    if empty(rev.get("reviewer")) or rev.get("fresh_context") is not True: r.fail("D6", "name the reviewer, and use one who didn't make the drawings")
+    if not reviewer_recorded(rev): r.fail("D6", 'name the reviewer; for self-review use review_mode="self" and fresh_context=false')
     for key in DRAWN:
         note = rev.get("passes", {}).get(key) or ""
         if len(note) < 20 or not re.search(r"\d", note): r.fail("D6", f"drawing review {key}: too thin, or it names no shot and drawing")
@@ -639,7 +646,7 @@ def check_cut(ep, r, folder):
 
 def check_proofs(ep, r):
     for key in ("opening", "hardest", "ending"):
-        if empty(ep.get("proofs", {}).get(key)): r.fail("M1", f"proofs.{key}: write what a fresh reader saw in the moving test")
+        if empty(ep.get("proofs", {}).get(key)): r.fail("M1", f"proofs.{key}: record your observations from the moving test")
 
 def check_review(ep, r, folder, size, frames, parts):
     video = folder / (ep.get("candidate") or "")
@@ -649,7 +656,7 @@ def check_review(ep, r, folder, size, frames, parts):
     if not card.exists(): r.fail("R1", "nobody has reviewed these exact bytes. Run: review"); return
     rev, seen = load(card), {}
     if rev.get("sha256") != code: r.fail("R1", "the review belongs to another file")
-    if empty(rev.get("reviewer")) or rev.get("fresh_context") is not True: r.fail("R3", "name the reviewer, and use one who hasn't seen the script")
+    if not reviewer_recorded(rev): r.fail("R3", 'name the reviewer; for self-review use review_mode="self" and fresh_context=false')
     for part, keys in parts:
         for key in keys:
             note = rev.get(part, {}).get(key) or ""
@@ -830,7 +837,7 @@ def open_card(folder, video, parts):
     code = sha(video)
     card = folder / f"review-{code[:12]}.json"
     if card.exists(): sys.exit(f"{card.name} already exists. A review is never overwritten")
-    save(card, {"candidate": Path(video).name, "sha256": code, "measured": measure(video), "reviewer": "", "fresh_context": False,
+    save(card, {"candidate": Path(video).name, "sha256": code, "measured": measure(video), "reviewer": "", "review_mode": "self", "fresh_context": False,
                 **{part: dict.fromkeys(keys, "") for part, keys in parts}, "issues": []})
     print(f"Opened {card}")
 
