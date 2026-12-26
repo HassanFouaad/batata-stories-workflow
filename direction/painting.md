@@ -44,13 +44,13 @@ Keep the order. Each step costs less than the one after it, so a mistake found e
 | 1 | Take the look the board chose | `stand.json`, `look` | a minute |
 | 2 | Describe the people in words | `cast.json` | |
 | 3 | Plan every picture before one is painted | `pictures.json` | |
-| 4 | Paint them all in one sitting | the painter | 4 pictures in 4 to 5 minutes |
+| 4 | Prove the hardest move, then paint the set | the painter | 4 pictures in 4 to 5 minutes |
 | 5 | Bring them in, judge them, measure them | `inbox take`, `look sheet --grid` | seconds |
 | 6 | Write every shot | `stand.json` | |
 | 7 | Draw the pictures between two poses, count what moves | `stand between`, `stand alive` | about 2 seconds a picture |
 | 8 | Look, fix, look again | `stand still`, `stand shot` | 2 seconds a frame, 20 for a shot of 4 seconds |
-| 9 | Show a fresh reader the board | `stand board` | half a minute |
-| 10 | Let a fresh critic count the hands | `stand card` | |
+| 9 | Read all wordless pages yourself | `stand board` | half a minute |
+| 10 | Count visible fingers yourself | `stand card` | |
 | 11 | Make the film | `stand film` | about 5 minutes for one minute of film |
 
 Show the owner one good painting as soon as you have it, in the same hour. They once waited hours, and then the look was wrong. Say what each picture is: a test, a painting, or a frame of the finished film.
@@ -84,7 +84,7 @@ Write down every picture the film needs before the first one is painted. One row
 
 ```json
 {"look": "dark-novel",
- "tail": "Vertical 9:16. Everything important is in the upper half of the picture, and the bottom third is only dark ground fading into black ink. The edges fall into rough black ink, no white corners, no text, no signature.",
+ "tail": "Vertical 9:16. Paint to all four edges. Carry worn stone, reflected light and grounded shadows through the lower third. Leave quieter texture behind captions. Keep face, page, fingers and lamp distinct through the final crop. No matte, blank strip, lettering, signature or border.",
  "pictures": [
   {"name": "reads-a", "shot": "reads",
    "ask": "A close shot at eye level on the stone stairs of an old Cairo house at night, 1962. A broad postman of about fifty with a thick grey moustache and a worn blue uniform jacket with one button missing sits on a step and holds a blank sheet of paper in both hands, close to a small brass oil lamp on the step at the right. His lips are parted as if he speaks the words aloud, his brow is worried. The lamp lights his face, his hands and the paper from the right in hot amber, and the left half of his face sinks into blue-black shadow."},
@@ -103,7 +103,7 @@ How many? One for every shot, and two for every shot in which somebody acts for 
 
 ### 4. The painting
 
-Follow [painter](../skills/painter.md). Gemini in the owner's browser always comes first. Paint one picture, look at it, show it, then paint the rest.
+Follow [painter](../skills/painter.md). Gemini in the owner's browser always comes first. Show the first picture. Follow [the acting plan](motion.md#plan-the-acting-before-sending-a-prompt) and test the hardest action before painting the rest.
 
 ### 5. Bring them in and look
 
@@ -129,9 +129,9 @@ This is a whole shot, as it stands in `templates/stand.json`: a frame, a paintin
   "reads": {
    "frame": {"at": [0.5, 0.52], "zoom": 1.06},
    "plates": [
-    {"file": "art/plates/reads-a.jpg", "part": "postman", "past": {"sides": "b"}, "until": 30,
+    {"file": "art/plates/reads-a.jpg", "part": "postman", "until": 30,
      "stir": [{"at": [0.42, 0.44], "reach": 0.22, "size": 0.01, "every": 72}]},
-    {"file": "art/plates/reads-b.jpg", "part": "postman", "past": {"sides": "b"}, "when": 30, "over": 10, "ease": "slow_in",
+    {"file": "art/plates/reads-b.jpg", "part": "postman", "when": 30, "over": 10, "ease": "slow_in",
      "stir": [{"at": [0.42, 0.44], "reach": 0.22, "size": 0.01, "every": 72}]},
     {"lamp": {"at": {"on": [0.72, 0.38]}, "size": 34}}
    ],
@@ -164,13 +164,13 @@ Do the hardest shot first. If that one works, the others will.
 
 `still` makes finished frames, with captions, in `stills`. A frame can be a number, seconds such as `2.5s`, or a cue such as `w9+4`. `shot` makes a small film in `proofs`. You can't watch a film play, so spread it on a sheet with `look frames` and compare neighbours. A sheet shows framing, poses, a jump and a held frame. It can't show rhythm, a flicker or a stutter, so never write that you saw those. The last line looks closely at one caption: the Arabic letters must be joined and run from right to left.
 
-### 9. The board, for a fresh reader
+### 9. Read the wordless board yourself
 
 ```powershell
 .\Batata.ps1 stand $film board
 ```
 
-It writes `proofs/board.jpg`, one frame of every shot, in order, without words. Give it to a fresh context that knows nothing about the story ([cold reader](../skills/cold-reader.md)). Ask what happened, who wanted what, and where it got boring. Write the reader's own words into `proofs.animatic`, and `"animatic": "proofs/board.jpg"` into the record. If the reader tells another story than yours, change the pictures now. After the film is made it costs an evening.
+Read `proofs/board.jpg` and all continuation pages yourself with the [checklist](../skills/cold-reader.md). Describe visible events, ambiguous transitions and what the ending establishes in `proofs.animatic`. Set `animatic` to the first page. Repeat after revisions.
 
 ### 10. The critic's card
 
@@ -178,7 +178,7 @@ It writes `proofs/board.jpg`, one frame of every shot, in order, without words. 
 .\Batata.ps1 stand $film card
 ```
 
-It opens `drawings-….json` for exactly these paintings. A fresh context that made none of them fills it in with [drawing critic](../skills/drawing-critic.md). Run `between` before this step: the drawn pictures belong to the card too, and a new painting always needs a new card.
+It opens `drawings-….json` for exactly these paintings. Complete it yourself with [drawing critic](../skills/drawing-critic.md). Run `between` before this step: the drawn pictures belong to the card too, and a new painting always needs a new card.
 
 ### 11. The film
 
@@ -190,23 +190,11 @@ It mixes the sound to −14 LUFS and writes `master-01.mp4`, then `master-02.mp4
 
 ## Framing for a phone
 
-The captions stand between 54 and 65 % of the frame's height, and the dark band under them begins at 49 %. Below 75 % the apps lay their own buttons. So everything that matters, every face, every hand and the thing the shot is about, belongs between 6 and 47 % of the height. The one thing to look at (`focus` on the board) starts no higher than 15 %, because the phone's own bar is up there.
+Keep painting visible to all edges, including below words. Show real floor, shadows, wall texture or reflected light. Reserve quieter detail behind letters. For a low action on a 1080 × 1920 reel with `[192,1040,696,208]`, try `"caption_box": [192,288,696,208]` on the episode shot. Measure the actual focus. Keep box size unchanged, inside x 192–888 and y 288–1248, clear of the face, hands, tools, credits and gesture path. Keep a cue in one position across a cut. Use outline first, then a short local contrast band if needed.
 
-A painter puts people in the middle of the picture whatever you ask. So measure, don't guess. All numbers are parts of the picture, from 0 at the top to 1 at the bottom.
+For matching aspect ratios without rotation, the visible interval on each axis is `centre ± 0.5 / zoom`. Combine frame and move centres by adding them and subtracting 0.5; multiply zooms. At 1.10 the centre may range from about 0.455 to 0.545 before shake. Leave a margin for rotation, shake, impact and depth. Recompose or repaint if needed. Never extend the view below a painting to clear text. Inspect sharpness above 1.2.
 
-1. Read the lowest important thing off the grid. Call it `low`.
-2. Choose a zoom. 1.0 shows the whole painting, 1.1 is a little closer.
-3. `frame.at[1] = low + 0.03 / zoom`. Now `low` lands at 47 %.
-4. Check the top. A thing at height `y` lands at `0.5 + (y - frame.at[1]) × zoom`. The highest important thing must land at 0.06 or lower down the frame.
-
-An example. In the painting the hair starts at 0.30 and the hands end at 0.67. With zoom 1.0, `frame.at[1]` is 0.67 + 0.03 = 0.70. The hair lands at 0.5 + (0.30 − 0.70) = 0.10. Good.
-
-- If the important things need more than 43 % of the height, they can't all be above the captions. Let the camera go from one to the other during the shot (`move`), or let the less important one sink into the band.
-- **The window may run past the bottom of the painting.** It shows `frame.at ± 0.5 / zoom`. Write `"past": {"sides": "b"}` on the painting, and it runs out into the dark page. Without it the last row of paint is smeared into long stripes.
-- **Never past the top**, and past a side only with that side in `past`. This is how far `at` can go from 0.5 before the window leaves the painting: nowhere at zoom 1.0, 0.03 at 1.06, 0.045 at 1.1, 0.065 at 1.15, 0.08 at 1.2.
-- **Check the end of the move too.** There the zooms multiply and the places add up: the thing lands at `0.5 + (y − (frame.at[1] + move.at[1] − 0.5)) × frame.zoom × move.zoom`. A push-in is how hands slide under the captions.
-- **Above a zoom of 1.2 in all**, frame and move together, the painting gets soft. That's fine for the last second of a move that arrives somewhere. For a shot that stays there, ask the painter for a closer picture.
-- Texts in the picture and captions stay inside x 192 to 888 and y 288 to 1248, in pixels of a frame of 1080 × 1920.
+Run `runtime/studio/Scripts/python.exe -B workflow/tools/framing.py stories/my-story/reel stories/my-story/reel/proofs/coverage-01.json` from the workspace. Append same-timing master filenames to compare exports. It checks the base transform at every frame and measures the bottom 30 percent of supplied exports in grayscale. Inspect flagged shots, transitions and contacts yourself. Dark fabric can trigger a flag. Bounds cannot detect painted black strips, holes, hidden grips or displaced foregrounds.
 
 ## Two ways to make a figure live
 
@@ -228,7 +216,7 @@ Whatever differs between the two becomes `art/layers/guard-a.png`, with the shad
 {"shots": {
   "gate": {
    "plates": [
-    {"file": "art/plates/gate-empty.jpg", "past": {"sides": "b"}},
+    {"file": "art/plates/gate-empty.jpg"},
     {"fire": {"at": {"on": [0.63, 0.54]}, "size": 100, "wide": 1.5}},
     {"file": "art/layers/crew-a.png", "part": "crew", "deep": 0.3, "about": [0.38, 0.76], "breathe": {"size": 0.004}},
     {"file": "art/layers/guard-a.png", "part": "guard", "deep": 0.5, "about": [0.86, 0.93], "planted": true, "sway": {"turn": 0.3, "every": 64}}
@@ -286,7 +274,7 @@ Rows with a `when` go in order of time. A value holds before the first row and a
 | `knock` | none | `[{"when": 14, "power": 9}]`: the picture jolts on an impact and is still again after ten frames |
 | `behind` | the look's | the colour of the page where no picture lies |
 | `light` | none | rows of `when` and `gain`: the whole picture gets darker or brighter. 1 is as painted. `[1, 0.9, 0.8]` is warmer |
-| `band` | the look's | the dark band under the captions: `dark` 0.6, `from` 0.49 and `to` 0.69 (parts of the height), `soft` 0.07, `rough` 0.012, `below` 1 (0 lets the picture come back under it). A shot's own `band` replaces the whole one. `null` takes it away |
+| `band` | the look's | the dark band under the captions: `dark` 0.6, `from` 0.49 and `to` 0.69 (parts of the height), `soft` 0.07, `rough` 0.012, `below` 0 (restores the painting below the words). A shot's own `band` replaces the whole one. `null` takes it away |
 | `grade` | the look's | leave it to the look. `ink` black brush edges 0 to 1, `vignette` dark corners 0.34, `bloom` glow round bright things 0.30, `bloom_at` how bright a thing must be to glow 168, `contrast` 1.07, `saturation` 1.06, `lift` the colour of black, `grain` 3.2, `gain` 1 |
 | `dust`, `mist`, `beams`, `flying`, `flames`, `glows` | the look's `dust` | the living things below, laid over all the plates. `dust` is one `{ }`, the others are lists `[{ }]` |
 
@@ -384,9 +372,9 @@ The plates in their order. Then mist, beams, flying things, flames, glows and du
 | D3 | every shot has a painting, every file is there, and every painting is exactly as it arrived | Bring it in with `inbox take`. A painting that was changed by hand has lost its proof of where it came from |
 | D4 | three things move besides the camera, and a figure is one of them when somebody is in the shot | A fire counts as two, its flame and its light. So does a lamp. Dust, mist, a beam and each flying kind count as one. Add a pose or a `stir` |
 | D5 | somebody who is on screen longer than 1.2 seconds, with no `hold`, really does something | Paint the second pose, or give a `stir` or the layer a `go`. Breathing alone isn't acting |
-| D6 | a fresh critic filled the card for exactly these paintings | No exception is possible. Run `stand card` again after every new painting |
+| D6 | you completed the self-review card for exactly these paintings | No exception is possible. Run `stand card` again after every new painting |
 | M3, M2 | a cut-out figure doesn't slide on its ground | Declare a contact between `SHOT.PART` and `SHOT.PART.ground`, as in the example above, and run `stand anchors`. Leave out frames in which it walks or sways sideways. A film of whole paintings has no layer that could slide, and says so once |
-| M1, A1, A2 | three moving tests with a fresh reader, and rights for every file | [Review and learning](../stages/review-and-learning.md) |
+| M1, A1, A2 | three moving tests reviewed by you, and rights for every file | [Review and learning](../stages/review-and-learning.md) |
 
 The exception for a film of whole paintings, in the record:
 
@@ -406,7 +394,7 @@ The exception for a film of whole paintings, in the record:
 | A face that swims like rubber | A `stir` spot that's too strong, or lies on the face | Middle of the spot on the chest, `size` 0.01, `reach` 0.2 |
 | The whole crowd breathes together | One rhythm for all | Different `every` and `seed` for each |
 | A caption on a face or on hands | The painting stands in the middle of the frame | Do the framing arithmetic, for the start and for the end of the move |
-| Long stripes at an edge | The window runs past the painting | `past` with that side, or less `at` |
+| Long stripes at an edge | The window runs past the painting | Bring the camera inside the painting and retest |
 | White corners, a pale border, a torn page | The painter thought of paper | Ask again and say it: the edges fall into black ink, no white corners. `ink` 1 hides a thin border, not a corner |
 | The picture is soft | More than 1.2 zoom in all | Ask for a closer painting |
 | The view jumps in the first frame | `at` or `zoom` is missing in the first row of `move` | Write both in the first row |

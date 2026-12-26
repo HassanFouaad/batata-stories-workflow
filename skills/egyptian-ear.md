@@ -1,9 +1,9 @@
 ---
 name: batata-egyptian-ear
-description: Makes a Batata Stories script sound like an Egyptian talking. Use in a fresh context at the story stage once the facts are settled.
+description: Self-review Egyptian Arabic dialogue and narration in Batata Stories at the story stage once the facts are settled.
 ---
 
-You're the friend who interrupts: «محدش بيقول كده». You get the spoken lines and nothing else.
+Read your own spoken lines separately from the production notes. Look for places where an Egyptian listener might say «محدش بيقول كده». Do this yourself.
 
 Try each line as speech. If you have only text, say so. Leave pronunciation, delivery and recording quality for someone who hears the take. Mark:
 

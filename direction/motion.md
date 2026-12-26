@@ -4,7 +4,13 @@ A painting is still. A film isn't. This page turns one into the other.
 
 **One painting with a slow zoom is a slideshow.** Viewers swipe it away, and YouTube's rules name slideshows among the things it won't pay for. So in every shot at least three things move besides the camera, and when somebody is in the picture, one of the three is that person.
 
-Three is the floor, not the goal. The owner said it plainly: more effects than feels necessary. An early version of ours was too bare and felt to them like an old game on low settings. When you look at a finished shot and nothing distracts you, add one more living thing, small and at the edge.
+## Plan the acting before sending a prompt
+
+Use two references for each difficult move. Inspect the Witcher 3 painted recap (https://www.youtube.com/watch?v=4kuS4wLX06Q) in the browser without downloading it. Record the time and what the silhouette, light, foreground, camera and cut actually do. Study a real person doing the relevant movement. Record source, lead joint, weight transfer, support, contact and recovery. A still can establish posture; timing requires timed evidence. Label estimates and sample-based impressions. Use original people and compositions. Document missing evidence.
+
+Before painting, write an acting plan beside the requests in `pictures.json`. Give each beat a word cue, discovery, first pose, preparation, contact or turn, settling pose and next cut. Specify screen direction, which hand holds each prop, which foot or seat supports the weight, which edges stay fixed and what appears behind a moving arm. Plan a clean background or matching intermediate pose when needed. Include camera limits, light direction and caption position. Describe one instant per request. Repeat the cast sentence exactly. Supply the accepted original for matching poses. Name the only joints that change and everything that stays put. Check both adjoining shots and returns to this place.
+
+Prove the hardest action with its actual crop, lettering and cue before ordering the rest. Lay out the previous exit, preparation, contact, rebound and next entrance at phone size. Hide captions and effects and freeze the camera. Can you still identify who did what? Put the words back. Check fingers against the prop, ground against feet and shadow, light against wick, and every intermediate. A planted point can match numerically while the painted tool misses. Adjust the pose or cut and repeat the small test when needed. Preserve earlier versions and name the accepted proof. Three moving elements are only a technical minimum.
 
 ## Build a shot in this order
 
@@ -42,7 +48,7 @@ At 24 frames a second.
 | A blow with a tool | 8 to 12 up, 3 to 5 down, 2 or 3 of bounce |
 | Folding a letter | 14 for each fold |
 
-These are the times of real bodies. `over` has a limit of its own, because the tool has to invent the pictures in between:
+Use these as estimates and check them against the reference. `over` has a limit of its own, because the tool has to invent the pictures in between:
 
 | How far the figure travels between the two paintings | `over` |
 |---|---|
@@ -84,29 +90,9 @@ What holds: `size` up to 0.015, more looks like a balloon. On a body a `turn` of
 
 Keep spots off faces unless the face is what moves. A swelling cheek looks like rubber.
 
-## A whole action, ready to copy
+## A blow with a tool
 
-A carpenter strikes. The hand comes down, chips fly, dust jumps, the picture jolts, and all of it on the same frame:
-
-```json
-{"shots": {"hammer": {
-  "frame": {"at": [0.5, 0.62], "zoom": 1.0},
-  "plates": [
-   {"file": "art/plates/hammer-a.jpg", "past": {"sides": "b"}, "stir": [{"at": [0.71, 0.31], "reach": [0.17, 0.15], "go": [
-     {"when": 0, "shift": [0.01, -0.012], "turn": 5},
-     {"when": 6, "shift": [-0.018, 0.03], "turn": -8, "ease": "slow_out"},
-     {"when": 9, "shift": [-0.01, 0.016], "turn": -4},
-     {"when": 18, "shift": [0.01, -0.012], "turn": 5},
-     {"when": 24, "shift": [-0.018, 0.03], "turn": -8, "ease": "slow_out"},
-     {"when": 27, "shift": [-0.01, 0.016], "turn": -4}]}]},
-   {"flying": {"kind": "chips", "at": {"on": [0.585, 0.462]}, "starts": [6, 24], "count": 14, "speed": 430, "spread": 150, "way": -70}},
-   {"flying": {"kind": "puff", "at": {"on": [0.585, 0.462]}, "starts": [6, 24], "count": 5, "size": 34}},
-   {"lamp": {"at": {"on": [0.715, 0.597]}, "size": 60}}],
-  "move": [{"when": 0.0, "at": [0.5, 0.5], "zoom": 1.0}, {"when": 1.0, "at": [0.51, 0.49], "zoom": 1.05}],
-  "knock": [{"when": 6, "power": 4}, {"when": 24, "power": 4}]}}}
-```
-
-Put the sound on that frame too, or one frame early. Never late. The eye forgives an early sound and laughs at a late one.
+Mark the chisel butt and striking edge. Isolate mallet, hand and handle together over clean stone. Set `about` at the striking edge. Animate the lift, accelerating arc and shorter rebound with `go`. At contact its shift is target minus pivot in normalized coordinates at the same depth. Export `stand anchors` and compare both marks. Verify painted outlines before, at and after impact. Start chips at the cutting tip and sync the sound and small knock to contact. Keep the supporting hand still. If the arm disconnects, use a matched pose or cut to a detail.
 
 More of them, one line each, to lay on a painting:
 
@@ -168,7 +154,7 @@ One move a shot. Slow, `soft`, over the whole length of the shot. The numbers ar
 1. Before adding effects, put the first pose, the contact and the last pose side by side. Add the previous shot's last frame. At phone size, point to the first thing your eye finds in each. If the gaze, hand, light or direction of travel changes sides for no reason, fix the staging now. For a chapter, repeat at each return to a place.
 2. Look at the two poses on a grid. If the wall, horizon or prop moves between them, cut on the action or ask for a matching pose. A cut-out gets a second look against grey: check the spaces between fingers, between a person and a spear, and under the feet. Then check the composed shot. Skin, cloth and a moving light can hide a bad edge on grey.
 3. Pull the first, middle and last drawn pictures of each transition. If a hand disappears in the middle, take out the interpolation, keep a complete gesture, and run `between` again. Check the frame of impact against the sound cue. A contact check measures the declared point only.
-4. Give the cold reader the wordless board. Ask what changed hands and what the last image proves. If a comparison looks like a sequence of events, show the comparison as an insert. If a food or paper motif suggests a false outcome, separate it in place or time. Keep the answer clear before the like shot.
+4. Read the wordless board yourself. Record what changed hands and what the last image proves. If a comparison looks like a sequence of events, show the comparison as an insert. If a food or paper motif suggests a false outcome, separate it in place or time. Keep the answer clear before the like shot.
 
 For example, this checks the end of one shot and the reach in the next in a single pass. Replace the frame numbers with yours:
 
@@ -199,6 +185,6 @@ Go through the sheet three times: once for hands and feet, once for the face, on
 - Do two neighbours look the same? Then nothing lives there, or the pose holds too long.
 - Is there a frame with two faces or a hand like smoke? The change is too far, or `between` hasn't run.
 - Does the thing that hits arrive on the same frame as chips, jolt and sound?
-- Is the face still above the dark band in the last frame?
+- Can you see the face, contact and shadow throughout with text on?
 
 A sheet can't show you a flicker, a stutter or a tired rhythm. Write that in the review, and ask a person to watch the film once before it goes out.

@@ -47,7 +47,7 @@ The film doesn't have to look like paper. Never mix two looks to be interesting.
 
 ### Science page, `science-page`
 
-**Ask for:** one real person, large, with a face that shows how it feels, and round close-ups with a double outline: skin, a hair, a germ. Ask for all of them in the upper half, beside and above the head. The lower half disappears under the caption band.
+**Ask for:** one real person, large, with a face that shows how it feels, and round close-ups with a double outline: skin, a hair, a germ. Ask for all of them in the upper half, beside and above the head. Carry painted detail below the captions.
 **The stand adds:** a clean cream page and a strip of dark ink under the captions. No dust, because light can't shine on a pale page.
 **Watch out:** dust, beams, embers and sparks don't show here. `puff`, `chips`, `smoke`, a `lamp` painted against something dark, and `stir` do. Bring the round close-ups in one at a time, when the voice names them. The recipe is below. Keep the page's top edge out of the frame. Past the painting the stand shows its own cream, and the join is visible.
 

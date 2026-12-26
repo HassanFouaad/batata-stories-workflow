@@ -34,8 +34,8 @@ Run `next`. It says which stage the film is in, what to fix and which guide to o
 | `story` | A spoken script, a source behind every fact, and what the viewer knows and hopes after each line | [story](stages/story.md) | [plan](long/plan.md) |
 | `voice` | Recordings, real word times, captions and planned effects | [voice-and-captions](stages/voice-and-captions.md), [sound effects](skills/sound-effects.md) | |
 | `board` | The look, and every shot with its acting, light, touch and reveal, all timed from the voice | [directing](direction/directing.md), [performance](direction/performance.md), [identity](direction/identity.md), [looks](direction/looks.md) | [picture](long/picture.md) |
-| `draw` | The people in words, a plan of every picture, the paintings, and shots that live. A stranger understood the board, and a critic counted the hands | [painting](direction/painting.md) with [drawing](direction/drawing.md) and [painter](skills/painter.md), [motion](direction/motion.md) | [picture](long/picture.md) |
-| `cut` | Three moving tests, then the finished film from the camera stand, reviewed by somebody who hasn't read the script | [review-and-learning](stages/review-and-learning.md) | [finish](long/finish.md) |
+| `draw` | The cast, picture plan, paintings, living shots, your wordless board reading and hand counts | [painting](direction/painting.md) with [drawing](direction/drawing.md) and [painter](skills/painter.md), [motion](direction/motion.md) | [picture](long/picture.md) |
+| `cut` | Three moving tests, then your review of the exact finished file from the camera stand | [review-and-learning](stages/review-and-learning.md) | [finish](long/finish.md) |
 | `release` | Labels, Facebook's version, sources in words, permission | [release](stages/release.md) | [finish](long/finish.md) |
 
 New here? Read [one invented story](cases/worked-example.md) once to see how high the bar is. An AI agent starts with [AGENTS.md](AGENTS.md), which says how to find your way and how to work without a shell on the owner's computer. [TOOLS-AND-SKILLS.md](TOOLS-AND-SKILLS.md) lists every tool and says when to use it.
@@ -90,11 +90,14 @@ Write `"claims": "../claims.json"` in both records to share the research. The pe
 1. **The record wins.** If a file, a note or your memory disagrees with it, fix one of them before you do anything else.
 2. **Hang every time on a word.** Write `w12+4`. When the voice changes, the film follows.
 3. **Work cheap first.** Script, then voice, then one painting, then all paintings, then stills, then one shot, then the board, then the whole film. A mistake costs minutes at the start of that list and an evening at the end.
-4. **Plan every picture before you paint one, then paint them all in one sitting.** That's how a film gets one place, one light and the same faces.
+4. **Plan every picture and its contacts. Prove the hardest movement before painting the set.** Follow [both reference checks](direction/motion.md#plan-the-acting-before-sending-a-prompt). That's how a film gets one place, one light and the same faces.
 5. **A still picture isn't a shot.** Three things move besides the camera, and one of them is the person. A row of pictures with a slow zoom is a slideshow, and YouTube may refuse to pay for it.
 6. **No dummy and no broken drawing.** True proportions, five fingers, faces that want something, a lit side, a dark side and a shadow on the ground. A painting that fails the [eight checks](direction/drawing.md) is painted again.
 7. **Three failed tries at a shot means the shot is wrong.** Note it in `tries`, then restage it: move closer, hide the contact, or cut around it.
-8. **Nobody reviews their own work.** Sources, dialect, paintings, the board and the finished cut each go to a fresh context with the matching file from `skills`. A fresh context is a new chat, or a helper agent that gets nothing except what that skill names. Use helpers for these readings and for nothing else, unless the owner asks: each one costs.
+8. **Always review your own work.** The agent making the film performs the source, dialect, artwork, board, moving test and final reviews itself. Use the matching skill as a checklist. Do not delegate reviews or start separate sessions. Check the evidence first and compare it with the intended result afterwards. Preserve the number and independence of factual sources required by the story guide.
+   - On new cards enter your name in `reviewer`, `"review_mode": "self"` and `"fresh_context": false`. Treat `cold_read` as your reading of what the images communicate. Never claim to be unfamiliar with the story. Keep earlier reviewers' work under its original attribution. When taking over a partly filled card, save it in history and record your own observations separately.
+   - Record each confirmed finding and its place in `stories/TODO.md` as you go. Include the version, shot and frame or source, severity and what would verify the repair. Keep uncertainties separate. A blank field means an outstanding check. Distinguish that from a defect in the film when reporting progress.
+   - Inspect the exact files after a repair. Complete every required pass yourself. Keep unperformed judgments open, including playback or listening you could not do. Preserve all earlier versions and stop at HOLD.
 9. **Never report something you didn't see or hear.** «ما سمعتش» is a useful note. An invented one costs a film. An agent can't hear a sound and can't watch a film play. It reads sheets of frames, and it says so.
 10. **An exception needs a reason.** Add `{"check": "S7", "reason": "…"}` to `exceptions`. Three is the most a film can have. Sources, rights, risks, links, labels, reviews and permission can't be excused.
 11. **If a tool, a painter, a voice or a file is missing, say which** and carry on with the parts that don't need it. Don't fill the hole with something else: no other voice, no stock picture, no second account.
@@ -125,3 +128,9 @@ Write `"claims": "../claims.json"` in both records to share the research. The pe
 | One chapter of a long film | That chapter, and the review of the whole | Render that chapter, `join`, review the whole |
 
 Keep every finished version. Never overwrite one.
+
+### YouTube translations when the owner asks for text only
+
+Keep the Egyptian Arabic voice and the original language. Prepare each translated title, description with sources in words, and timed UTF-8 `.srt` against the **full YouTube master**, including the spoken like request. A text request gives no permission for TTS, automatic dubbing, account changes or upload. Before an authorized release, check the channel's automatic dubbing setting. If it could create speech against the owner's wishes, stop before upload and flag it.
+
+Keep the master and Arabic subtitle filenames and hashes beside the translations in `stories/`. Recheck them after a new cut. Read each subtitle file back, check the order, gaps, overlaps and last line, and check where each translated sentence ends against the speech and the picture. In particular, keep the last story caption off the paper cone if the line has already ended. Preview the extra text over the embedded Arabic on a phone. A file check cannot confirm readability or translation quality.

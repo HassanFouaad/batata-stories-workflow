@@ -27,4 +27,4 @@ Keep the cart off screen. Never show a child at the cart. Keep these visual sign
 
 ## Is it working?
 
-For a private comparison, cover the names on three stills of ours and three other stills we're allowed to use. Ask a fresh context which ones share a maker and what gave it away. If the only answer is the captions, the identity isn't there yet. Keep comparison material out of the film.
+For a private comparison, cover the names on three stills of ours and three other stills we're allowed to use. Identify what connects the three yourself. If the only answer is the captions, the identity isn't there yet. Keep comparison material out of the film.

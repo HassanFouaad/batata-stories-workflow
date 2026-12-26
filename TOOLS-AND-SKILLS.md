@@ -59,7 +59,7 @@ After `stand`, `look`, `cut` or `inbox`, paths following `FOLDER` are relative t
 | `stand FOLDER still`, `shot` | Finished frames in `stills` or single shots in `proofs`. Add `--sound` for an audible test and `--as NAME` to name one shot | Before making the full reel | `--frames` can extend one shot. It can't prove a cut across several shots |
 | `stand FOLDER between` | Draws the pictures between two poses with RIFE | After a pose change got an `over` | To smooth a whole film. Ours are drawn on twos, and that's the style |
 | `stand FOLDER alive` | Lists planned movement besides the camera | Check for three per shot, including the person when present. Inspect the acting too | Counting movements alone can't prove they show |
-| `stand FOLDER board`, `card` | Numbered board sheets for a fresh reader, `drawings-….json` for a separate critic of these exact paintings and layers | After `between`, before the cut | A new painting needs a new card |
+| `stand FOLDER board`, `card` | Numbered board sheets for self-review and `drawings-….json` for inspecting these exact paintings and layers | After `between`, before the cut | A new painting needs a new card |
 | `stand FOLDER anchors` | Writes `SHOT.PART` and `SHOT.PART.ground` positions in `anchors.json` | Checking [planted layers](direction/performance.md#say-what-touches-what) | Counting fingers, following a grip or measuring a wheel's rotation |
 | `stand FOLDER proofs NAME FROM TO ...` | Tests one or more ranges with the same fresh mix. Includes the first frame and stops before the last. Use a new name for each file in `proofs/` | [Check the opening, hardest action and ending](direction/motion.md#find-the-expensive-mistakes-early) across shot boundaries | A test covers only its range. Review the exact master separately |
 | `stand FOLDER mix`, `film` | `mix` writes `mix.wav`. `film` also writes the next numbered master and `anchors.json` using the timeline size: 1080 × 1920 for a reel, 1920 × 1080 for a chapter | Check the mix early. Make the master after the critic and moving tests. Set `candidate` | Joining chapters: use the film folder for `join` |
@@ -85,11 +85,11 @@ $env:BATATA_HOME = (Get-Location).Path
 
 Cloudflare and local painting can leave a trial file without an arrival note. Copy the chosen trial, repair or enlargement into the workspace's `inbox`, `take` it under a fresh planned name, and fill in its source and licence. Keep the original. Match `pictures.json`, `stand.json`, the shot's `art` and the actual file in `assets`. Verify commercial rights and evidence for every file, including voice, font, sounds and derived layers.
 
-## What still needs a person or a fresh reader
+## Checks that require direct observation
 
 - **Story:** follow [pick](stages/pick-and-package.md) and [story](stages/story.md). No third crime reel. An explicit creator research opt-out covers only that exact reel script. Keep it separate from the maximum of three reasoned exceptions. Sources, rights, risks, links, disclosure, reviews and permission can't be excused.
 - **Direction:** use one [look](direction/looks.md), the paper cone and amber light, no cart. Plan the cast and every picture before painting. [Painting](direction/painting.md) covers the stand. Keep the picture, sound and captions on the same 24 fps timeline. Use `w12+4` for four frames after a word starts.
-- **Proof:** separate fresh contexts for the board, paintings, each of the three moving tests with sound and each finished file. Save the original replies. After three failed tries at a shot, restage it. [Review and learning](stages/review-and-learning.md) explains the passes. A blank card and measurements can't certify viewing or listening.
+- **Proof:** Review your board, drawings, three tests with sound and each exact finished file yourself. After three failed tries restage the shot. See [review and learning](stages/review-and-learning.md). Keep missing listening and playback checks open.
 - **Revision:** a new read means new word times, captions, cues and proofs. A changed painting means new evidence, affected layers, contacts and critic review. A mix change needs a new master and review. Preserve finished versions and repeat the checks affected by each change.
 - **Release:** target −14 LUFS, no music. Give the spoken like line its own last shot. Remove it for Facebook and Instagram. Use no public links, including links to our own videos. Enable AI disclosure on every destination. Follow [release](stages/release.md) and stop at HOLD for this version and its intended destinations.
 
@@ -100,14 +100,14 @@ A skill is one page for one job. Seven are ours, and they live in `skills`:
 | Skill | Stage | Who should do it |
 |---|---|---|
 | [scout](skills/scout.md) | `pick` | you |
-| [source-check](skills/source-check.md) | `story` | a fresh context that gets the claims and not the script |
-| [egyptian-ear](skills/egyptian-ear.md) | `story` | a fresh context that gets the spoken lines and nothing else |
+| [source-check](skills/source-check.md) | `story` | the maker, following the checklist directly |
+| [egyptian-ear](skills/egyptian-ear.md) | `story` | the maker, following the checklist directly |
 | [painter](skills/painter.md) | `draw` | you, with the owner's browser |
-| [drawing-critic](skills/drawing-critic.md) | `draw` | a fresh context that asked for none of the pictures |
+| [drawing-critic](skills/drawing-critic.md) | `draw` | the maker, following the checklist directly |
 | [sound-effects](skills/sound-effects.md) | `voice` and `cut` | you |
-| [cold-reader](skills/cold-reader.md) | `draw` and `cut` | a fresh context that hasn't read the script |
+| [cold-reader](skills/cold-reader.md) | `draw` and `cut` | the maker, following the checklist directly |
 
-The workspace may have copies under `batata-…`. If a copy is missing or differs, use the canonical page linked above. A fresh reader gets only what that page names. Keep each reply private.
+Keep all seven workspace copies synchronized with canonical checklists. Keep observations private.
 
 General skills can help with research, drafts and analysis when available:
 

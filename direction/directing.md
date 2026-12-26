@@ -42,6 +42,6 @@ It's locked unless somebody decides something. Then choose one: push in when a t
 
 At `board`, read the [shot rows](performance.md#the-board) in order. Hang the cuts on the timed words, run `frames`, then `check --to board` and `next`. A shot that needs a paragraph to explain will be cheaper to change now.
 
-At `draw`, once the paintings are in place, run `stand FOLDER board` as in [painting](painting.md). Give **all** the numbered sheets to a fresh [cold reader](../skills/cold-reader.md), without the script. There's one frame per shot, up to 21 per sheet. Check that a label hasn't given away the answer. Ask what happened, who wanted what and where the reader lost the thread.
+At `draw`, run `stand FOLDER board`. Read every numbered page yourself with the [checklist](../skills/cold-reader.md). Record the visible events, motivation, ambiguity and any premature conclusion before comparing with the script.
 
-Set `animatic` to `proofs/board.jpg`. Keep the reader's own words in `proofs.animatic` and the full reply privately. If the reader saw another story, change the staging and test the new board with fresh eyes. Timing and sound get their own moving tests at `cut`.
+Set `animatic` to the first board page. Save your reading privately and in `proofs.animatic`. Restage, regenerate and reread unclear sequences. Test timing and sound at `cut`.

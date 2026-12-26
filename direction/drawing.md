@@ -30,7 +30,7 @@ Write them in this order, three to six sentences in all.
 3. **Who, with one strong verb.** Their sentence from `cast.json`, then what they do. "A broad postman of about fifty with a thick grey moustache reads aloud from a blank sheet." One action in one picture.
 4. **Face and hands.** What the person wants, in body words. "His lips are parted, his brow is worried, and he looks past the sheet at the old woman. He holds the sheet by its two lower corners."
 5. **The light.** The source, its side, what it touches, and what stays dark. "One small brass oil lamp on the step at the right lights his face, his hands and the paper from the right in hot amber. The left half of his face sinks into blue-black shadow. A thin cold rim of moonlight runs along his shoulder."
-6. **Where it lies in the picture.** "His face and the sheet are in the upper half, the head near the top." Then the `tail` of your plan: vertical, dark at the bottom, black edges, no text.
+6. **Where it lies in the picture.** "His face and the sheet are in the upper half, the head near the top." Then the `tail` of your plan: vertical, painted through the bottom edge with grounded shadows, room for words, no text.
 
 A bad request: "A sad postman reads a letter to an old woman, cinematic, highly detailed, masterpiece." It names a feeling and no body, no light and no place. The painter fills the gaps with whatever is most common, and you get a stranger in a nice picture.
 

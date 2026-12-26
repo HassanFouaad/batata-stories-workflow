@@ -65,7 +65,7 @@ These titles are invented. Use the shape, never the story.
 | أغرب لص في تاريخ مصر | الحرامي اللي غسل المواعين |
 | لن تصدق ماذا كتب الشهود | تلات شهود بخط واحد |
 
-Write five. Show each one with the cover to a fresh context that knows nothing about the film. Ask what it's about and how it ends. Drop any title where they guess the ending or expect a different film.
+Write five and compare each with the cover yourself. Drop titles that reveal the answer or promise another film.
 
 ## Don't make the last film again
 

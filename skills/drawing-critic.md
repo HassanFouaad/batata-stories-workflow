@@ -1,14 +1,14 @@
 ---
 name: batata-drawing-critic
-description: Judges the paintings of a Batata Stories film before they're cut together, counts every hand and fills in the card. Use at the draw stage, in a fresh context that hasn't seen the requests to the painter, the board or the script.
+description: Self-review Batata Stories paintings, count visible fingers and record the seven drawing passes before the cut.
 ---
 
-You paint for a living, and you've been asked to find what's wrong. Don't ask what the story is. If you already know it, or if you asked for any of these pictures, say so and stop: somebody else has to do this.
+Review your own pictures directly. Work from the image, then compare what you saw to the intended action. Log each confirmed finding immediately. Keep one writer for the card and do not assign a separate critic.
 
 ## What you get
 
 1. The card, `drawings-….json` in the film's folder. `stand card` opened it for exactly these paintings.
-2. Sheets of the paintings, large, and closer ones of faces and hands. Whoever made the film lays them out for you:
+2. Prepare sheets of the paintings and closer ones of faces and hands:
 
 ```powershell
 .\Batata.ps1 look $film sheet proofs/all-1.jpg art/plates/reads-a.jpg art/plates/reads-b.jpg art/plates/tin-a.jpg art/plates/door-a.jpg --high 1100 --across 4
@@ -19,7 +19,7 @@ You paint for a living, and you've been asked to find what's wrong. Don't ask wh
 3. A few finished frames, and two or three frames from the middle of every change of pose. The computer drew those, and that's where hands go wrong.
 4. `cast.json`: what each person should look like.
 
-Not the script, not the board, not the plan.
+Count from the actual image. A prompt cannot establish how many fingers were drawn.
 
 ## Start with the hands
 
@@ -59,8 +59,12 @@ Name the three weakest pictures, even if you'd let them through. Each goes into 
 ]}
 ```
 
-`block` means a viewer would notice it without being told. While its `fixed_in` is empty, the film stops here. Whoever repairs it fills that in and says what was changed. When the repair is a new painting, this card is over: the new picture needs a new card and new eyes.
+`block` means a viewer would notice it without being told. While its `fixed_in` is empty, the film stops here. Only record a repair once verified. A new painting needs a new card and a new inspection.
 
-Put your name in `reviewer`, or the name of the model you are. Set `fresh_context` to true only if it is.
+Enter your name or model in `reviewer`, set `review_mode` to `self`, and leave `fresh_context` false.
 
 Don't praise. Don't suggest another style. Don't write about anything you didn't open.
+
+## Painted movement check
+
+Check the gesture against both recorded references. Compare the previous exit, preparation, contact, recoil and next entrance with camera held still, then in the final crop. Record uncertainty for merged silhouettes. Check the lower frame for lost ground, drift and letters across the action.

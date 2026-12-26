@@ -20,7 +20,7 @@ Choose one [painted look](../direction/looks.md) for the entire film. Write its 
 
 ## Sell it before you write it
 
-People choose a long film from a small picture and a line of text. Write three distinct title and cover pairs in `package.tests`. Test them privately with fresh eyes. A live test needs its own permission and a check that the account offers it.
+People choose a long film from a small picture and a line of text. Write three distinct title and cover pairs in `package.tests`. Compare the three privately at thumbnail size. A live test needs its own permission and a check that the account offers it.
 
 | The idea | Title | Cover text |
 |---|---|---|
@@ -71,6 +71,6 @@ Use [story.md](../stages/story.md) for the voice, the sources and the Egyptian. 
 - **End on something open.** Every chapter does, except the last.
 - **Let him have an opinion.** Three to eight `insight` lines in the whole film, at most two per chapter. The story's last words are his. The like line follows them, once, in its own last shot at the end of the last chapter.
 
-Ten minutes of claims needs at least four distinct sources, one of them a primary document. The other side gets its own sources and its best argument. Be as careful with the dead as you'd be if they could answer. Keep the claims in `film.json` or point `claims` at a shared list. A reel's research opt-out never carries over. Give the claims and sources to a fresh [source checker](../skills/source-check.md), then the spoken lines alone to a separate [Egyptian reader](../skills/egyptian-ear.md).
+Ten minutes of claims needs at least four distinct sources, one of them a primary document. The other side gets its own sources and its best argument. Be as careful with the dead as you'd be if they could answer. Keep the claims in `film.json` or point `claims` at a shared list. A reel's research opt-out never carries over. Check sources yourself with [source-check](../skills/source-check.md), then review spoken lines with [egyptian-ear](../skills/egyptian-ear.md). Keep both records.
 
 Give each chapter its own `answer_terms` and `reveal_line`. The film's `answer_terms` stay out of every chapter before the answer, and out of the titles.

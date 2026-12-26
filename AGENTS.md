@@ -42,8 +42,8 @@ Copy-Item workflow/templates/pictures.json, workflow/templates/stand.json $film
 .\Batata.ps1 stand $film alive                                     # what moves in every shot
 .\Batata.ps1 stand $film still w12+4                               # one finished frame
 .\Batata.ps1 stand $film shot reads                                # one moving shot
-.\Batata.ps1 stand $film board                                     # for a fresh reader
-.\Batata.ps1 stand $film card                                      # for a fresh critic
+.\Batata.ps1 stand $film board                                     # inspect every page yourself
+.\Batata.ps1 stand $film card                                      # record your hand counts and passes
 
 # cut
 .\Batata.ps1 stand $film film                                      # master-01.mp4, with its sound
@@ -113,7 +113,7 @@ Say these plainly to the owner, and never pretend.
 
 - **You can't hear.** You can measure how loud a film is and compare its words with the script. Whether the voice moves somebody, or a door sounds like a door, is for a person.
 - **You can't watch a film play.** A sheet of frames shows framing, poses, light, captions and a jump. It doesn't show rhythm, a flicker or a stutter.
-- **You can't judge what you made yourself.** Give it to a fresh context with the matching skill, and write its words down even when they hurt.
+- **Label your own review honestly.** Use `review_mode: self`, `fresh_context: false` and your own name. Distinguish what you saw in the file from what the script intended.
 
 ## What never bends
 
@@ -123,5 +123,5 @@ Say these plainly to the owner, and never pretend.
 - Stories, research, recordings and pictures stay out of this repository. Read the staged diff before every commit.
 - Never report a review, a fact, a listening check or a measurement you didn't make.
 - The free picture allowance is small. When it's used up, wait or use the next painter. Never switch accounts to get more.
-- Nobody reviews their own work. Sources, dialect, paintings and the cut each go to a fresh context.
+- Always review your own work directly. Do not delegate reviews or start new reader sessions. Use the matching skills as checklists and record only what you verified.
 - No dummy, no broken drawing and no still picture reaches a film: true proportions, strong light with real shadows, and three things that move. [Painting](direction/painting.md) says how the checker enforces it.

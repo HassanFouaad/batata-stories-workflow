@@ -2,7 +2,7 @@
 
 This page is for a reel. A long film has one set of three moving tests, a review of every chapter and a separate review of the joined film. [Finish](../long/finish.md) gives the lengths and the cards.
 
-Keep all the proofs and the readers' original replies with the private record. The [painted board](../direction/directing.md#read-the-board-twice) and the [drawing critic's card](../skills/drawing-critic.md) come first. They answer different questions from the moving tests.
+Preserve all proofs and earlier attributed observations. Complete the [wordless board](../direction/directing.md) and [drawing self-review](../skills/drawing-critic.md) first.
 
 ## Three moving tests before the whole film
 
@@ -14,9 +14,9 @@ $film = "stories/my-story/reel"
 .\Batata.ps1 look $film frames proofs/hardest-01.jpg proofs/hardest-01.mp4 --every 0.25
 ```
 
-`shot` makes one file per shot. If a test spans a cut, give the reader all the pieces in order with their real lengths. Use a different `--as` for each piece and each revision. `--frames` stretches or shortens a single shot while the words and sound run on. It can't show the next cut. Check the actual cuts and sound across them in the master.
+Use `stand FOLDER proofs NAME FROM TO` with new filenames and exclusive ends to test the real cuts with the mix. A stretched shot cannot establish how a join plays.
 
-Give each test to a different fresh [cold reader](../skills/cold-reader.md). Ask what happened and where they lost the thread. Keep their own words in `proofs.opening`, `proofs.hardest` and `proofs.ending`, even when they hurt. Say what each reader could see and hear. A sheet alone leaves the moving test open. If they saw the wrong thing, fix the staging first, then the read, then the words. Repeat the affected tests.
+Review each exact test yourself with [cold-reader](../skills/cold-reader.md). Record hash, range, what happened, expectation and first confusion. Separate samples from playback and listening. A sheet alone leaves the moving test open. Keep partial observations beside the proof. Complete `proofs.opening`, `proofs.hardest` and `proofs.ending` when the checks are made. Restage unclear action and retest both joins.
 
 Count failed tries in `tries`. After three, restage the shot.
 
@@ -39,7 +39,7 @@ Check every touch. For a separate planted layer, compare `SHOT.PART` with `SHOT.
 
 1. Run `stand FOLDER film` after the tests. It writes the next numbered master, `mix.wav` and `anchors.json`. Set `candidate` to the actual filename inside the record folder, for example `master-01.mp4`. Keep every finished version.
 2. Run `sheets FOLDER VIDEO` on that file for the opening, both sides of every cut, the reveal and the last and first frames. Then `review FOLDER VIDEO` measures it and opens `review-….json` for those exact bytes. Give both commands the video path from the workspace root, such as `"$film/master-01.mp4"`.
-3. Give the video, the sheets and the blank card to a fresh [cold reader](../skills/cold-reader.md) who hasn't seen the script, proofs or earlier versions. Get `cold_read` first. Supply the claims and supporting material separately for the last pass. Keep the original response even if something needs fixing.
+3. Review the exact file yourself using the [checklist](../skills/cold-reader.md). Record `cold_read` before comparing with intent. Open claims for the last pass. Preserve the original observations.
 4. Check the measurements: 1080 × 1920 for a reel, 24 fps, H.264, `yuv420p`, BT.709, the timeline's exact frame count, one video stream and one 48 kHz audio stream, no decode errors. Aim for −14 LUFS (−15 to −13), true peak at or below −1 dBTP. Investigate every reported black, still or silent stretch and explain any intentional one.
 5. Fix the cause, make a new version and repeat the affected proofs and the whole review. Run `check FOLDER --to cut`, then `next FOLDER`. Never copy a review to a new master.
 
@@ -53,13 +53,13 @@ Check every touch. For a separate planted layer, compare `SHOT.PART` with `SHOT.
 | `reveal_and_loop` | The reveal, the last six frames, the first six | Can you read the answer? Is the restart clean? |
 | `claims` | Every spoken and drawn fact beside its claim | Is anything on screen that nobody sourced? |
 
-Each answer and pass needs its own observation, at least twenty characters. Every pass names a time or a frame. A problem goes in `issues` as `{"at": "0:12", "problem": "…", "severity": "block", "fixed_in": ""}`, with `note` for the ones that can wait. Leave blockers open until the repair is verified. Keep the reviewer's name and mark `fresh_context` only when true.
+Each answer and pass needs its own observation, at least twenty characters. Every pass names a time or a frame. A problem goes in `issues` as `{"at": "0:12", "problem": "…", "severity": "block", "fixed_in": ""}`, with `note` for the ones that can wait. Leave blockers open until the repair is verified. Use your own name with `review_mode: self` and `fresh_context: false`. Preserve previous attribution.
 
 **Say what you reviewed.** Sheets can show a pose, a caption or a jump between sampled frames. They can't establish smooth motion or what the mix sounds like. If playback or listening is missing, say exactly what remains unchecked, leave that judgment open and get someone who can play the file to complete it. Include a phone listen for names, numbers, clipped words and effects masking consonants. Keep the listener's actual observations and credit them separately.
 
 As a second check, `tools/align.py FOLDER --voice mix.wav --read` compares the mix with the script and prints the model's independent reading. Investigate doubtful or missing words by ear. The alignment follows the supplied script; it can't certify what was spoken or how it sounded. Keep this diagnostic separate from the chosen voice's word times.
 
-A cold reader isn't an audience either. It catches confusion and mistakes. It can't tell you whether people will care.
+Self-review can find inconsistencies. It cannot predict viewer response.
 
 ## After release
 

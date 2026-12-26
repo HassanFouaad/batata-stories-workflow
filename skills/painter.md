@@ -51,7 +51,7 @@ Take a picture of the screen before your first click, so you know what you click
 
 The first message asks for one picture. It holds the look, the place, one person, and the rules. Build it like this: `Paint a vertical 9:16 picture.` + the look's `paint` + the request from the plan + the look's `frame` + the plan's `tail`:
 
-> Paint a vertical 9:16 picture in a dark painted graphic-novel style: inked outlines, rich painted colour, deep shadows, rough dry-brush texture. A close shot at eye level on the stone stairs of an old Cairo house at night, 1962. A broad postman of about fifty with a thick grey moustache, tired kind eyes and a worn blue uniform jacket with one button missing sits on a step and holds a blank sheet of paper in both hands, close to a small brass oil lamp on the step at the right. His lips are parted as if he speaks the words aloud, his brow is worried. The lamp lights his face, his hands and the paper from the right in hot amber, and the left half of his face sinks into blue-black shadow. A thin cold rim of moonlight runs along his shoulder. Skin with pores, dust and small lines, hair in strands, correct hands with five fingers each. Everything important is in the upper half of the picture, and the bottom third is only dark ground fading into black ink. The edges fall into rough black ink, no white corners, no text, no signature.
+> Paint a vertical 9:16 picture in a dark painted graphic-novel style: inked outlines, rich painted colour, deep shadows, rough dry-brush texture. A close shot at eye level on the stone stairs of an old Cairo house at night, 1962. A broad postman of about fifty with a thick grey moustache, tired kind eyes and a worn blue uniform jacket with one button missing sits on a step and holds a blank sheet of paper in both hands, close to a small brass oil lamp on the step at the right. His lips are parted as if he speaks the words aloud, his brow is worried. The lamp lights his face, his hands and the paper from the right in hot amber, and the left half of his face sinks into blue-black shadow. A thin cold rim of moonlight runs along his shoulder. Skin with pores, dust and small lines, hair in strands, correct hands with five fingers each. Leave a quiet patch of stone for the captions, clear of the entire gesture. The stone steps and their shadows continue to the lower edge. The edges fall into rough black ink, no white corners, no text, no signature.
 
 Don't attach a painting of people to a new chat: it was refused three times out of three. Describe them in words.
 
@@ -61,7 +61,7 @@ Don't attach a painting of people to a new chat: it was refused three times out 
 
 Now ask for four in one message. It takes four to five minutes, and two take about two. Send nothing while Gemini paints: a second request fails, in another tab too. More pictures in one message help. More tabs don't.
 
-> Please generate four images for the same film, in exactly the same dark painted look as the picture above and with the same people: the postman with the grey moustache and the missing button, and the old mother with the black headscarf and one white thread. Generate them as four separate images in this one answer. Each is vertical 9:16, with everything important in the upper half, the bottom third only dark ground fading into black ink, rough black ink edges, no white corners, no text and no signature.
+> Please generate four images for the same film, in exactly the same dark painted look as the picture above and with the same people: the postman with the grey moustache and the missing button, and the old mother with the black headscarf and one white thread. Generate them as four separate images in this one answer. Each is vertical 9:16, with the full gesture clear of the words. Painted ground and visible shadows continue through the lower third. No writing or signature.
 >
 > IMAGE 1: …
 >
@@ -170,3 +170,7 @@ Both save under the trial name without the note that the checker asks for. When 
 ## What you report
 
 Which pictures are in, which were refused and why, and what's left. Say what each picture is that you show: a test, a painting, or a frame of the film. Nothing you didn't see.
+
+## Painted movement check
+
+Before sending the first request, use the acting plan in direction/motion.md. Check the Witcher 3 painted recap and a matching real movement. Reserve a clear path for each gesture. Describe one instant, the named grips, weight, light and continuous painted ground. Ask for a matching clean background when a moving layer will uncover it. Prove the hardest gesture with actual captions before the batch.
