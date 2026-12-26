@@ -51,3 +51,16 @@ Somebody with only the script can still work on the structure, the wording and t
 ## Keep private things out
 
 Git ignores everything here except the files listed in `.gitignore`. Add a new file to that list by its exact name. Stories, research, credentials, account data, media, renders and outputs never belong in this repository, and nobody should force-add them. The library holds only catalogues: the sound files, their evidence and the look example pictures stay on the owner's computer in ignored folders. Read the staged diff before every commit.
+
+## Resume a reel without losing earlier work
+
+Start with the current episode record. Keep each record, timeline, master, review and proof in its existing folder. Group links in a local index under `stories` so a handoff can open the right files without copying media. Keep that index outside Git.
+
+| What to open | How to identify the current file |
+| --- | --- |
+| Full video | Read `candidate` from `episode.json`. Version numbers and modification times alone are unreliable. |
+| Review | Compute the video SHA-256. Open `review-<first 12 hex digits>.json` and confirm its full digest and candidate. |
+| Facebook and Instagram | Check each release file against its recorded digest and confirm `made_from` matches the full video digest. |
+| Translations | Match the package to the full video and source captions. After rebuilding an archive, compare its file list and contents with the draft folder. |
+
+Before restarting a job, check its log and whether it is running. A partially written export can already have its final filename. Preserve earlier versions and attributed observations. Record the last verified step and any unanswered playback questions in the local task log. Return to [review and learning](stages/review-and-learning.md) for the cut checks. File checks alone cannot establish listening quality or release approval.
